@@ -1,9 +1,6 @@
 # Self-hosted Windows runner для ORION CI
 
-Дата: 11.11.2026. Зачем: hosted `ci.yml` заблокирован платёжным статусом аккаунта
-GitHub, а Rust/Tauri-проверки в принципе возможны только на Windows-машине с
-установленным Rust. Self-hosted runner на рабочем ПК владельца закрывает обе
-проблемы бесплатно.
+Windows runtime and Tauri checks run on the Windows runner.
 
 ## Одноразовая регистрация (5 минут, требует браузер владельца)
 
@@ -39,29 +36,20 @@ GitHub, а Rust/Tauri-проверки в принципе возможны то
 - Rust ставится шагом `dtolnay/rust-toolchain@stable`; чтобы ускорить прогоны,
   можно один раз поставить rustup на машину.
 - WebView2 уже есть на машине (Tauri-сборки выполнялись локально).
-- Порт 5433 должен быть свободен во время прогона (локальный PostgreSQL
+- Порт 15433 должен быть свободен во время прогона (локальный PostgreSQL
   поднимается скриптом `pnpm db:up` без Docker).
 
-## Безопасность
+## Runner trust boundary
 
-- Репозиторий приватный — runner на нём безопасен. **Никогда не включайте
-  self-hosted runner на публичном репозитории**: чужой PR получил бы выполнение
-  кода на этой машине.
-- Runner работает от имени пользователя Windows; секреты репозитория (если
-  появятся) будут доступны его задачам — держите их минимальными.
-- Рабочие каталоги runner (`C:\actions-runner\_work`) не входят в бэкапы ORION —
-  это нормально, данные репозитория там только для сборки.
+ORION is public. This workflow runs on pushes to `master` and `experiment/**`,
+or by manual dispatch on those branches. Pull requests do not trigger it.
+Review branch write access and keep self-hosted runners isolated from
+developer credentials and working data. This workflow's trigger restrictions
+apply to this workflow. They do not restrict other workflows that can select
+the same repository runner.
 
-## Что делает workflow
+## Windows checks
 
-`.github/workflows/ci-selfhosted.yml`: install → локальный PostgreSQL →
-миграции → typecheck → lint → architecture-check → platform-map →
-plugin-contract-check → unit → integration → production build → `cargo test` и
-`cargo clippy -D warnings` для `orion-rust` → `cargo check` для Tauri-оболочки.
-Это суперсет hosted `ci.yml` плюс Rust-проверки, которых раньше не было вообще.
-
-## Когда вернуться на hosted CI
-
-Если платёжный статус GitHub восстановится, hosted `ci.yml` снова начнёт
-работать сам — удалять self-hosted workflow не нужно; они дополняют друг друга
-( hosted = Linux/чистая среда, self-hosted = Windows + Rust).
+Rust formatting, tests, and Clippy run before application checks. The workflow
+then starts a disposable PostgreSQL cluster on port 15433 and runs the API,
+Web, and Tauri checks.

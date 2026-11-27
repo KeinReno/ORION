@@ -625,18 +625,6 @@ mod windows {
             }
             let mut info: ExtendedLimitInformation = unsafe { std::mem::zeroed() };
             info.basic.limit_flags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-            #[cfg(test)]
-            let fail_set_information = job
-                .hooks
-                .as_ref()
-                .is_some_and(|hooks| hooks.fails(FaultPoint::SetInformationJobObject));
-            #[cfg(not(test))]
-            let fail_set_information = false;
-            if fail_set_information {
-                return Err(SupervisorError(
-                    "injected SetInformationJobObject failure".into(),
-                ));
-            }
             let ok = unsafe {
                 SetInformationJobObject(
                     job.handle,
@@ -708,7 +696,14 @@ mod windows {
             }
             let process = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
             if process.is_null() {
-                return Err(last_error("OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION)"));
+                let error = std::io::Error::last_os_error();
+                const ERROR_INVALID_PARAMETER: i32 = 87;
+                if error.raw_os_error() == Some(ERROR_INVALID_PARAMETER) {
+                    return Ok(false);
+                }
+                return Err(SupervisorError(format!(
+                    "OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION): {error}"
+                )));
             }
             let mut in_job = 0;
             let ok = unsafe { IsProcessInJob(process, self.handle, &mut in_job) };
@@ -1016,7 +1011,7 @@ mod windows {
                     }
                 } else {
                     SupervisorError(format!(
-                        "ResumeThread returned unexpected suspend count {previous_suspend_count}"
+                        "ResumeThread returned unexpected suspend count {previous_suspend_count} (expected 1; 0 means the thread was already resumed)"
                     ))
                 };
                 // It is already assigned, so killing the complete job handles
@@ -1043,13 +1038,13 @@ mod windows {
             if self.process.is_null() {
                 return Ok(());
             }
-            if unsafe { TerminateProcess(self.process, 1) } == 0
-                && unsafe { WaitForSingleObject(self.process, 0) } != WAIT_OBJECT_0
-            {
+            if unsafe { TerminateProcess(self.process, 1) } == 0 {
                 let process_error = last_error("TerminateProcess(suspended child)");
                 // SAFETY: this path runs before the initial thread is resumed.
                 // The handle remains owned here and the thread has run no child code.
-                if self.thread.is_null() || unsafe { TerminateThread(self.thread, 1) } == 0 {
+                if unsafe { WaitForSingleObject(self.process, 0) } != WAIT_OBJECT_0
+                    && (self.thread.is_null() || unsafe { TerminateThread(self.thread, 1) } == 0)
+                {
                     return Err(SupervisorError(format!(
                         "{process_error}; TerminateThread(suspended child) failed: {}",
                         last_error("TerminateThread")
@@ -1070,12 +1065,11 @@ mod windows {
         }
 
         fn terminate_resumed_or_suspended(&self) -> Result<(), SupervisorError> {
-            if unsafe { TerminateProcess(self.process, 1) } == 0
-                && unsafe { WaitForSingleObject(self.process, 0) } != WAIT_OBJECT_0
-            {
-                return Err(last_error(
-                    "TerminateProcess(child after Job Object failure)",
-                ));
+            if unsafe { TerminateProcess(self.process, 1) } == 0 {
+                let error = last_error("TerminateProcess(child after Job Object failure)");
+                if unsafe { WaitForSingleObject(self.process, 0) } != WAIT_OBJECT_0 {
+                    return Err(error);
+                }
             }
             match unsafe { WaitForSingleObject(self.process, 5_000) } {
                 WAIT_OBJECT_0 => Ok(()),
@@ -1093,7 +1087,7 @@ mod windows {
             unsafe {
                 WaitForSingleObject(
                     self.process,
-                    timeout.as_millis().min(u32::MAX as u128) as u32,
+                    timeout.as_millis().min((u32::MAX - 1) as u128) as u32,
                 );
             }
         }

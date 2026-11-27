@@ -1,8 +1,6 @@
 # CI on the owner's self-hosted Windows runner.
 #
-# Why this exists: the hosted `ci.yml` is blocked by GitHub billing, and only a
-# Windows machine with Rust can check the Tauri shell and the orion-rust
-# supervisor. This workflow runs the same quality gates locally, free of charge.
+# Runs Windows runtime checks on trusted repository refs.
 #
 # Prerequisite: register a self-hosted runner once (docs/CI_SELFHOSTED_RUNNER.md).
 
@@ -10,8 +8,9 @@ name: CI (self-hosted Windows)
 
 on:
   push:
-    branches: [master, "experiment/**"]
-  pull_request:
+    branches:
+      - master
+      - "experiment/**"
   workflow_dispatch:
 
 concurrency:
@@ -20,6 +19,9 @@ concurrency:
 
 jobs:
   quality:
+    if: github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/experiment/')
+    permissions:
+      contents: read
     runs-on: [self-hosted, windows]
     timeout-minutes: 90
     env:
@@ -31,6 +33,8 @@ jobs:
       ORION_PG_PORT: "15433"
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
           version: 9.12.0
@@ -40,7 +44,28 @@ jobs:
           cache: pnpm
       - uses: dtolnay/rust-toolchain@stable
         with:
-          components: clippy
+          components: clippy, rustfmt
+
+      - name: Choose workspace-local temporary directory
+        shell: pwsh
+        run: |
+          $path = Join-Path $env:GITHUB_WORKSPACE "orion-rust/target/ci-temp"
+          New-Item -ItemType Directory -Force $path | Out-Null
+          "TEMP=$path" >> $env:GITHUB_ENV
+          "TMP=$path" >> $env:GITHUB_ENV
+
+      - name: Check Rust formatting
+        working-directory: orion-rust
+        run: cargo fmt --check
+      - name: Test Rust supervisor
+        working-directory: orion-rust
+        run: cargo test --locked
+      - name: Lint Rust production targets
+        working-directory: orion-rust
+        run: cargo clippy --locked --lib --bins -- -D warnings
+      - name: Lint Rust test targets
+        working-directory: orion-rust
+        run: cargo clippy --locked --tests
 
       - name: Generate disposable sync key
         run: node -e "require('node:fs').appendFileSync(process.env.GITHUB_ENV, 'SYNC_SECRET=' + require('node:crypto').randomBytes(32).toString('base64') + '\n')"
@@ -68,13 +93,6 @@ jobs:
       - run: pnpm test:integration
       - run: pnpm build
 
-      # Rust parts that hosted CI could never check.
-      - name: orion-rust supervisor tests
-        working-directory: orion-rust
-        run: cargo test
-      - name: orion-rust clippy
-        working-directory: orion-rust
-        run: cargo clippy -- -D warnings
       - name: Tauri shell typecheck
         working-directory: apps/desktop/src-tauri
         run: cargo check

@@ -60,3 +60,9 @@ uses its own phase-file and API health checks.
 Provisioning and migrations run in separate Windows Jobs. A timeout ends
 the failed step and its descendants. PostgreSQL stays in the runtime Job
 for the normal shutdown sequence.
+
+
+A supervisor crash between creating a suspended Windows process and assigning
+it to its Job can leave that process suspended outside the Job. A stored PID
+alone cannot identify that process on a later launch because Windows can reuse
+PIDs.

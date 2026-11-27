@@ -92,8 +92,9 @@ pub fn prepare_postgres_binaries(paths: &RuntimePaths, version: &str) -> Result<
     }
     validate_generated_target(paths)?;
     ensure_no_link_components(&paths.effective_pg_dir)?;
-    if marker_matches(&paths.effective_pg_dir, version)? {
-        verify_pg_binaries(&paths.effective_pg_dir)?;
+    if marker_matches(&paths.effective_pg_dir, version)?
+        && verify_pg_mirror(&paths.packaged_pg_dir, &paths.effective_pg_dir).is_ok()
+    {
         prune_stale_copies(&paths.effective_pg_dir);
         return Ok(paths.effective_pg_dir.clone());
     }
@@ -108,7 +109,7 @@ pub fn prepare_postgres_binaries(paths: &RuntimePaths, version: &str) -> Result<
         .map_err(|error| format!("Не удалось подготовить копию PostgreSQL: {error}"))?;
     let staged_result = (|| {
         copy_tree_without_links(&paths.packaged_pg_dir, &stage)?;
-        verify_pg_binaries(&stage)?;
+        verify_pg_mirror(&paths.packaged_pg_dir, &stage)?;
         fs::write(stage.join(COPY_MARKER), version)
             .map_err(|error| format!("Не удалось отметить копию PostgreSQL: {error}"))?;
         Ok::<(), String>(())
@@ -324,8 +325,32 @@ fn copy_tree_without_links(source: &Path, target: &Path) -> Result<(), String> {
     Ok(())
 }
 
+const PG_EXECUTABLES: [&str; 3] = ["bin/initdb.exe", "bin/pg_ctl.exe", "bin/postgres.exe"];
+
+fn verify_pg_mirror(source: &Path, mirror: &Path) -> Result<(), String> {
+    verify_pg_binaries(mirror)?;
+    for name in PG_EXECUTABLES {
+        let original = source.join(name);
+        let copy = mirror.join(name);
+        ensure_no_link_components(&original)?;
+        ensure_no_link_components(&copy)?;
+        let digest = |path: &Path| -> io::Result<_> {
+            let mut file = fs::File::open(path)?;
+            let mut hash = Sha256::new();
+            io::copy(&mut file, &mut hash)?;
+            Ok(hash.finalize())
+        };
+        let expected = digest(&original).map_err(|error| format!("{name}: {error}"))?;
+        let actual = digest(&copy).map_err(|error| format!("{name}: {error}"))?;
+        if expected != actual {
+            return Err(format!("PostgreSQL mirror checksum mismatch: {name}"));
+        }
+    }
+    Ok(())
+}
+
 fn verify_pg_binaries(directory: &Path) -> Result<(), String> {
-    for name in ["bin/initdb.exe", "bin/pg_ctl.exe", "bin/postgres.exe"] {
+    for name in PG_EXECUTABLES {
         let path = directory.join(name);
         let metadata = fs::symlink_metadata(&path)
             .map_err(|error| format!("В каталоге PostgreSQL нет {name}: {error}"))?;
@@ -492,6 +517,11 @@ mod tests {
         assert!(!interrupted_stage.exists());
         assert!(!expired.exists());
         assert!(unrelated.is_dir());
+        let original = source.join("bin/postgres.exe");
+        let copy = target.join("bin/postgres.exe");
+        fs::write(&copy, b"damaged").unwrap();
+        prepare_postgres_binaries(&paths, "1.2.4").unwrap();
+        assert_eq!(fs::read(&copy).unwrap(), fs::read(&original).unwrap());
         fs::remove_dir_all(root).expect("cleanup");
         fs::remove_dir_all(pd).expect("cleanup fallback");
     }

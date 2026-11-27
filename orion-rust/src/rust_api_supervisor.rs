@@ -1111,8 +1111,7 @@ fn local_health(port: u16, timeout: Duration) -> Option<HealthEvidence> {
         "GET /system/health HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"
     )
     .ok()?;
-    let mut response = Vec::new();
-    stream.read_to_end(&mut response).ok()?;
+    let response = read_health_response(stream)?;
     let (header_bytes, body_bytes) = split_http_headers(&response)?;
     let headers = String::from_utf8_lossy(header_bytes);
     let status = headers
@@ -1147,6 +1146,16 @@ fn local_health(port: u16, timeout: Duration) -> Option<HealthEvidence> {
 
 /// Locate the end of the HTTP header block. Tolerates both CRLF and bare LF
 /// separators so a non-conforming loopback peer cannot break readiness probes.
+fn read_health_response(stream: impl Read) -> Option<Vec<u8>> {
+    const MAX_HEALTH_RESPONSE_BYTES: u64 = 64 * 1024;
+    let mut response = Vec::new();
+    stream
+        .take(MAX_HEALTH_RESPONSE_BYTES + 1)
+        .read_to_end(&mut response)
+        .ok()?;
+    (response.len() as u64 <= MAX_HEALTH_RESPONSE_BYTES).then_some(response)
+}
+
 fn split_http_headers(response: &[u8]) -> Option<(&[u8], &[u8])> {
     if let Some(at) = find_subslice(response, b"\r\n\r\n") {
         return Some((&response[..at], &response[at + 4..]));
@@ -1217,6 +1226,18 @@ mod unit_tests {
         }
         assert_eq!(output.len(), OUTPUT_LIMIT);
         assert_eq!(output.front(), Some(&10));
+    }
+
+    #[test]
+    fn health_response_rejects_an_oversized_body() {
+        let bytes = vec![b'x'; 64 * 1024 + 1];
+        assert!(read_health_response(bytes.as_slice()).is_none());
+        assert_eq!(
+            read_health_response(&bytes[..bytes.len() - 1])
+                .unwrap()
+                .len(),
+            64 * 1024
+        );
     }
 
     #[test]

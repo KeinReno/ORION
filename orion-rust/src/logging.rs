@@ -52,7 +52,17 @@ impl RuntimeLog {
 
 /// Одно структурное событие. `fields` мержится в корень записи.
 pub fn event(level: &str, stage: &str, message: &str, fields: serde_json::Value) {
-    let Ok(mut guard) = WRITER.lock() else { return };
+    event_with_writer(&WRITER, level, stage, message, fields);
+}
+
+fn event_with_writer(
+    writer: &Mutex<Option<RuntimeLog>>,
+    level: &str,
+    stage: &str,
+    message: &str,
+    fields: serde_json::Value,
+) {
+    let Ok(mut guard) = writer.lock() else { return };
     let Some(log) = guard.as_mut() else { return };
     let mut record = serde_json::json!({
         "ts": rfc3339_now(),
@@ -95,26 +105,32 @@ pub(super) fn rfc3339_now() -> String {
 mod tests {
     use super::*;
 
-    static LOG_TEST: Mutex<()> = Mutex::new(());
-
     #[test]
     fn event_without_init_is_a_noop() {
-        let _test = LOG_TEST.lock().unwrap();
         // До init() событие не паникует и никуда не пишет.
-        event("info", "test", "no-op", serde_json::json!({}));
+        event_with_writer(
+            &Mutex::new(None),
+            "info",
+            "test",
+            "no-op",
+            serde_json::json!({}),
+        );
     }
 
     #[test]
     fn event_writes_json_line_with_merged_fields() {
-        let _test = LOG_TEST.lock().unwrap();
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("target")
             .join("logging-tests")
             .join(format!("orion-logging-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).unwrap();
-        init(&root);
-        event(
+        let writer = Mutex::new(Some(RuntimeLog {
+            path: root.join("runtime.jsonl"),
+            file: None,
+        }));
+        event_with_writer(
+            &writer,
             "info",
             "startup",
             "probe",
@@ -126,10 +142,7 @@ mod tests {
         assert_eq!(parsed["stage"], "startup");
         assert_eq!(parsed["elapsedMs"], 42);
         assert!(parsed["ts"].is_string());
-        let _ = std::fs::remove_dir_all(&root);
-        // Сброс глобального состояния, чтобы другие тесты не писали в удалённый каталог.
-        if let Ok(mut guard) = WRITER.lock() {
-            *guard = None;
-        }
+        drop(writer);
+        std::fs::remove_dir_all(&root).unwrap();
     }
 }

@@ -13,6 +13,7 @@ use crate::rust_payload::{
 };
 use serde::Deserialize;
 use std::fs;
+use std::io::Read;
 use std::path::{Path, PathBuf};
 
 #[derive(Debug)]
@@ -73,7 +74,7 @@ pub struct PayloadSupervisorAdapter {
     data_dir: PathBuf,
     public_key_pem: Option<Vec<u8>>,
     entrypoint_index: usize,
-    selected: Option<InstalledSelection>,
+    selected_trial_tag: Option<String>,
 }
 
 impl PayloadSupervisorAdapter {
@@ -88,7 +89,7 @@ impl PayloadSupervisorAdapter {
             data_dir: data_dir.into(),
             public_key_pem,
             entrypoint_index,
-            selected: None,
+            selected_trial_tag: None,
         }
     }
 
@@ -107,7 +108,7 @@ impl PayloadSupervisorAdapter {
             &crypto,
         )?;
         let command = command_for_selection(template, &selection, self.entrypoint_index)?;
-        self.selected = Some(selection);
+        self.selected_trial_tag = command.trial.then(|| command.build_tag.clone());
         Ok(command)
     }
 
@@ -115,31 +116,19 @@ impl PayloadSupervisorAdapter {
     /// gate must already have checked exact UI ACK, HTTP success, database=ok,
     /// and (on Windows) listener ownership by the API Job.
     pub fn settle_trial(&mut self, succeeded: bool) -> Result<(), AdapterError> {
-        let selection = self
-            .selected
-            .as_ref()
+        let tag = self
+            .selected_trial_tag
+            .as_deref()
             .ok_or(AdapterError::NoSelectedTrial)?;
-        if !selection.trial {
-            return Err(AdapterError::NoSelectedTrial);
-        }
         let settled = if succeeded {
-            acknowledge_installed_trial(
-                &self.data_dir,
-                Some(&build_tag(&selection.root)?),
-                true,
-                true,
-            )?
+            acknowledge_installed_trial(&self.data_dir, Some(tag), true, true)?
         } else {
             rollback_installed_trial(&self.data_dir)?
         };
         if !settled {
             return Err(AdapterError::SettleRejected);
         }
-        if succeeded {
-            if let Some(selected) = self.selected.as_mut() {
-                selected.trial = false;
-            }
-        }
+        self.selected_trial_tag = None;
         Ok(())
     }
 }
@@ -157,9 +146,11 @@ fn command_for_selection(
     let api = selection.root.join("api");
     let main = api.join("dist").join("main.js");
     let web = selection.root.join("web");
-    if !main.is_file() || !api.join("package.json").is_file() || !web.join("index.html").is_file() {
-        return Err(AdapterError::InvalidRuntime);
+    for directory in [&selection.root, &api, &api.join("dist"), &web] {
+        check_path(directory, true)?;
     }
+    check_path(&main, false)?;
+    check_path(&web.join("index.html"), false)?;
     let mut command = template.clone();
     let arg = command
         .args
@@ -167,12 +158,16 @@ fn command_for_selection(
         .ok_or(AdapterError::InvalidCommand)?;
     *arg = main.into_os_string();
     command.cwd = api.clone();
-    let build = read_build(&selection.root)?;
+    let build: BuildFile = read_runtime_json(&selection.root.join("build.json"))?;
+    if let Some(id) = selection.id.as_deref() {
+        if !crate::rust_payload::tag_is_valid(&build.tag)
+            || id.rsplit_once('-').map(|(tag, _)| tag) != Some(build.tag.as_str())
+        {
+            return Err(AdapterError::InvalidRuntime);
+        }
+    }
     command.build_tag = build.tag.clone();
-    let package: ApiPackage = serde_json::from_slice(
-        &fs::read(api.join("package.json")).map_err(|_| AdapterError::InvalidRuntime)?,
-    )
-    .map_err(|_| AdapterError::InvalidRuntime)?;
+    let package: ApiPackage = read_runtime_json(&api.join("package.json"))?;
     set_env(&mut command, "APP_VERSION", package.version);
     set_env(&mut command, "ORION_BUILD_TAG", build.tag);
     set_env(&mut command, "ORION_BUILD_COMMIT", build.commit);
@@ -192,16 +187,34 @@ fn command_for_selection(
     Ok(command)
 }
 
-fn build_tag(root: &Path) -> Result<String, AdapterError> {
-    let build = read_build(root)?;
-    if !crate::rust_payload::tag_is_valid(&build.tag) {
-        return Err(AdapterError::InvalidRuntime);
+fn check_path(path: &Path, directory: bool) -> Result<(), AdapterError> {
+    let metadata = fs::symlink_metadata(path).map_err(|_| AdapterError::InvalidRuntime)?;
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+        if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+            return Err(AdapterError::InvalidRuntime);
+        }
     }
-    Ok(build.tag)
+    if (directory && metadata.is_dir()) || (!directory && metadata.is_file()) {
+        Ok(())
+    } else {
+        Err(AdapterError::InvalidRuntime)
+    }
 }
 
-fn read_build(root: &Path) -> Result<BuildFile, AdapterError> {
-    let bytes = fs::read(root.join("build.json")).map_err(|_| AdapterError::InvalidRuntime)?;
+fn read_runtime_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, AdapterError> {
+    const MAX_METADATA_BYTES: u64 = 1024 * 1024;
+    check_path(path, false)?;
+    let file = fs::File::open(path).map_err(|_| AdapterError::InvalidRuntime)?;
+    let mut bytes = Vec::new();
+    file.take(MAX_METADATA_BYTES + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|_| AdapterError::InvalidRuntime)?;
+    if bytes.len() as u64 > MAX_METADATA_BYTES {
+        return Err(AdapterError::InvalidRuntime);
+    }
     serde_json::from_slice(&bytes).map_err(|_| AdapterError::InvalidRuntime)
 }
 
@@ -272,6 +285,67 @@ mod tests {
             command.base_env.get(std::ffi::OsStr::new("APP_VERSION")),
             Some(&std::ffi::OsString::from("1.2.3"))
         );
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn rejects_changed_payload_tag_and_oversized_build_metadata() {
+        let root = temp();
+        let mut template = ApiCommand::new("node.exe", "old/api", "data", 4400);
+        template.args.push(OsString::from("old/api/dist/main.js"));
+        let selection = InstalledSelection {
+            root: root.clone(),
+            id: Some("v1.2.3-abcdef0123456789".into()),
+            trial: true,
+            failed: None,
+        };
+        fs::write(root.join("build.json"), r#"{"tag":"v1.2.4"}"#).unwrap();
+        assert!(matches!(
+            command_for_selection(&template, &selection, 0),
+            Err(AdapterError::InvalidRuntime)
+        ));
+        let oversized = format!(
+            r#"{{"tag":"v1.2.3","commit":"{}"}}"#,
+            "x".repeat(1024 * 1024)
+        );
+        fs::write(root.join("build.json"), oversized).unwrap();
+        assert!(matches!(
+            command_for_selection(&template, &selection, 0),
+            Err(AdapterError::InvalidRuntime)
+        ));
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn trial_settlement_uses_selected_tag_and_can_only_happen_once() {
+        use crate::rust_payload::{
+            read_selection_state, write_selection_state_atomic, SelectionState,
+        };
+        let root = temp();
+        let id = "v1.2.3-abcdef0123456789";
+        let state = SelectionState {
+            trial: Some(id.into()),
+            ..SelectionState::default()
+        };
+        let mut adapter = PayloadSupervisorAdapter::new(&root, &root, None, 0);
+
+        for succeeded in [true, false] {
+            write_selection_state_atomic(&root, &state).unwrap();
+            adapter.selected_trial_tag = Some("v1.2.3".into());
+            fs::write(root.join("build.json"), r#"{"tag":"v1.2.4"}"#).unwrap();
+
+            adapter.settle_trial(succeeded).unwrap();
+            let settled = read_selection_state(&root).unwrap();
+            if succeeded {
+                assert_eq!(settled.active.as_deref(), Some(id));
+            } else {
+                assert_eq!(settled.failed.as_deref(), Some(id));
+            }
+            assert!(matches!(
+                adapter.settle_trial(succeeded),
+                Err(AdapterError::NoSelectedTrial)
+            ));
+        }
         fs::remove_dir_all(root).unwrap();
     }
 
