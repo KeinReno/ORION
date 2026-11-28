@@ -1,0 +1,61 @@
+{
+  "manifestVersion": 1,
+  "skillSet": "orion-rust-skills",
+  "skillSetVersion": "2026.11.28.1",
+  "baselineCommit": "2804ca3b2e348026b21944e95c2a661af6e70c7f",
+  "baselineNote": "Skill files were reviewed as local working-tree content; baselineCommit identifies the ORION-Rust code base, not a committed skill snapshot.",
+  "createdDate": "2026-11-28",
+  "sourceDirectory": ".agents/skills",
+  "skills": [
+    {
+      "name": "orion-accessibility",
+      "version": "2026.11.28.1",
+      "sha256": "94016737a392aca42c5f50153f5452ff851559b645c50b2d1b2abfcfb9bbf5d0"
+    },
+    {
+      "name": "orion-design-research",
+      "version": "2026.11.28.1",
+      "sha256": "495f0dc049a1887d55c6e3cb8087e9191d4a6ed48c565d9e84ead780fde3f08c"
+    },
+    {
+      "name": "orion-design-system",
+      "version": "2026.11.28.1",
+      "sha256": "3db8d69f282d6f31e3ca0bb843585f7c81287512e6ddef983f6604731d744029"
+    },
+    {
+      "name": "orion-motion-engineering",
+      "version": "2026.11.28.1",
+      "sha256": "f4065302a018cfa6d3258b1b5f201f29ee92638f3633532a36fe3df0683d430c"
+    },
+    {
+      "name": "orion-release-gate",
+      "version": "2026.11.28.1",
+      "sha256": "ce946166cfbf128632dc8910c1c2c79401140e0e43ac1ed64b9f32c2603c5915"
+    },
+    {
+      "name": "orion-ui-architecture",
+      "version": "2026.11.28.1",
+      "sha256": "3016873362cdd9f3d90b3795b50d0909e1fdcaddfafa19c2c3468ba54c436154"
+    },
+    {
+      "name": "orion-ui-audit",
+      "version": "2026.11.28.1",
+      "sha256": "747b0a66e6cc5b523ad331712c00eeb40f169e65c1034b6dfbb9121b18b77a71"
+    },
+    {
+      "name": "orion-ui-implementation",
+      "version": "2026.11.28.1",
+      "sha256": "7a3d9286d20f7d6ec95090e104f015911cd4e0e0a9aac28ded1d57db10da0912"
+    },
+    {
+      "name": "orion-ux-engineering",
+      "version": "2026.11.28.1",
+      "sha256": "6cd3105ce1d4befe6360515b68e0325723f93babef0c6f9deef55a21360d8826"
+    },
+    {
+      "name": "orion-visual-regression",
+      "version": "2026.11.28.1",
+      "sha256": "c31dad8bf03fc208299851fc3db846c8d1bdfd33ae1dfdcb502bf07485910763"
+    }
+  ]
+}

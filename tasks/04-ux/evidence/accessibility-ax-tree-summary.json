@@ -1,0 +1,382 @@
+[
+  {
+    "role": "main",
+    "name": ""
+  },
+  {
+    "role": "button",
+    "name": "Открепить меню"
+  },
+  {
+    "role": "button",
+    "name": "Создать второй сайдбар"
+  },
+  {
+    "role": "button",
+    "name": "ноябрь 2026 г."
+  },
+  {
+    "role": "button",
+    "name": "E E2E ux-accessibility-modes"
+  },
+  {
+    "role": "button",
+    "name": "Выйти"
+  },
+  {
+    "role": "button",
+    "name": "Контекст пространства"
+  },
+  {
+    "role": "button",
+    "name": "Поиск и команды"
+  },
+  {
+    "role": "button",
+    "name": "Второй сайдбар"
+  },
+  {
+    "role": "button",
+    "name": "Учётная запись"
+  },
+  {
+    "role": "button",
+    "name": "Сменить пространство"
+  },
+  {
+    "role": "button",
+    "name": "Уведомления"
+  },
+  {
+    "role": "button",
+    "name": "Сообщить о баге или предложить идею"
+  },
+  {
+    "role": "button",
+    "name": "Настройки"
+  },
+  {
+    "role": "navigation",
+    "name": "Разделы"
+  },
+  {
+    "role": "button",
+    "name": "Назад (Alt+←)"
+  },
+  {
+    "role": "button",
+    "name": "Вперёд (Alt+→)"
+  },
+  {
+    "role": "button",
+    "name": "Инструменты"
+  },
+  {
+    "role": "button",
+    "name": "Раскладки"
+  },
+  {
+    "role": "button",
+    "name": "E2E ux-accessibility-modes — личное пространство Пространство: E2E ux-accessibility-modes — личное пространство"
+  },
+  {
+    "role": "button",
+    "name": "Скрыть контекст пространства"
+  },
+  {
+    "role": "button",
+    "name": "Дашборд"
+  },
+  {
+    "role": "button",
+    "name": "Инбокс"
+  },
+  {
+    "role": "button",
+    "name": "Обзор"
+  },
+  {
+    "role": "button",
+    "name": "Architect"
+  },
+  {
+    "role": "button",
+    "name": "Папка «Работа», разделов: 10"
+  },
+  {
+    "role": "button",
+    "name": "Задачи"
+  },
+  {
+    "role": "button",
+    "name": "Календарь"
+  },
+  {
+    "role": "button",
+    "name": "Заметки"
+  },
+  {
+    "role": "button",
+    "name": "База знаний"
+  },
+  {
+    "role": "button",
+    "name": "Проекты"
+  },
+  {
+    "role": "button",
+    "name": "Цели"
+  },
+  {
+    "role": "button",
+    "name": "Время"
+  },
+  {
+    "role": "button",
+    "name": "Привычки"
+  },
+  {
+    "role": "button",
+    "name": "Возможности"
+  },
+  {
+    "role": "button",
+    "name": "Списки"
+  },
+  {
+    "role": "button",
+    "name": "Папка «Семья и дом», разделов: 3"
+  },
+  {
+    "role": "button",
+    "name": "Дом"
+  },
+  {
+    "role": "button",
+    "name": "Контакты"
+  },
+  {
+    "role": "button",
+    "name": "Питомцы"
+  },
+  {
+    "role": "button",
+    "name": "Папка «Деньги и склад», разделов: 2"
+  },
+  {
+    "role": "button",
+    "name": "Финансы"
+  },
+  {
+    "role": "button",
+    "name": "Склад"
+  },
+  {
+    "role": "button",
+    "name": "Папка «Файлы и система», разделов: 3"
+  },
+  {
+    "role": "button",
+    "name": "Документы"
+  },
+  {
+    "role": "button",
+    "name": "Резервные копии"
+  },
+  {
+    "role": "button",
+    "name": "Orion Send"
+  },
+  {
+    "role": "button",
+    "name": "Новая папка"
+  },
+  {
+    "role": "heading",
+    "name": "ЗАКРЕПЛЕНО"
+  },
+  {
+    "role": "heading",
+    "name": "ПРОЕКТЫ 0"
+  },
+  {
+    "role": "heading",
+    "name": "ВАШИ РАЗДЕЛЫ"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Дашборд"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Инбокс"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Обзор"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Architect"
+  },
+  {
+    "role": "button",
+    "name": "Действия с папкой «Работа»"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Задачи"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Календарь"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Заметки"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: База знаний"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Проекты"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Цели"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Время"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Привычки"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Возможности"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Списки"
+  },
+  {
+    "role": "button",
+    "name": "Действия с папкой «Семья и дом»"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Дом"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Контакты"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Питомцы"
+  },
+  {
+    "role": "button",
+    "name": "Действия с папкой «Деньги и склад»"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Финансы"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Склад"
+  },
+  {
+    "role": "button",
+    "name": "Действия с папкой «Файлы и система»"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Документы"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Резервные копии"
+  },
+  {
+    "role": "button",
+    "name": "Ещё действия: Orion Send"
+  },
+  {
+    "role": "button",
+    "name": "Настройки модуля"
+  },
+  {
+    "role": "button",
+    "name": "Контекстная панель: ресурсы, связи, свойства"
+  },
+  {
+    "role": "button",
+    "name": "Сделать плавающим окном"
+  },
+  {
+    "role": "button",
+    "name": "Переместить во второй сайдбар"
+  },
+  {
+    "role": "heading",
+    "name": "Добрый вечер, E2E ux-accessibility-modes"
+  },
+  {
+    "role": "heading",
+    "name": "Финансы"
+  },
+  {
+    "role": "button",
+    "name": "Открыть: Финансы"
+  },
+  {
+    "role": "heading",
+    "name": "Аналитика"
+  },
+  {
+    "role": "button",
+    "name": "0 ОТКРЫТО"
+  },
+  {
+    "role": "button",
+    "name": "0 В РАБОТЕ"
+  },
+  {
+    "role": "button",
+    "name": "0 ПРОСРОЧЕНО"
+  },
+  {
+    "role": "button",
+    "name": "0 НА СЕГОДНЯ"
+  },
+  {
+    "role": "button",
+    "name": "0 БЛИЖАЙШИЕ 7 ДНЕЙ"
+  },
+  {
+    "role": "button",
+    "name": "0 ЖДУТ ЗАВИСИМОСТЬ"
+  },
+  {
+    "role": "button",
+    "name": "Добавить"
+  },
+  {
+    "role": "button",
+    "name": "Записать мысль"
+  },
+  {
+    "role": "button",
+    "name": "Понятно"
+  },
+  {
+    "role": "button",
+    "name": "Вынести вкладку «Личный»"
+  }
+]

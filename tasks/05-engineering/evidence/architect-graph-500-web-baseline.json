@@ -1,0 +1,85 @@
+{
+  "surface": "full ORION web app (Next production build), Architect ArchitectureCanvas / React Flow",
+  "runtime": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+    "viewport": "1280x800",
+    "headless": true,
+    "apiUrl": "http://localhost:4142",
+    "webUrl": "http://localhost:3142"
+  },
+  "fixture": {
+    "nodes": 500,
+    "edges": 499,
+    "renderedNodes": 500,
+    "renderedEdges": 499,
+    "diagramId": "555b830e-8d10-4ae0-a836-cd1601bd977e"
+  },
+  "timingsMs": {
+    "graphReady": 1595.64,
+    "pan": [
+      41.81,
+      62.75,
+      53.43,
+      57.12,
+      55.69
+    ],
+    "zoom": [
+      56.69,
+      39.29,
+      46.6,
+      38.99,
+      44.4
+    ],
+    "drag": [
+      1554.1,
+      1249.48,
+      1594.92,
+      1434,
+      1416.87
+    ],
+    "selectionToInspector": 30.41,
+    "nodeStateUiCommit": 120.85,
+    "nodeStateServerSave": 548.57
+  },
+  "longTasksMs": [
+    83,
+    56,
+    288,
+    54,
+    216,
+    163,
+    212,
+    192,
+    83,
+    155,
+    184,
+    180,
+    180,
+    80,
+    150,
+    203,
+    52,
+    272,
+    72,
+    268,
+    62,
+    90,
+    154,
+    208,
+    204,
+    66,
+    208,
+    82,
+    152,
+    201,
+    217,
+    52,
+    227,
+    87,
+    168,
+    105,
+    158
+  ],
+  "pageErrors": [],
+  "limitation": "Single browser session; five samples per gesture. This is an actual app browser baseline, not WebView2/Tauri evidence or a statistically stable p95."
+}

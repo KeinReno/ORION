@@ -1,0 +1,2256 @@
+{
+  "theme": "precision",
+  "count": 250,
+  "samples": [
+    {
+      "text": "К рабочей области",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "ORION",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "Дашборд",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(201, 168, 106)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 1.98,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(201, 168, 106)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 1.98,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "Дашборд",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "Дашборд",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Дашборд",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Инбокс",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Инбокс",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Инбокс",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Инбокс",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Обзор",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Обзор",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Обзор",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Обзор",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Architect",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Architect",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Architect",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Architect",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "РАБОТА 10",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "РАБОТА",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "10",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Действия с папкой «Работа»",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Задачи",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Задачи",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Задачи",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Задачи",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Календарь",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Календарь",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Календарь",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Календарь",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Заметки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Заметки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Заметки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Заметки",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "База знаний",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "База знаний",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "База знаний",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: База знаний",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Проекты",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Проекты",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Проекты",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Проекты",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Цели",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Цели",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Цели",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Цели",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Время",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Время",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Время",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Время",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Привычки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Привычки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Привычки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Привычки",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Возможности",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Возможности",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Возможности",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Возможности",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Списки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Списки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Списки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Списки",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "СЕМЬЯ И ДОМ 3",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "СЕМЬЯ И ДОМ",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "3",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Действия с папкой «Семья и дом»",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Дом",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Дом",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Дом",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Дом",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Контакты",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Контакты",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Контакты",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Контакты",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Питомцы",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Питомцы",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Питомцы",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Питомцы",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "ДЕНЬГИ И СКЛАД 2",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "ДЕНЬГИ И СКЛАД",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "2",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Действия с папкой «Деньги и склад»",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Финансы",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Финансы",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Финансы",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Финансы",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Склад",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Склад",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Склад",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Склад",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "ФАЙЛЫ И СИСТЕМА 3",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "ФАЙЛЫ И СИСТЕМА",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "3",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Действия с папкой «Файлы и система»",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Документы",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Документы",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Документы",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Документы",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Резервные копии",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Резервные копии",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Резервные копии",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Резервные копии",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Orion Send",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Orion Send",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Orion Send",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Ещё действия: Orion Send",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Новая папка",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Открепить",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Открепить",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Создать второй сайдбар",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "ноябрь 2026 г.",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "E E2E ux-accessibility-modes",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "E",
+      "foreground": "rgb(222, 192, 139)",
+      "background": "rgb(201, 168, 106)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 1.29,
+      "threshold": 4.5
+    },
+    {
+      "text": "E2E ux-accessibility-modes",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Выйти",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Назад (Alt+←)",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Вперёд (Alt+→)",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Контекст пространства",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "E2E ux-accessibility-modes — личное пространство",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "/",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Поиск и команды",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Второй сайдбар",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "E",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "E",
+      "foreground": "rgb(222, 192, 139)",
+      "background": "rgb(201, 168, 106)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 1.29,
+      "threshold": 4.5
+    },
+    {
+      "text": "Инструменты",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Раскладки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Сменить пространство",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "Уведомления",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Сообщить о баге или предложить идею",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Настройки",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "E E2E ux-accessibility-modes — личное пространство Пространство: E2E u",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "E",
+      "foreground": "rgb(222, 192, 139)",
+      "background": "rgb(201, 168, 106)",
+      "fontSizePx": 12,
+      "large": false,
+      "ratio": 1.29,
+      "threshold": 4.5
+    },
+    {
+      "text": "E2E ux-accessibility-modes — личное пространство",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "Пространство: E2E ux-accessibility-modes — личное пространство",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "Скрыть контекст пространства",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Найти проект в пространстве",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 15,
+      "large": false,
+      "ratio": 16.7,
+      "threshold": 4.5
+    },
+    {
+      "text": "ЗАКРЕПЛЕНО",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Закрепляйте проекты через меню рядом с названием.",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "ПРОЕКТЫ 0",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "ПРОЕКТЫ",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "0",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Проектов пока нет. Создайте первый в разделе «Проекты».",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "ВАШИ РАЗДЕЛЫ",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.77,
+      "threshold": 4.5
+    },
+    {
+      "text": "Закрепления — на этом устройстве",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(15, 16, 18)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.64,
+      "threshold": 4.5
+    },
+    {
+      "text": "Дашборд",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 15.73,
+      "threshold": 4.5
+    },
+    {
+      "text": "Настройки модуля",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 6.69,
+      "threshold": 4.5
+    },
+    {
+      "text": "Контекстная панель: ресурсы, связи, свойства",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 6.69,
+      "threshold": 4.5
+    },
+    {
+      "text": "Сделать плавающим окном",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 6.69,
+      "threshold": 4.5
+    },
+    {
+      "text": "Переместить во второй сайдбар",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 6.69,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 2.17,
+      "threshold": 4.5
+    },
+    {
+      "text": "Добрый вечер, E2E ux-accessibility-modes",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 24,
+      "large": true,
+      "ratio": 15.73,
+      "threshold": 3
+    },
+    {
+      "text": "суббота, 28 ноября",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 8.26,
+      "threshold": 4.5
+    },
+    {
+      "text": "Быстрый ввод",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 15,
+      "large": false,
+      "ratio": 14.61,
+      "threshold": 4.5
+    },
+    {
+      "text": "Добавить",
+      "foreground": "rgb(22, 23, 26)",
+      "background": "rgb(201, 168, 106)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 7.93,
+      "threshold": 4.5
+    },
+    {
+      "text": "Как устроен день",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 14,
+      "large": false,
+      "ratio": 14.61,
+      "threshold": 4.5
+    },
+    {
+      "text": "1. Захват. Мысль — в поле сверху или Ctrl+Shift+N. По умолчанию она по",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 12,
+      "large": false,
+      "ratio": 7.67,
+      "threshold": 4.5
+    },
+    {
+      "text": "1. Захват.",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 12,
+      "large": false,
+      "ratio": 14.61,
+      "threshold": 4.5
+    },
+    {
+      "text": "2. Разбор. В инбоксе «На сегодня» делает задачу со сроком до конца дня",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 12,
+      "large": false,
+      "ratio": 7.67,
+      "threshold": 4.5
+    },
+    {
+      "text": "2. Разбор.",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 12,
+      "large": false,
+      "ratio": 14.61,
+      "threshold": 4.5
+    },
+    {
+      "text": "3. Сегодня. Просроченное, фокус и таймер — на этой панели.",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 12,
+      "large": false,
+      "ratio": 7.67,
+      "threshold": 4.5
+    },
+    {
+      "text": "3. Сегодня.",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 12,
+      "large": false,
+      "ratio": 14.61,
+      "threshold": 4.5
+    },
+    {
+      "text": "Записать мысль",
+      "foreground": "rgb(22, 23, 26)",
+      "background": "rgb(201, 168, 106)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 7.93,
+      "threshold": 4.5
+    },
+    {
+      "text": "Понятно",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 13,
+      "large": false,
+      "ratio": 14.61,
+      "threshold": 4.5
+    },
+    {
+      "text": "Финансы",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 18,
+      "large": false,
+      "ratio": 14.61,
+      "threshold": 4.5
+    },
+    {
+      "text": "Открыть: Финансы",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 6.69,
+      "threshold": 4.5
+    },
+    {
+      "text": "Заведите счёт, чтобы видеть баланс здесь.",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.67,
+      "threshold": 4.5
+    },
+    {
+      "text": "Аналитика",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 18,
+      "large": false,
+      "ratio": 14.61,
+      "threshold": 4.5
+    },
+    {
+      "text": "Личный",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 1.14,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 1.14,
+      "threshold": 4.5
+    },
+    {
+      "text": "Личный",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 1.14,
+      "threshold": 4.5
+    },
+    {
+      "text": "Проекты",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 2.17,
+      "threshold": 4.5
+    },
+    {
+      "text": "Проекты",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 2.17,
+      "threshold": 4.5
+    },
+    {
+      "text": "Цели",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 2.17,
+      "threshold": 4.5
+    },
+    {
+      "text": "Цели",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 2.17,
+      "threshold": 4.5
+    },
+    {
+      "text": "Журнал",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 2.17,
+      "threshold": 4.5
+    },
+    {
+      "text": "Журнал",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 2.17,
+      "threshold": 4.5
+    },
+    {
+      "text": "ИИ",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 2.17,
+      "threshold": 4.5
+    },
+    {
+      "text": "ИИ",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(255, 255, 255)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 2.17,
+      "threshold": 4.5
+    },
+    {
+      "text": "Вынести вкладку «Личный»",
+      "foreground": "rgb(178, 176, 169)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 7.67,
+      "threshold": 4.5
+    },
+    {
+      "text": "0 ОТКРЫТО",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 15.73,
+      "threshold": 4.5
+    },
+    {
+      "text": "0",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 24,
+      "large": true,
+      "ratio": 15.73,
+      "threshold": 3
+    },
+    {
+      "text": "ОТКРЫТО",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.2,
+      "threshold": 4.5
+    },
+    {
+      "text": "0 В РАБОТЕ",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 15.73,
+      "threshold": 4.5
+    },
+    {
+      "text": "0",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 24,
+      "large": true,
+      "ratio": 15.73,
+      "threshold": 3
+    },
+    {
+      "text": "В РАБОТЕ",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.2,
+      "threshold": 4.5
+    },
+    {
+      "text": "0 ПРОСРОЧЕНО",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 15.73,
+      "threshold": 4.5
+    },
+    {
+      "text": "0",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 24,
+      "large": true,
+      "ratio": 15.73,
+      "threshold": 3
+    },
+    {
+      "text": "ПРОСРОЧЕНО",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.2,
+      "threshold": 4.5
+    },
+    {
+      "text": "0 НА СЕГОДНЯ",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 15.73,
+      "threshold": 4.5
+    },
+    {
+      "text": "0",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 24,
+      "large": true,
+      "ratio": 15.73,
+      "threshold": 3
+    },
+    {
+      "text": "НА СЕГОДНЯ",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.2,
+      "threshold": 4.5
+    },
+    {
+      "text": "0 БЛИЖАЙШИЕ 7 ДНЕЙ",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 15.73,
+      "threshold": 4.5
+    },
+    {
+      "text": "0",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 24,
+      "large": true,
+      "ratio": 15.73,
+      "threshold": 3
+    },
+    {
+      "text": "БЛИЖАЙШИЕ 7 ДНЕЙ",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.2,
+      "threshold": 4.5
+    },
+    {
+      "text": "0 ЖДУТ ЗАВИСИМОСТЬ",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 16,
+      "large": false,
+      "ratio": 15.73,
+      "threshold": 4.5
+    },
+    {
+      "text": "0",
+      "foreground": "rgb(242, 240, 234)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 24,
+      "large": true,
+      "ratio": 15.73,
+      "threshold": 3
+    },
+    {
+      "text": "ЖДУТ ЗАВИСИМОСТЬ",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(22, 23, 26)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 7.2,
+      "threshold": 4.5
+    },
+    {
+      "text": "создано 0",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 6.69,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(178, 176, 169)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 1.15,
+      "threshold": 4.5
+    },
+    {
+      "text": "выполнено 0",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 6.69,
+      "threshold": 4.5
+    },
+    {
+      "text": "",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(201, 168, 106)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 1.1,
+      "threshold": 4.5
+    },
+    {
+      "text": "очередь не изменилась",
+      "foreground": "rgb(166, 164, 159)",
+      "background": "rgb(29, 30, 34)",
+      "fontSizePx": 11,
+      "large": false,
+      "ratio": 6.69,
+      "threshold": 4.5
+    }
+  ]
+}

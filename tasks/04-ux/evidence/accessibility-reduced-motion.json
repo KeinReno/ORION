@@ -1,0 +1,207 @@
+{
+  "active": true,
+  "running": 131,
+  "animationsLongerThan10ms": 0,
+  "transitions": [
+    {
+      "name": "next-route-announcer",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "a",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "aside",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "img",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "span",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "nav",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "button",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "span",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "span",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "span",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "svg",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "rect",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "rect",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "rect",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "rect",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "span",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "span",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "button",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "svg",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "circle",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "circle",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "circle",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "div",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "button",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "span",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "svg",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "polyline",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "path",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    },
+    {
+      "name": "span",
+      "duration": "1e-05s",
+      "animation": "1e-05s"
+    }
+  ]
+}

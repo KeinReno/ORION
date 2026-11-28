@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORION — выбор визуального направления</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101113;--surface:#18191c;--surface2:#202226;--line:#383a40;--text:#eeeef0;--muted:#b4b6bd;--subtle:#999da6;--gold:#c9a86a;--blue:#6baaff;--danger:#f08c91;font:14px/1.5 "Onest Variable","Segoe UI Variable","Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.page{max-width:1760px;margin:0 auto;padding:30px 32px 64px}.eyebrow{color:var(--subtle);font-size:11px;letter-spacing:.09em;text-transform:uppercase}.head{display:flex;align-items:flex-start;gap:20px;margin-bottom:24px}.head-copy{max-width:900px}.head h1{font-size:28px;line-height:1.2;margin:7px 0 8px;letter-spacing:-.025em}.head p{margin:0;color:var(--muted)}.head-actions{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.action{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:5px;background:var(--surface);text-decoration:none;font-size:12px}.action.primary{background:var(--gold);border-color:var(--gold);color:#16171a;font-weight:650}.status{display:flex;align-items:center;gap:8px;margin:0 0 22px;padding:10px 13px;background:#c9a86a13;border:1px solid #c9a86a45;border-radius:5px;color:#e7d4ae;font-size:12px}.status b{color:var(--gold)}.compare-head{display:flex;align-items:center;gap:12px;margin:24px 0 12px}.compare-head h2{font-size:17px;margin:0}.compare-head p{margin:0 0 0 auto;color:var(--subtle);font-size:11px}.directions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}.direction{min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--muted);font-size:12px}.direction[aria-pressed="true"]{border-color:var(--gold);color:var(--text);background:color-mix(in srgb,var(--gold) 12%,var(--surface))}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px}.shot-card{border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden;min-width:0}.shot-top{display:flex;align-items:center;gap:10px;min-height:43px;padding:0 13px;border-bottom:1px solid var(--line)}.shot-top strong{font-size:12px}.shot-top span{margin-left:auto;color:var(--subtle);font-size:10px}.shot{display:block;background:#0c0d0f;aspect-ratio:16/9;overflow:hidden}.shot img{display:block;width:100%;height:100%;object-fit:contain}.shot-caption{padding:8px 12px;color:var(--subtle);font-size:10px}.summary{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:14px}.table-card,.precision-card{border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}.table-card h2,.precision-card h2{font-size:14px;margin:0;padding:13px 15px;border-bottom:1px solid var(--line)}table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}th{color:var(--subtle);font-weight:500;background:var(--surface2)}td:first-child{color:var(--text);font-weight:600;width:118px}td{color:var(--muted)}tr:last-child td{border-bottom:0}.precision-card .body{padding:13px 15px}.precision-card ul{padding-left:18px;margin:8px 0 13px;color:var(--muted);font-size:11px}.precision-card li+li{margin-top:5px}.precision-card h3{font-size:11px;margin:13px 0 0}.detail{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.detail article{padding:14px 15px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}.detail h3{margin:0 0 5px;font-size:12px}.detail p{margin:0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:16px;margin-top:21px;color:var(--subtle);font-size:10px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:1100px){.page{padding:22px 18px 48px}.summary{grid-template-columns:1fr}.precision-card .body{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.precision-card h3:first-of-type{margin-top:0}.head{flex-direction:column}.head-actions{margin-left:0;justify-content:flex-start}}
+    @media(max-width:700px){.page{padding:17px 12px 40px}.head h1{font-size:23px}.comparison{grid-template-columns:1fr}.shot-card .shot{aspect-ratio:16/9}.compare-head{align-items:flex-start;flex-direction:column}.compare-head p{margin:0}.directions{display:grid;grid-template-columns:1fr}.direction{text-align:left}.detail{grid-template-columns:1fr}.precision-card .body{display:block}table{font-size:10px}th,td{padding:7px 6px}td:first-child{width:83px}.foot{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <div class="head-copy">
+        <div class="eyebrow">ORION · Task 03.1</div>
+        <h1>Запись выбора визуального направления</h1>
+        <p>Историческое сравнение Task 03.1. Владелец утвердил Precision Orbit; этот статический экран сохраняет исходное сравнение вариантов. Для реализации используйте только подписанный контракт и прототип Precision Orbit.</p>
+      </div>
+      <nav class="head-actions" aria-label="Запуск материалов">
+        <a class="action primary" href="prototypes/index.html">Открыть интерактивный прототип</a>
+        <a class="action" href="README.md">Материалы 03-design</a>
+      </nav>
+    </header>
+
+    <p class="status"><b>Статус</b> DESIGN_CONTRACT_APPROVED · выбрано Precision Orbit. Midnight Grid и Arctic Reading не выбраны; страница сохранена как историческое сравнение.</p>
+
+    <section aria-labelledby="comparisonTitle">
+      <div class="compare-head"><h2 id="comparisonTitle">Текущий ORION и выбранное направление</h2><p>Один экран · одинаковые строки, сроки, статусы и активная задача</p></div>
+      <div class="directions" role="group" aria-label="Выбрать направление для сравнения">
+        <button class="direction" type="button" data-direction="precision" aria-pressed="true">Precision Orbit · выбрано</button>
+        <button class="direction" type="button" data-direction="midnight" aria-pressed="false">Midnight Grid · не выбрано</button>
+        <button class="direction" type="button" data-direction="arctic" aria-pressed="false">Arctic Reading · не выбрано</button>
+      </div>
+      <div class="comparison">
+        <figure class="shot-card" style="margin:0">
+          <div class="shot-top"><strong>Текущий ORION</strong><span>существующий снимок · 1600×900</span></div>
+          <a class="shot" href="../docs/KAIDEN_ORION_REDESIGN_2026/evidence/theme-matrix/precision-tasks-1600.png" target="_blank" rel="noreferrer" aria-label="Открыть полный снимок текущего ORION">
+            <img src="../docs/KAIDEN_ORION_REDESIGN_2026/evidence/theme-matrix/precision-tasks-1600.png" alt="Текущий ORION: экран задач с теми же пятью задачами и выбранной задачей о поездке в Карелию">
+          </a>
+          <figcaption class="shot-caption">Источник: существующий снимок theme-matrix. Это текущая рабочая оболочка; данные снимка — E2E пример.</figcaption>
+        </figure>
+        <figure class="shot-card" style="margin:0">
+          <div class="shot-top"><strong id="conceptLabel">Precision Orbit</strong><span>утверждённое направление · 1600×900</span></div>
+          <a class="shot" id="conceptImageLink" href="prototypes/evidence/precision/1600x900/tasks.png" target="_blank" rel="noreferrer" aria-label="Открыть полный снимок выбранного направления">
+            <img id="conceptImage" src="prototypes/evidence/precision/1600x900/tasks.png" alt="Precision Orbit: экран задач с теми же пятью задачами и выбранной задачей о поездке в Карелию">
+          </a>
+          <figcaption class="shot-caption" id="conceptCaption">Precision Orbit — утверждённое направление. Остальные варианты отображаются только как история сравнения. Нажмите на снимок, чтобы открыть его полностью.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="summary">
+      <section class="table-card" aria-labelledby="matrixTitle">
+        <h2 id="matrixTitle">Что меняется между направлениями</h2>
+        <table>
+          <thead><tr><th>Область</th><th>Текущий ORION</th><th id="matrixConcept">Precision Orbit</th></tr></thead>
+          <tbody>
+            <tr><td>Плотность</td><td>Компактная рабочая плотность; список, инспектор и боковые области видны совместно.</td><td id="densityCell">Компактный объектный экран; выбранная задача и её инспектор остаются в одном контексте.</td></tr>
+            <tr><td>Типографика</td><td>Onest и IBM Plex Mono; плотная иерархия.</td><td id="typeCell">Существующие шрифтовые стеки; тёплый текст и сдержанная золотая метка активного действия.</td></tr>
+            <tr><td>Навигация</td><td>Иконная полоса модулей, боковая навигация пространства/проектов и рабочие вкладки.</td><td id="navCell">Та же модель навигации; компактные подписи групп и спокойное выделение активного раздела.</td></tr>
+            <tr><td>Architect</td><td>Существующий узловой редактор и контекстный инспектор.</td><td id="graphCell">Сетчатая схема; золотая граница выбранного узла, справа инспектор свойств.</td></tr>
+            <tr><td>Инспектор</td><td>Панель свойств рядом с рабочей областью.</td><td id="inspectorCell">Выделенная панель объекта с полями, связями и состоянием сохранения.</td></tr>
+            <tr><td>Системные состояния</td><td>Сохранение, ошибки и статусы используются в существующем интерфейсе.</td><td id="statesCell">Семантический цвет вместе с текстом/значком; золото не заменяет статусы.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside class="precision-card" aria-labelledby="precisionTitle">
+        <h2 id="precisionTitle">Precision Orbit · отдельно</h2>
+        <div class="body">
+          <section>
+            <h3>Преимущества</h3>
+            <ul><li>Продолжает текущую KAIDEN Precision и сохраняет графитово-золотую узнаваемость.</li><li>Компактная плотность подходит для повседневной работы со списками и инспекторами.</li><li>Иконка бренда и существующая навигационная модель остаются знакомыми.</li></ul>
+          </section>
+          <section>
+            <h3>Ограничения</h3>
+            <ul><li>Тёмная тема может быть менее комфортна для долгого чтения при ярком освещении.</li><li>Золотой акцент требует дисциплины: не использовать его как цвет ошибок, срока или успеха.</li><li>Текущий экран близок к базе продукта, поэтому визуальное отличие меньше, чем у светлого Arctic.</li></ul>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <section class="detail" aria-label="Как читать сравнение">
+      <article><h3>Одинаковые экраны и данные</h3><p>В переключаемом прототипе все три направления используют одинаковые пять экранов и один набор примеров. Меняется их визуальная подача. Рабочие действия и API не подключены.</p></article>
+      <article><h3>Рабочий выбор остаётся у владельца</h3><p>Можно открыть <a href="prototypes/index.html#precision">Precision</a>, <a href="prototypes/index.html#midnight">Midnight</a> или <a href="prototypes/index.html#arctic">Arctic</a> и перейти между экранами по иконкам навигации. Ни один вариант ещё не принят.</p></article>
+    </section>
+
+    <footer class="foot"><span>После выбора будет зафиксирован вариант и подготовлен отдельный финальный контракт для агента 05.</span><span>Откройте <a href="SELECTION_GUIDE.md">инструкцию запуска и выбора</a>.</span></footer>
+  </main>
+  <script>
+    const directionData={
+      precision:{name:"Precision Orbit",folder:"precision",density:"Компактный объектный экран; выбранная задача и её инспектор остаются в одном контексте.",type:"Существующие шрифтовые стеки; тёплый текст и сдержанная золотая метка активного действия.",nav:"Та же модель навигации; компактные подписи групп и спокойное выделение активного раздела.",graph:"Сетчатая схема; золотая граница выбранного узла, справа инспектор свойств.",inspector:"Выделенная панель объекта с полями, связями и состоянием сохранения.",states:"Семантический цвет вместе с текстом/значком; золото не заменяет статусы.",pros:"Продолжает KAIDEN Precision; знакомая графитово-золотая среда, плотная работа со списками и инспекторами.",cons:"Тёмная тема; золото надо строго отделять от статусов. Отличие от текущего ORION — наиболее осторожное."},
+      midnight:{name:"Midnight Grid",folder:"midnight",density:"Более плотный технический ритм; проектная навигация читается как компактное дерево.",type:"Onest для интерфейса; моноширинные подписи метаданных, идентификаторов и путей заметнее.",nav:"Та же иерархия rail → пространство/проекты → рабочие вкладки; дерево проектов получает ветвящиеся направляющие и синее активное состояние.",graph:"Более выраженная координатная сетка, квадратные узлы, синие границы и техническая подпись типа узла.",inspector:"Компактный инспектор с усиленными границами областей и короткими моноширинными метками.",states:"Тексты и значки сохраняют смысл; синий акцент остаётся отдельным от семантического статуса.",pros:"Сильнее подчёркивает Architect, Workbench, связи и системную структуру.",cons:"Слабее связан с золотой эмблемой; холодный синий может сливаться с информационными статусами без строгих токенов."},
+      arctic:{name:"Arctic Reading",folder:"arctic",density:"Больше вертикального воздуха: строки и заголовки имеют более свободный ритм.",type:"Тот же Onest/IBM Plex Mono; крупнее заголовок раздела и просторнее чтение длинных названий.",nav:"Та же иерархия модулей и пространства; больше отступов между группами, светлая подложка и сдержанная подсветка выбора.",graph:"Светлое поле с линейной сеткой; узлы и соединения читаются через контур и подпись.",inspector:"Светлая панель с увеличенными интервалами между свойствами и тонким разделением секций.",states:"Статусы сохраняют текст/значок; для светлой темы отдельно важны контраст границ и приглушённого текста.",pros:"Комфортнее для чтения и светлого окружения; хорошо различает рабочую область и свойства.",cons:"Границы и вторичный текст требуют отдельной контрастной проверки; светлые поверхности могут уплощать иерархию."}
+    };
+    function setDirection(id){const d=directionData[id]||directionData.precision;document.querySelectorAll('[data-direction]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.direction===id)));document.getElementById('conceptLabel').textContent=d.name+(id==='precision'?' · утверждено':' · не выбрано');document.getElementById('matrixConcept').textContent=d.name;const image=`prototypes/evidence/${d.folder}/1600x900/tasks.png`;document.getElementById('conceptImage').src=image;document.getElementById('conceptImage').alt=`${d.name}: тот же экран задач, те же примеры данных и выбранная задача`;document.getElementById('conceptImageLink').href=image;document.getElementById('densityCell').textContent=d.density;document.getElementById('typeCell').textContent=d.type;document.getElementById('navCell').textContent=d.nav;document.getElementById('graphCell').textContent=d.graph;document.getElementById('inspectorCell').textContent=d.inspector;document.getElementById('statesCell').textContent=d.states;document.getElementById('conceptCaption').textContent=`${d.name} · те же задачи, сроки, статусы и выделенная задача. Снимок концепции 1600×900.`;}
+    document.querySelectorAll('[data-direction]').forEach(b=>b.addEventListener('click',()=>setDirection(b.dataset.direction)));
+    setDirection('precision');
+  </script>
+</body>
+</html>

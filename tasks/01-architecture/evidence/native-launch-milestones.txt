@@ -1,0 +1,13 @@
+Baseline: 2804ca3b2e348026b21944e95c2a661af6e70c7f
+Executable: apps/desktop/src-tauri/target/release/orion-desktop.exe
+Profile: %LOCALAPPDATA%\ORION-Rust-Task01-2
+Native PostgreSQL listener: 127.0.0.1:55442
+Packaged API listener: 127.0.0.1:14000
+Launcher: startup-stage=prisma-migrate elapsed-ms=7359
+Launcher: startup-stage=api-listening elapsed-ms=19007
+Launcher: phase=ready elapsed_ms=34094
+Health: GET /system/health -> HTTP 200, status=ok, database=ok
+Native window: ORION Rust, Windows window id w-919974, process orion-desktop.exe
+Synthetic auth/workspace: registered and opened in the Tauri UI
+Architect graph: two synthetic nodes; saved state shown; graph persisted
+Installer bundle: failed after app launch with Windows os error 32 (file in use); not accepted

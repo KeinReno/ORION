@@ -56,3 +56,17 @@ playwright-report/
 
 # Root .data/: local runtime leftovers (e.g. a portable node), never source.
 /.data/
+
+# Agent workstream runtime data under tasks/ (postgres data dirs, temp, desktop
+# profiles) — local runtime state, never source.
+tasks/*/.runtime*/
+tasks/*/.postgres-data/
+tasks/*/.next/
+tasks/*/.turbo/
+
+# Design-tool workspace locks; the manifest itself is kept.
+.kimi-design/*.lock
+
+# Root scratch artifacts (screenshots, broken PowerShell redirect output).
+/.tmp-*
+/System.Management.Automation.Internal.Host.InternalHost

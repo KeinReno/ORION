@@ -1,0 +1,15 @@
+# Component Migration Map
+
+Recommendations are additive and preserve current behavior. API examples below describe direction, not approved breaking changes.
+
+| Existing component/source | Change/API direction | States, dependencies, screens | Migration, tests and rollback |
+|---|---|---|---|
+| Buttons/fields/switches: packages/ui/src/primitives.tsx, fields.tsx, switch.tsx, check-toggle.tsx | Inventory variants and align semantic tokens/focus/busy/error. Keep component APIs and explicit variants. | default, hover, pressed, focus, disabled, loading, invalid; theme/density. Shared by all panels. | One family at a time; keyboard and visual tests; revert that family implementation. |
+| Dialog/sheet/confirm/tooltip/toast: packages/ui/src/overlays.tsx, tooltip.tsx, toast.tsx | Reuse current overlay primitives and central motion defaults; preserve focus trap, portal and dismissal semantics. | open/close, Escape, nested overlays, busy/error, long text, reduced motion. Depends on focus trap, Framer. | Migrate consumer groups gradually; test focus entry/restore, Escape and announcements; revert individual primitive. |
+| Panel shell/loading/empty/error: panel-shell.tsx, multi-step-loader.tsx, error-boundary.tsx | Optional shared header/status composition, not a forced common panel layout. | loading, empty, retry, permission/module disabled, loaded. Depends on capability state. | Pilot one panel after agent 04 behavior spec; snapshot/a11y test; revert at consumer boundary. |
+| Sidebar: packages/ui/src/sidebar.tsx; app shell layout.tsx | Preserve nav registry, identity and state in app layer; only extract presentation with characterization tests. | collapsed, active, pinned, folders, drag, module visibility, focus, narrow window. | Test persisted order and detached sidebar/window; no saved shape change; revert extraction. |
+| Workbench: packages/ui/src/workbench.tsx + app/(app)/layout.tsx | Keep Dockview; add optional visual hook/classes only. Do not recreate tabs, splits or popouts. | empty, split, tab drag/close, resize, detach, restore. Depends on Dockview/Tauri. | Opt-in style trial; E2E restore/drag/resize; revert adapter/style only. |
+| Architect: modules-ext/orion-dev/ArchitectureCanvas.tsx, ArchitectWorkbench.tsx, local CSS | Preserve React Flow/public contracts, autosave, history and read-only Git/map behavior; optimize only measured hotspots. | 0/1/50/200/500 nodes; selection, drag, save/error, inspector, resize, reduced motion. | Deterministic fixtures + Playwright/Profiler; revert each isolated renderer change. |
+| Motion helpers: packages/ui/src/motion.ts, motion-level.tsx, visual/motion-kit.tsx | Add named semantic presets/documentation without changing off/calm/expressive until audit. | user setting × OS reduced, interruption, status updates. Depends on Framer/CSS. | Add exports, migrate one consumer group; preference matrix; revert imports per group. |
+
+For every migration: inventory consumers; retain public exports; test empty/error/long content and keyboard; preserve saved data; record rollback commit. Plugin composition remains typed registered slots, not imports of concrete module internals.

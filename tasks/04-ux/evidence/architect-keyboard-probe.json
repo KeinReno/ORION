@@ -1,0 +1,21 @@
+{
+  "workspaceId": "aef87129-0f5f-41d1-af55-7a324005eb29",
+  "workflowId": "f78bdd41-3406-4f83-bbfc-959a89b02a89",
+  "tabReachedNode": true,
+  "tabStopsBeforeNode": 17,
+  "nodeAccessibleAttributes": {
+    "role": "group",
+    "label": null,
+    "describedBy": "react-flow__node-desc-1",
+    "tabIndex": 0,
+    "text": "☐\nЗАДАЧА\nЗадача\nОжидание"
+  },
+  "selectedByEnter": false,
+  "selectedBySpace": false,
+  "inspectorVisibleAfterEnter": false,
+  "movedByArrow": false,
+  "selectionBeforeEscape": false,
+  "selectionAfterEscape": false,
+  "miniMapVisibleAtOneNode": false,
+  "escapeClearsSelection": false
+}

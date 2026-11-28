@@ -1,0 +1,223 @@
+{
+  "task": "ORION REFINEMENT TASK 01.2",
+  "status": "RUNTIME_BASELINE_READY",
+  "baseline": {
+    "commit": "2804ca3b2e348026b21944e95c2a661af6e70c7f",
+    "worktree": "detached HEAD",
+    "primaryBranch": "experiment/orion-rust-foundation",
+    "packageVersion": "0.1.0",
+    "tauriVersion": "0.2.8",
+    "date": "2026-11-28"
+  },
+  "native": {
+    "status": "verified",
+    "executable": "apps/desktop/src-tauri/target/release/orion-desktop.exe",
+    "profile": "%LOCALAPPDATA%/ORION-Rust-Task01-2",
+    "launcherLog": "%LOCALAPPDATA%/ORION-Rust-Task01-2/launcher.log",
+    "api": "GET http://127.0.0.1:14000/system/health -> HTTP 200; status=ok; database=ok",
+    "readyElapsedMs": 34094,
+    "screenshots": [
+      "screenshots/01-2-tauri-dashboard.png",
+      "screenshots/01-2-tauri-architect.png",
+      "screenshots/01-2-tauri-settings-appearance.png",
+      "screenshots/01-2-tauri-dashboard-after-restart.png"
+    ]
+  },
+  "postgres": {
+    "e2ePort": 55450,
+    "nativePort": 55442,
+    "e2eDatabase": "orion_e2e",
+    "migrationsApplied": 181,
+    "productionDataUsed": false
+  },
+  "architectConcurrency": {
+    "results": "evidence/architect-concurrency-results.json",
+    "source": "apps/api/src/development/architecture/development-architecture.service.ts:41-57",
+    "twoClients": "expected revision 2; one HTTP 200, one HTTP 409; final revision 3",
+    "thirtyTwoClients": "one HTTP 200, 31 HTTP 409; final revision 3",
+    "silentOverwriteObserved": false,
+    "repositoryLayoutPath": "UNVERIFIED; different service/path"
+  },
+  "browserE2e": {
+    "agent04": {
+      "result": "49/49 passed (13+19+17)",
+      "logs": [
+        "../04-ux/evidence/e2e-run.log",
+        "../04-ux/evidence/module-e2e-run.log",
+        "../04-ux/evidence/more-modules-e2e-run.log"
+      ],
+      "evidenceLocation": "primary checkout; these are browser tests, not native tests"
+    },
+    "auditWorktree": {
+      "selectedRun": "48/49; one precision-shell locator failure",
+      "focusedRerun": "2 precision-shell cases failed with an explicit UI offline state",
+      "log": "evidence/precision-shell-rerun.log",
+      "playwrightContext": "root test-results/e2e/precision-shell-*",
+      "cause": "UNVERIFIED"
+    }
+  },
+  "packaging": {
+    "directTauriReleaseLaunch": "passed",
+    "installerBundle": "failed: Windows os error 32, file in use while app was running",
+    "restart": "Tauri relaunched with the same isolated profile; workspace/account choice screen was restored; API returned health ok/database ok"
+  },
+  "git": {
+    "trackedChangesBefore": 0,
+    "trackedChangesAfter": 0,
+    "commitsCreated": 0,
+    "worktreeUntrackedBeforeAfter": [
+      ".tmp-runtime-audit-esbuild.exe",
+      "tasks/01-architecture/"
+    ],
+    "primaryUserUntrackedPreserved": [
+      ".agents/",
+      ".kimi-design/",
+      ".tmp-orion-rust-launch.png",
+      "03-design/",
+      "tasks/01-architecture/",
+      "tasks/02-skills/",
+      "tasks/04-ux/",
+      "tasks/05-engineering/"
+    ],
+    "conflictPolicy": "The eight architecture files already present in primary differed from worktree versions; originals were not overwritten. Task01.2 reports are additive."
+  },
+  "checksums": [
+    {
+      "path": "ARCHITECT_CONCURRENCY_REPORT.md",
+      "sha256": "a7c26f46f7163350eafd41789c81d961a6d92cf1af797c8ef121d7fe865d3e6f",
+      "bytes": 6043
+    },
+    {
+      "path": "ARCHITECTURE_RECONCILIATION.md",
+      "sha256": "f21678153d0e6c2ba383e8db55a7dd05c5c712332c2f19b2b2ac1f2b4297de85",
+      "bytes": 3007
+    },
+    {
+      "path": "baseline-2804ca3/ARCHITECTURE_AUDIT.md",
+      "sha256": "865a879076ddf2d437b6b4c4ac71b2fa54480bbd53edf89bdcc4b9afba0d6299",
+      "bytes": 18277
+    },
+    {
+      "path": "baseline-2804ca3/CURRENT_SYSTEM_MAP.md",
+      "sha256": "015468f247ee0039f91ed5bf7f77030f365bfc8b23571058c0552c6f6de928c7",
+      "bytes": 6789
+    },
+    {
+      "path": "baseline-2804ca3/DEPENDENCY_MAP.md",
+      "sha256": "645bb8d76329815d57a2d6277d437bdef11bb6e91aaae45393dc3b0f4a8c7d92",
+      "bytes": 5635
+    },
+    {
+      "path": "baseline-2804ca3/MIGRATION_BOUNDARIES.md",
+      "sha256": "a21b0f1edf3ae630baa2daec6abe4aceda0619fccc565f8c48b943ae001e1ceb",
+      "bytes": 7585
+    },
+    {
+      "path": "baseline-2804ca3/MODULE_INVENTORY.md",
+      "sha256": "82a4d671bab2de04e42f106a047c7a94ee6486d3d7b3524e71ec83319d08c697",
+      "bytes": 7753
+    },
+    {
+      "path": "baseline-2804ca3/PROTECTED_CONTRACTS.md",
+      "sha256": "cd4bff28deae64200695e1d13c9af8ebb41bafb1c0b855636d4287612d2beecb",
+      "bytes": 7169
+    },
+    {
+      "path": "baseline-2804ca3/README.md",
+      "sha256": "9a39888d410099d75c0b8263f095016a9768d0ef0b9589ea95d6f787c4ae5745",
+      "bytes": 809
+    },
+    {
+      "path": "baseline-2804ca3/TARGET_ARCHITECTURE.md",
+      "sha256": "52e09a0c59016faf60763168b01b8c14a4bd91e77334e7a1036f4c472c60e47e",
+      "bytes": 6592
+    },
+    {
+      "path": "baseline-2804ca3/TECHNICAL_DEBT.md",
+      "sha256": "368a1bf94b4c502d0cee553dbe9a36354a1cc28ca2863354bc4a3aad49e97dae",
+      "bytes": 13008
+    },
+    {
+      "path": "ENVIRONMENT_DIAGNOSTICS.md",
+      "sha256": "5b49a86140e45ad89fda70bd8cef587f8355bf0ecf6bbe53bcb9ad879644e6f1",
+      "bytes": 5174
+    },
+    {
+      "path": "evidence/architect-concurrency-results.json",
+      "sha256": "48ee325c6dd84cbfb7131b7d2e4b0c0b27085b9710e5f00e1f123f0c8b0ced01",
+      "bytes": 1398
+    },
+    {
+      "path": "evidence/native-launch-milestones.txt",
+      "sha256": "18760501acc92cad580414bdc6022168ef3f5095921287cd9b1462f85bff649a",
+      "bytes": 771
+    },
+    {
+      "path": "evidence/precision-shell-rerun.log",
+      "sha256": "2cceccc77fe3173589eef9a08ef189141cef76fcff5b82940eefdc36dc7c5d94",
+      "bytes": 209680
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "de796a0704ea6f7e6b392be8f13e55f74c319d0edfedd748130b01c706a9ee26",
+      "bytes": 5072
+    },
+    {
+      "path": "LIVE_MODULE_INVENTORY.md",
+      "sha256": "1ab2917fde7ce64b844a9a33081e9f187d9e2340575b4727d06034989a7a7f1d",
+      "bytes": 3070
+    },
+    {
+      "path": "RUNTIME_BASELINE.md",
+      "sha256": "cbd6c173c149a40c1d86e64d3792679cff3e4e0a371255617b254af2364c8790",
+      "bytes": 5951
+    },
+    {
+      "path": "SCREEN_INVENTORY.md",
+      "sha256": "d7422622b091901fd142b50368112f97c6efc07539189acc871679a1a419a0bd",
+      "bytes": 1841
+    },
+    {
+      "path": "screenshots/01-2-tauri-architect.png",
+      "sha256": "873bd58fb9a33b17fdfcd9e394b06a0a5815e9dc6273eae0f95d395c77b04b43",
+      "bytes": 147785
+    },
+    {
+      "path": "screenshots/01-2-tauri-dashboard-after-restart.png",
+      "sha256": "ae7730b770317dfd9c4bbd5e399c65e9be632f686323fe1cd72fdcae6b1c80de",
+      "bytes": 150218
+    },
+    {
+      "path": "screenshots/01-2-tauri-dashboard.png",
+      "sha256": "d064013cd9629cc9dcaf6ee9bfe045427238ccd5b0ee78f791af2a91706fc34f",
+      "bytes": 123590
+    },
+    {
+      "path": "screenshots/01-2-tauri-settings-appearance.png",
+      "sha256": "2ef6fdd98186b31efcf86d8cbf3fc5dbc45c348de13ebbeb025cbe6a3a641981",
+      "bytes": 172821
+    },
+    {
+      "path": "screenshots/01-2-web-offline-e2e.png",
+      "sha256": "f828b67dc2f8d3b8dc9a6d6d08bfe6ea08285e2690e9945bcb71ed14c634bdae",
+      "bytes": 16142
+    }
+  ],
+  "agent04Evidence": [
+    {
+      "path": "tasks/04-ux/evidence/e2e-run.log",
+      "sha256": "c379a8dcadbc036e18a237637fda0e2df4157a22dae291ec430c300e275db7fd",
+      "bytes": 316187
+    },
+    {
+      "path": "tasks/04-ux/evidence/module-e2e-run.log",
+      "sha256": "2c037764b0d8b65f65e4a6231f11ea2a7c62545d8620336893eeb08e8e5b2926",
+      "bytes": 415717
+    },
+    {
+      "path": "tasks/04-ux/evidence/more-modules-e2e-run.log",
+      "sha256": "59edec6d88b91dcae375087a312242a6f732b788c846700951033af34e6a8b1d",
+      "bytes": 422386
+    }
+  ]
+}

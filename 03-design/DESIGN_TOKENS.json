@@ -1,0 +1,168 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "ORION Precision Orbit design tokens",
+  "status": "approved",
+  "approvedDirection": "Precision Orbit",
+  "source": {
+    "palette": "packages/ui/src/theme-engine.ts: PRECISION_THEME",
+    "semanticTokens": "packages/ui/src/design-tokens.ts and packages/ui/src/theme.css",
+    "note": "This is the single visual contract selected by the owner. Values below map to existing @orion/ui tokens; this file does not add a parallel runtime palette."
+  },
+  "primitive": {
+    "color": {
+      "precision": {
+        "canvas": "#0f1012",
+        "surface": "#16171a",
+        "elevated": "#1d1e22",
+        "hover": "#27282d",
+        "textPrimary": "#f2f0ea",
+        "textSecondary": "#b2b0a9",
+        "textSubtle": "#a6a49f",
+        "tint": "#ffffff",
+        "border": "#414248",
+        "borderStrong": "#66676e",
+        "accent": "#c9a86a",
+        "accentHover": "#dec08b",
+        "accentForeground": "#16171a",
+        "focus": "#dec08b",
+        "success": "#10b981",
+        "warning": "#f59e0b",
+        "danger": "#fb7185",
+        "info": "#60a5fa"
+      }
+    },
+    "typography": {
+      "sans": ["Onest Variable", "Segoe UI Variable", "Segoe UI", "sans-serif"],
+      "mono": ["IBM Plex Mono", "Cascadia Mono", "Consolas", "monospace"],
+      "scale": {
+        "display": { "variable": "--font-display", "regular": "1.5rem", "compact": "1.375rem" },
+        "title": { "variable": "--font-title", "regular": "1.125rem", "compact": "1.0625rem" },
+        "body": { "variable": "--font-body", "regular": "0.9375rem", "compact": "0.875rem" },
+        "label": { "variable": "--font-label", "regular": "0.8125rem", "compact": "0.75rem" },
+        "micro": { "variable": "--font-micro", "regular": "0.6875rem", "compact": "calc(0.6875rem * 16 / 14)" }
+      },
+      "rootSize": { "regular": "16px", "compact": "14px" }
+    },
+    "spacing": {
+      "space-0": "0px",
+      "space-0-5": "0.125rem",
+      "space-1": "0.25rem",
+      "space-2": "0.5rem",
+      "space-3": "0.75rem",
+      "space-4": "1rem",
+      "space-5": "1.25rem",
+      "space-6": "1.5rem",
+      "space-8": "2rem",
+      "space-12": "3rem"
+    },
+    "radius": {
+      "radius-4": "0.25rem",
+      "radius-6": "0.375rem",
+      "radius-8": "0.5rem",
+      "radius-10": "0.625rem",
+      "radius-12": "0.75rem",
+      "radius-16": "1rem"
+    },
+    "motion": {
+      "fast": "120ms",
+      "ui": "180ms",
+      "policy": "@orion/ui MotionLevelProvider: off | calm | expressive; OS prefers-reduced-motion always resolves to off"
+    }
+  },
+  "semantic": {
+    "bg.canvas": "{primitive.color.precision.canvas}",
+    "bg.surface": "{primitive.color.precision.surface}",
+    "bg.elevated": "{primitive.color.precision.elevated}",
+    "bg.hover": "{primitive.color.precision.hover}",
+    "text.primary": "{primitive.color.precision.textPrimary}",
+    "text.secondary": "{primitive.color.precision.textSecondary}",
+    "text.subtle": "{primitive.color.precision.textSubtle}",
+    "border.default": "{primitive.color.precision.border}",
+    "border.strong": "{primitive.color.precision.borderStrong}",
+    "accent.base": "{primitive.color.precision.accent}",
+    "accent.hover": "{primitive.color.precision.accentHover}",
+    "accent.foreground": "{primitive.color.precision.accentForeground}",
+    "focus.ring": "{primitive.color.precision.focus}",
+    "status.success": "{primitive.color.precision.success}",
+    "status.warning": "{primitive.color.precision.warning}",
+    "status.danger": "{primitive.color.precision.danger}",
+    "status.info": "{primitive.color.precision.info}",
+    "interactive.selected": "{semantic.accent.base}"
+  },
+  "runtimeMapping": {
+    "canonicalNamespace": "@orion/ui scoped --kaiden-* variables",
+    "compatibilityNamespace": "Existing app --orion-color-* consumers; aliases resolve from the same theme scope",
+    "colors": {
+      "bg.canvas": { "canonical": "--kaiden-bg-canvas", "compatibility": "--orion-color-canvas" },
+      "bg.surface": { "canonical": "--kaiden-bg-surface", "compatibility": "--orion-color-surface" },
+      "bg.elevated": { "canonical": "--kaiden-bg-elevated", "compatibility": "--orion-color-elevated" },
+      "bg.hover": { "canonical": "--kaiden-bg-hover", "compatibility": "--orion-color-hover" },
+      "text.primary": { "canonical": "--kaiden-text-primary", "compatibility": "--orion-color-text" },
+      "text.secondary": { "canonical": "--kaiden-text-secondary", "compatibility": "--orion-color-secondary" },
+      "text.subtle": { "canonical": "--kaiden-text-subtle", "compatibility": "--orion-color-subtle" },
+      "border.default": { "canonical": "--kaiden-border-default", "compatibility": "--orion-color-border" },
+      "border.strong": { "canonical": "--kaiden-border-strong", "compatibility": "--orion-color-border-strong" },
+      "accent.base": { "canonical": "--kaiden-accent-base", "compatibility": "--orion-accent" },
+      "accent.hover": { "canonical": "--kaiden-accent-hover", "compatibility": "--orion-accent-hover" },
+      "accent.foreground": { "canonical": "--kaiden-accent-foreground", "compatibility": "--orion-accent-foreground" },
+      "status.success": { "canonical": "--kaiden-status-success", "compatibility": "--orion-success" },
+      "status.warning": { "canonical": "--kaiden-status-warning", "compatibility": "--orion-warning" },
+      "status.danger": { "canonical": "--kaiden-status-danger", "compatibility": "--orion-danger" },
+      "status.info": { "canonical": "--kaiden-status-info", "compatibility": null },
+      "focus.ring": { "canonical": "--kaiden-focus-ring", "compatibility": null, "note": "No universal --orion-* compatibility alias: focus is an independent semantic token and imported themes may give it a value distinct from accent and accent-hover." }
+    },
+    "scopeRule": "Define --orion-color-* aliases on the same ThemeProvider element as scoped --kaiden-* values so aliases resolve against the active scope. Keep the :root and html[data-orion-design=precision] bridges for existing non-provider consumers; do not hardcode duplicate palette channels.",
+    "componentAliases": {
+      "button-bg": "--kaiden-button-bg",
+      "button-fg": "--kaiden-button-fg",
+      "button-radius": "--kaiden-button-radius",
+      "tab-radius": "--kaiden-tab-radius",
+      "panel-header-bg": "--kaiden-panel-header-bg",
+      "panel-padding": "--kaiden-panel-padding",
+      "panel-gap": "--kaiden-panel-gap",
+      "overlay-bg": "--kaiden-overlay-bg",
+      "overlay-border": "--kaiden-overlay-border",
+      "inspector-bg": "--kaiden-inspector-bg",
+      "inspector-border": "--kaiden-inspector-border",
+      "item-hover": "--kaiden-item-hover"
+    },
+    "sourceFiles": [
+      "packages/ui/src/design-tokens.ts",
+      "packages/ui/src/theme-engine.ts",
+      "packages/ui/src/theme.css",
+      "packages/ui/src/theme-provider.tsx",
+      "apps/web/app/globals.css"
+    ],
+    "scopeParity": "Task 05.2 Stage A reports source/unit coverage for six theme presets and actual browser alias equality for root Precision plus a nested Arctic preview; see tasks/05-engineering/evidence/token-scope-regression.json. Portal computed-style proof, broader consumers and native WebView2 acceptance remain open."
+  },
+  "component": {
+    "button.bg": "{semantic.accent.base}",
+    "button.foreground": "{semantic.accent.foreground}",
+    "button.radius": "{primitive.radius.radius-6}",
+    "tab.radius": "{primitive.radius.radius-4}",
+    "sidebar.bg": "{semantic.bg.surface}",
+    "panel.header.bg": "{semantic.bg.surface}",
+    "overlay.bg": "{semantic.bg.elevated}",
+    "overlay.border": "{semantic.border.default}",
+    "inspector.bg": "{semantic.bg.elevated}",
+    "inspector.border": "{semantic.border.default}",
+    "graph.edge": "{semantic.border.strong}",
+    "status.iconRequired": true,
+    "status.labelRequired": true
+  },
+  "density": {
+    "regular": { "rootSizePx": 16, "default": true },
+    "compact": { "rootSizePx": 14, "preference": "existing data-density=compact" },
+    "note": "Typography and spacing use the current root/rem scaling and row-padding variables; do not introduce a second independent scale."
+  },
+  "focus": {
+    "style": "Use the existing @orion/ui focus-visible ring utility with {semantic.focus.ring}; offset follows the owning primitive.",
+    "contrastBasis": "WCAG 2.2 AA: normal text 4.5:1; meaningful focus and UI boundaries 3:1. Contrast acceptance must be checked against the rendered surface and state."
+  },
+  "notes": [
+    "Precision Orbit is the only owner-approved visual direction and uses the existing KAIDEN Precision palette.",
+    "The six existing theme-engine presets remain user-selectable product behavior; they are not competing visual directions or new palettes in this contract.",
+    "Status meanings remain separate from the brand accent and are always paired with text, icon, or shape.",
+    "No component should depend on root-only --orion-color-* aliases when it is rendered inside a scoped ThemeProvider."
+  ]
+}

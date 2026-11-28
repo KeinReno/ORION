@@ -1,0 +1,31 @@
+{
+  "baseline": "2804ca3b2e348026b21944e95c2a661af6e70c7f",
+  "environment": "synthetic account, workspace and diagram on native isolated PostgreSQL/API; no production data",
+  "twoIndependentClients": {
+    "expectedRevision": 2,
+    "clientResults": [
+      { "client": 1, "http": 200, "returnedRevision": 3 },
+      { "client": 2, "http": 409, "message": "Схема изменилась во время сохранения. Обновите её и повторите." }
+    ],
+    "finalRevision": 3,
+    "finalName": "Window 1",
+    "finalNodeTitle": "Window 1",
+    "revisionDelta": 1,
+    "silentOverwriteObserved": false
+  },
+  "thirtyTwoIndependentClients": {
+    "expectedRevision": 2,
+    "http200": 1,
+    "http409": 31,
+    "finalRevision": 3,
+    "revisionDelta": 1,
+    "silentOverwriteObserved": false
+  },
+  "conclusion": "Authored diagram saves use a database compare-and-swap predicate and conflicting same-revision writes return 409. The repository analyzer layout endpoint is distinct and was not concurrently reproduced.",
+  "sources": {
+    "controller": "apps/api/src/development/architecture/development-architecture.controller.ts:18,44-52",
+    "service": "apps/api/src/development/architecture/development-architecture.service.ts:41-57",
+    "rlsTransaction": "apps/api/src/common/prisma.service.ts:43-57",
+    "table": "apps/api/prisma/schema.prisma:4872-4887"
+  }
+}

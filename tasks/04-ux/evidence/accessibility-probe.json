@@ -1,0 +1,369 @@
+{
+  "url": "http://localhost:33110/dashboard?workspaceId=432eac20-0804-4720-a95d-a809c7247d2c",
+  "viewport": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440
+    },
+    "phone390": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "horizontalOverflow": false
+    },
+    "phone320": {
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "horizontalOverflow": false
+    }
+  },
+  "desktop": {
+    "title": "ORION",
+    "h1": [
+      "Доброй ночи, UX synthetic audit"
+    ],
+    "landmarks": {
+      "main": 1,
+      "nav": 1,
+      "complementary": 2
+    },
+    "focusableCount": 113,
+    "unnamedCount": 18,
+    "unnamed": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "cls": "flex min-h-11 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left text-base sm:te"
+      }
+    ],
+    "positiveTabindex": 0,
+    "imagesWithoutAlt": [],
+    "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+    "horizontalOverflow": false,
+    "reducedMotionActive": true,
+    "reducedMotionRules": [
+      "(prefers-reduced-motion: reduce)",
+      "(prefers-reduced-motion: reduce)"
+    ]
+  },
+  "keyboard": {
+    "tabStops": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Дашборд",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Дашборд",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Инбокс",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Инбокс",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Обзор",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Обзор",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Architect",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Architect",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Папка «Работа», разделов: 10",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Действия с папкой «Работа»",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Задачи",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Задачи",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Календарь",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Календарь",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Заметки",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Заметки",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "База знаний",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: База знаний",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Проекты",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Проекты",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Цели",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Цели",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Время",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ещё действия: Время",
+        "tabIndex": 0,
+        "visible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": true
+      }
+    ],
+    "paletteTriggerVisible": true,
+    "paletteOpened": true,
+    "paletteInputFocused": true,
+    "paletteClosedOnEscape": true,
+    "focusAfterEscape": {
+      "tag": "BODY",
+      "name": "К рабочей области\nORION\nДашборд\nИнбокс\nОбзор\nArchitect\nРАБОТА\n10\nЗадачи\nКалендар"
+    },
+    "focusRestoredToTrigger": false,
+    "paletteOpenedByShortcut": true,
+    "shortcutClosesOnEscape": true
+  },
+  "responsive": {},
+  "pageErrors": []
+}

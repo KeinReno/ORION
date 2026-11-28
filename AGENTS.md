@@ -117,3 +117,12 @@ visual/smoke parity checks
 ```
 
 A change is incomplete if the host Base Module stops working with the plugin disabled or if the default-full configuration no longer matches the current ORION experience.
+
+## Project skill set and parallel workspaces
+
+- The reviewed ORION skill set is in `.agents/skills`; use the narrow skill whose description matches the task. Skills guide workflow and do not override the product, architecture, permission, privacy, or scope rules above.
+- Agent 02 owns `.agents/skills/**`, `tasks/02-skills/SKILLSET_MANIFEST.json`, and `tasks/02-skills/sync-skills.ps1`. Update the manifest/version only after reviewing the changed skill content.
+- A detached worktree does not inherit uncommitted skills. Check with `pwsh -File tasks/02-skills/sync-skills.ps1 -Target <repo-root>`; apply only with explicit `-Apply`, verified manifest hashes, and the target workspace owner's agreement. The script does not delete files; use `-Force` only to replace a differing same-name skill after review.
+- Do not modify an active agent worktree or restart/stop its runtime to install skills without that workspace owner's acknowledgement. Before running tools, verify process/listener ownership, executable path, database URL, and runtime profile; worktrees do not isolate ports, processes, databases, or LocalAppData. Use task-specific data, temp paths, profiles, and ports.
+- Workstream ownership: Agent 01 owns `tasks/01-architecture/**` and its architecture worktree; Agent 02 owns this skill infrastructure; Agent 04 owns `tasks/04-ux/**`; Agent 05 owns `tasks/05-engineering/**`. Coordinate product-source changes with the module owner.
+- Transfer only agreed paths. Include base SHA, path list, diff/status, exact checks and results, evidence locations, and environment provenance without secrets. Receiver verifies the base/conflicts and reruns scoped acceptance checks.
