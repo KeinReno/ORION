@@ -12,6 +12,15 @@
   --kaiden-tint-base: 255 255 255;
   --kaiden-border-default: 44 44 53;
   --kaiden-border-strong: 60 60 71;
+  --orion-color-canvas: var(--kaiden-bg-canvas);
+  --orion-color-surface: var(--kaiden-bg-surface);
+  --orion-color-elevated: var(--kaiden-bg-elevated);
+  --orion-color-hover: var(--kaiden-bg-hover);
+  --orion-color-text: var(--kaiden-text-primary);
+  --orion-color-secondary: var(--kaiden-text-secondary);
+  --orion-color-subtle: var(--kaiden-text-subtle);
+  --orion-color-border: var(--kaiden-border-default);
+  --orion-color-border-strong: var(--kaiden-border-strong);
   --kaiden-accent-base: var(--orion-accent, 91 94 232);
   --kaiden-accent-hover: var(--orion-accent-hover, 124 127 243);
   --kaiden-accent-foreground: var(--orion-accent-foreground, 255 255 255);

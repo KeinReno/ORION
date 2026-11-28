@@ -71,6 +71,19 @@ export const COMPONENT_TOKEN_ALIASES = {
   "item-hover": "var(--kaiden-bg-hover)"
 } as const;
 
+/** Compatibility names consumed by the existing application and module styles. */
+export const ORION_COLOR_ALIASES = {
+  "--orion-color-canvas": "bg-canvas",
+  "--orion-color-surface": "bg-surface",
+  "--orion-color-elevated": "bg-elevated",
+  "--orion-color-hover": "bg-hover",
+  "--orion-color-text": "text-primary",
+  "--orion-color-secondary": "text-secondary",
+  "--orion-color-subtle": "text-subtle",
+  "--orion-color-border": "border-default",
+  "--orion-color-border-strong": "border-strong"
+} as const satisfies Record<`--orion-color-${string}`, DesignToken>;
+
 /** Candidate palette, opt-in only; full theme/module acceptance belongs to phase 2. */
 export const PRECISION_TOKENS: DesignTokens = {
   ...LEGACY_TOKENS,
@@ -98,6 +111,14 @@ export function resolveTheme(flag: unknown, theme: unknown): ThemeId {
 /** `--orion-*` carry the accent and status colours that the app's Tailwind classes read (`text-accent-text`, `bg-warning/10`, …). */
 export type ThemeVariables = Record<`--kaiden-${string}` | `--orion-${string}`, string>;
 
+/** Keep old app consumers in the same React/CSS variable scope as their KAIDEN source tokens. */
+export function applyOrionColorAliases(variables: ThemeVariables): ThemeVariables {
+  for (const [alias, token] of Object.entries(ORION_COLOR_ALIASES)) {
+    variables[alias as keyof typeof ORION_COLOR_ALIASES] = variables[`--kaiden-${token}`];
+  }
+  return variables;
+}
+
 export function themeVariables(theme: ThemeId): ThemeVariables {
   const tokens = theme === "kaiden-precision" ? PRECISION_TOKENS : LEGACY_TOKENS;
   const variables: ThemeVariables = { "--kaiden-schema-version": String(DESIGN_SYSTEM_VERSION) };
@@ -105,5 +126,5 @@ export function themeVariables(theme: ThemeId): ThemeVariables {
   for (const [name, value] of Object.entries(PRIMITIVE_TOKENS)) variables[`--kaiden-${name}`] = value;
   // Rebind aliases in every scope: CSS variable references resolve at their declaration node.
   for (const [name, value] of Object.entries(COMPONENT_TOKEN_ALIASES)) variables[`--kaiden-${name}`] = value;
-  return variables;
+  return applyOrionColorAliases(variables);
 }

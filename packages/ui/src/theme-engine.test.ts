@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PRECISION_TOKENS } from "./design-tokens";
+import { ORION_COLOR_ALIASES, PRECISION_TOKENS } from "./design-tokens";
 import { ARCTIC_THEME, MAX_THEME_JSON_LENGTH, PRECISION_THEME, exportThemeDocument, parseThemeDocument, resolveThemeDocument, themeBlockingContrastIssue, themeContrastChecks, themeDocumentVariables, themeTextContrast, withThemeColor } from "./theme-engine";
 
 describe("data-only theme engine v1", () => {
@@ -75,6 +75,12 @@ describe("built-in presets meet the contrast rules of 04_DESIGN_SYSTEM_THEMES", 
   });
   describe.each(THEME_PRESETS.map(t => [t.name, t] as const))("%s", (_name, t) => {
     const c = t.colors;
+    it("keeps existing app aliases aligned with each scoped palette", () => {
+      const variables = themeDocumentVariables(t);
+      for (const [alias, token] of Object.entries(ORION_COLOR_ALIASES) as [keyof typeof ORION_COLOR_ALIASES, keyof typeof PRECISION_TOKENS][]) {
+        expect(variables[alias]).toBe(variables[`--kaiden-${token}`]);
+      }
+    });
     it("text is >= 4.5:1 on every surface, including hover", () => {
       for (const text of [c.textPrimary, c.textSecondary, c.textSubtle]) for (const bg of [c.canvas, c.surface, c.elevated, c.hover]) {
         expect(contrastRatio(text, bg), `${text} on ${bg}`).toBeGreaterThanOrEqual(4.5);

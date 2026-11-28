@@ -1,4 +1,4 @@
-import { themeVariables, type DesignToken, type ThemeVariables } from "./design-tokens";
+import { applyOrionColorAliases, themeVariables, type DesignToken, type ThemeVariables } from "./design-tokens";
 
 export const THEME_DOCUMENT_VERSION = 1 as const;
 export const MAX_THEME_JSON_LENGTH = 16_384;
@@ -144,7 +144,7 @@ export function themeDocumentVariables(theme: ThemeDocument): ThemeVariables {
     variables["--orion-warning-hover"] = rgb(c.warning);
     variables["--orion-danger-hover"] = rgb(c.danger);
   }
-  return variables;
+  return applyOrionColorAliases(variables);
 }
 
 function relativeLuminance(hex: string): number {

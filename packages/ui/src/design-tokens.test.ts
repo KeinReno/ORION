@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { DESIGN_SYSTEM_VERSION, LEGACY_TOKENS, PRECISION_TOKENS, THEME_FOUNDATION_FLAG, resolveTheme, themeVariables } from "./design-tokens";
+import { DESIGN_SYSTEM_VERSION, LEGACY_TOKENS, ORION_COLOR_ALIASES, PRECISION_TOKENS, THEME_FOUNDATION_FLAG, resolveTheme, themeVariables } from "./design-tokens";
 import { ThemeProvider, useTheme } from "./theme-provider";
 
 describe("KAIDEN token foundation v1", () => {
@@ -26,6 +26,14 @@ describe("KAIDEN token foundation v1", () => {
     }
     expect(themeVariables("kaiden-precision")["--kaiden-button-bg"]).toBe("var(--kaiden-accent-base)");
     expect(themeVariables("legacy")["--kaiden-schema-version"]).toBe(String(DESIGN_SYSTEM_VERSION));
+  });
+
+  it.each(["legacy", "kaiden-precision"] as const)("resolves app color aliases inside the %s provider scope", theme => {
+    const variables = themeVariables(theme);
+    for (const [alias, token] of Object.entries(ORION_COLOR_ALIASES) as [keyof typeof ORION_COLOR_ALIASES, keyof typeof LEGACY_TOKENS][]) {
+      expect(variables[alias]).toBe(variables[`--kaiden-${token}`]);
+    }
+    expect(variables["--orion-color-surface"]).toBe(theme === "legacy" ? "13 13 17" : "22 23 26");
   });
 
   it("keeps candidate text and button colors above 4.5:1 and the focus ring above 3:1", () => {
