@@ -20,7 +20,7 @@ import {
   UserRound,
   type LucideIcon
 } from "lucide-react";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useCaptureToList } from "./capture-to-list";
 import { askAssistant, openEntity, openList, openPanel, openSettings } from "./panel-bus";
 import { groupPaletteResults, selectPaletteResults, type PaletteEntry } from "./palette-results";
@@ -166,11 +166,40 @@ export function CommandCenter(): React.ReactElement {
   const [activeIndex, setActiveIndex] = useState(0);
   const [capture, setCapture] = useState("");
   const [capturePrefill, setCapturePrefill] = useState("");
-  useEffect(() => {
-    const open = (): void => setPaletteOpen(true);
-    window.addEventListener("orion:open-command-palette", open);
-    return () => window.removeEventListener("orion:open-command-palette", open);
+  /**
+   * APG dialog contract: focus returns to the element the palette was opened
+   * from (the shell button or whatever had focus before Mod+K). Captured at
+   * open time — reading activeElement later sees the dialog's own autofocused
+   * input. `Modal` keeps `returnFocus={false}` because running a command (not
+   * dismissing) must NOT bounce focus back — restoration is ours, on dismiss.
+   */
+  const paletteOpenerRef = useRef<HTMLElement | null>(null);
+  const closePalette = useCallback((): void => {
+    setPaletteOpen(false);
+    const opener = paletteOpenerRef.current;
+    requestAnimationFrame(() => {
+      if (opener && opener.isConnected && opener.getClientRects().length > 0) {
+        opener.focus();
+        return;
+      }
+      // Opener gone or hidden: predictable fallback — the shell trigger button,
+      // then the app main region, so Tab order stays sane instead of <body>.
+      const trigger = document.querySelector<HTMLElement>('button[aria-label="Поиск и команды"]');
+      if (trigger && trigger.getClientRects().length > 0) {
+        trigger.focus();
+        return;
+      }
+      document.querySelector<HTMLElement>("main, [role='main']")?.focus?.();
+    });
   }, []);
+  const openPalette = useCallback((): void => {
+    paletteOpenerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setPaletteOpen(true);
+  }, []);
+  useEffect(() => {
+    window.addEventListener("orion:open-command-palette", openPalette);
+    return () => window.removeEventListener("orion:open-command-palette", openPalette);
+  }, [openPalette]);
   const [gotoArmed, setGotoArmed] = useState(false);
 
   // The palette is the only place that needs the debounce: the local command
@@ -178,7 +207,10 @@ export function CommandCenter(): React.ReactElement {
   const debouncedQuery = useDebouncedValue(query, 250);
   const { data: searchHits, isFetching: searchPending } = useGlobalSearch(workspace?.id, debouncedQuery);
 
-  useShortcutHandler("global.command-palette", () => setPaletteOpen((v) => !v));
+  useShortcutHandler("global.command-palette", () => {
+    if (paletteOpen) closePalette();
+    else openPalette();
+  });
   useShortcutHandler("global.quick-capture", () => {
     setCapturePrefill("");
     setCaptureOpen(true);
@@ -449,7 +481,7 @@ export function CommandCenter(): React.ReactElement {
 
   return (
     <>
-      <Modal open={paletteOpen} onClose={() => setPaletteOpen(false)} title="Поиск и команды" size="lg" returnFocus={false}>
+      <Modal open={paletteOpen} onClose={closePalette} title="Поиск и команды" size="lg" returnFocus={false}>
         <div className="space-y-3">
           <Input
             autoFocus
