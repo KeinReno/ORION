@@ -1,9 +1,27 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, lstatSync, mkdtempSync, readdirSync, rmdirSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { prepareAnalysisRoot } from "./architect-ref";
+
+/**
+ * git помечает файлы объектов (`.git/objects/*`) read-only, а `fs.rmSync` на
+ * Windows/Node 24 падает с EPERM на read-only файлах, не делая chmod-retry
+ * (проверено на этой машине: каталог остаётся нетронутым). Удаляем дерево
+ * вручную, предварительно снимая read-only.
+ */
+function rmTree(target: string): void {
+  if (!existsSync(target)) return;
+  const stat = lstatSync(target);
+  if (stat.isDirectory()) {
+    for (const entry of readdirSync(target)) rmTree(join(target, entry));
+    rmdirSync(target);
+  } else {
+    if (!(stat.mode & 0o200)) chmodSync(target, stat.mode | 0o200);
+    unlinkSync(target);
+  }
+}
 
 /**
  * Реальный git-репозиторий во временном каталоге: две ревизии с разным набором файлов.
@@ -29,7 +47,7 @@ describe("prepareAnalysisRoot", () => {
   });
 
   afterAll(() => {
-    rmSync(repo, { recursive: true, force: true });
+    rmTree(repo);
   });
 
   it("разворачивает состояние репозитория на указанной ревизии", async () => {
