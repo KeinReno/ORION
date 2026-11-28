@@ -1,7 +1,7 @@
 {
   "precision": {
     "projects-1600": {
-      "checked": 118,
+      "checked": 120,
       "belowTarget": 0,
       "below2": 0,
       "worst": []
@@ -57,19 +57,119 @@
       "worst": []
     },
     "calendar-1600": {
-      "checked": 153,
+      "checked": 151,
       "belowTarget": 0,
       "below2": 0,
       "worst": []
     },
     "projects-error-1600": {
-      "checked": 86,
+      "checked": 87,
       "belowTarget": 0,
       "below2": 0,
       "worst": []
     },
     "projects-390": {
       "checked": 41,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "tasks-390": {
+      "checked": 30,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "notes-390": {
+      "checked": 26,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "documents-390": {
+      "checked": 17,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "calendar-390": {
+      "checked": 68,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    }
+  },
+  "arctic-saved": {
+    "projects-1600": {
+      "checked": 120,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "focus-projects": [
+      {
+        "name": "Ещё действия: Проекты",
+        "visible": true
+      },
+      {
+        "name": "Цели",
+        "visible": true
+      },
+      {
+        "name": "Ещё действия: Цели",
+        "visible": true
+      },
+      {
+        "name": "Время",
+        "visible": true
+      },
+      {
+        "name": "Ещё действия: Время",
+        "visible": true
+      },
+      {
+        "name": "Привычки",
+        "visible": true
+      }
+    ],
+    "tasks-1600": {
+      "checked": 145,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "tasks-menu-1600": {
+      "checked": 153,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "notes-1600": {
+      "checked": 110,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "documents-1600": {
+      "checked": 99,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "calendar-1600": {
+      "checked": 151,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "projects-error-1600": {
+      "checked": 88,
+      "belowTarget": 0,
+      "below2": 0,
+      "worst": []
+    },
+    "projects-390": {
+      "checked": 42,
       "belowTarget": 0,
       "below2": 0,
       "worst": []
@@ -93,106 +193,6 @@
       "worst": []
     },
     "calendar-390": {
-      "checked": 70,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    }
-  },
-  "arctic-saved": {
-    "projects-1600": {
-      "checked": 118,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "focus-projects": [
-      {
-        "name": "Ещё действия: Проекты",
-        "visible": true
-      },
-      {
-        "name": "Цели",
-        "visible": true
-      },
-      {
-        "name": "Ещё действия: Цели",
-        "visible": true
-      },
-      {
-        "name": "Время",
-        "visible": true
-      },
-      {
-        "name": "Ещё действия: Время",
-        "visible": true
-      },
-      {
-        "name": "Привычки",
-        "visible": true
-      }
-    ],
-    "tasks-1600": {
-      "checked": 145,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "tasks-menu-1600": {
-      "checked": 153,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "notes-1600": {
-      "checked": 110,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "documents-1600": {
-      "checked": 99,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "calendar-1600": {
-      "checked": 153,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "projects-error-1600": {
-      "checked": 85,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "projects-390": {
-      "checked": 40,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "tasks-390": {
-      "checked": 30,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "notes-390": {
-      "checked": 26,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "documents-390": {
-      "checked": 17,
-      "belowTarget": 0,
-      "below2": 0,
-      "worst": []
-    },
-    "calendar-390": {
       "checked": 69,
       "belowTarget": 0,
       "below2": 0,
@@ -201,7 +201,7 @@
   },
   "user-midnight": {
     "projects-1600": {
-      "checked": 118,
+      "checked": 120,
       "belowTarget": 0,
       "below2": 0,
       "worst": []
@@ -257,19 +257,19 @@
       "worst": []
     },
     "calendar-1600": {
-      "checked": 153,
+      "checked": 151,
       "belowTarget": 0,
       "below2": 0,
       "worst": []
     },
     "projects-error-1600": {
-      "checked": 85,
+      "checked": 87,
       "belowTarget": 0,
       "below2": 0,
       "worst": []
     },
     "projects-390": {
-      "checked": 40,
+      "checked": 41,
       "belowTarget": 0,
       "below2": 0,
       "worst": []
@@ -293,7 +293,7 @@
       "worst": []
     },
     "calendar-390": {
-      "checked": 69,
+      "checked": 68,
       "belowTarget": 0,
       "below2": 0,
       "worst": []
