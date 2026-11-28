@@ -1,5 +1,11 @@
 # Protected contracts and components
 
+## Runtime follow-up — 2026-11-28
+
+No contract was modified. Preserve the auth/profile API (`GET /auth/accounts`), `/system/mode`, workspace membership checks and transaction-local RLS setup, the three distinct graph domains, the `DevelopmentArchitectLayout` schema/revision token, and the React Tauri shell. The selected test URL did not have a running API, so these protections are source-proven only and their live outcomes are **BLOCKED**.
+
+`architectLayoutInputSchema.expectedRevision` is currently optional while the React Workbench sends the observed revision. Any CAS fix must account for all clients before making this field required, keep `withUser` RLS scope and repository membership checks, preserve initial revision semantics, and return a typed conflict without overwriting the winner. See `ARCHITECT_CONCURRENCY_REPORT.md` for an implementation/test contract. The report changes no code.
+
 **Baseline:** `2804ca3b2e348026b21944e95c2a661af6e70c7f`
 
 This is the explicit do-not-break list for subsequent modernization. A change to an item needs its owning proposal/ADR, compatibility story and tests; ordinary UI cleanup is not authorization to change it.

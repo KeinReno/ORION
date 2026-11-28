@@ -1,5 +1,11 @@
 # Migration boundaries and safe sequence
 
+## Runtime-baseline gate — 2026-11-28
+
+The prior sequence is planning guidance only. Current verdict is **BLOCKED** for broad redesign acceptance: PostgreSQL cannot initialize in the available Windows child-process context, so no authenticated UI or persisted state was exercised. Do not use the screenshots as a visual baseline for authenticated modules; they only baseline the profile-loading failure. Before migration tasks 03–06 make module-level behavior decisions, capture their own verified screens against a working isolated backend or explicitly mark the missing evidence as a prerequisite.
+
+Default Tauri dev build also requires the declared `resources/` source path. An audit-only CLI overlay let the native debug shell open without changing source config; the installer/resource packaging contract remains unverified. Do not copy the overlay into product configuration without a separate decision and packaging proof.
+
 **Baseline:** `2804ca3b2e348026b21944e95c2a661af6e70c7f`
 
 ## Scope boundary

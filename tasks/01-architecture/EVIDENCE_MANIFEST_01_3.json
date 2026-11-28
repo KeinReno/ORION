@@ -1,0 +1,45 @@
+{
+  "status": "BLOCKED",
+  "baseline": "2804ca3b2e348026b21944e95c2a661af6e70c7f",
+  "branch": "codex/runtime-stabilization-task-01-3",
+  "environment": {
+    "os": "Windows",
+    "postgresData": "C:/Users/Reno/Desktop/ORION-Rust/tasks/01-architecture/.runtime-task-01-3/postgres-data",
+    "postgresPort": 55453,
+    "postgresStoppedAfterRuns": true,
+    "e2eDatabase": "orion_task01_3_e2e",
+    "apiPort": 41453,
+    "webPort": 33153,
+    "e2eApiWebPortsReleased": true,
+    "nativeExe": "apps/desktop/src-tauri/target/release/orion-desktop.exe",
+    "nativePid": 456,
+    "nativeWindow": "ORION Rust",
+    "health": { "status": "ok", "database": "ok" }
+  },
+  "checks": [
+    { "id": "api-build", "result": "PASS", "command": "corepack pnpm --filter @orion/api build" },
+    { "id": "web-build", "result": "PASS", "evidence": "production build within E2E run 1 after navigation fix" },
+    { "id": "precision-shell", "result": "PASS", "cases": 2 },
+    { "id": "full-e2e-final-run-1", "result": "PASS", "cases": 50, "log": "evidence/e2e-final-run-01_3-1.log" },
+    { "id": "full-e2e-final-run-2", "result": "PASS", "cases": 50, "log": "evidence/e2e-final-run-01_3-2.log" },
+    { "id": "full-e2e-final-run-3", "result": "PASS", "cases": 50, "log": "evidence/e2e-final-run-01_3-3.log" },
+    { "id": "repository-layout-cas", "result": "PASS", "log": "evidence/layout-concurrency-after-fix-01_3.log" },
+    { "id": "skip-build-origin-guard", "result": "PASS", "log": "evidence/skip-build-origin-guard-01_3.txt" },
+    { "id": "native-window-health", "result": "PASS", "scope": "native Tauri process and API health" },
+    { "id": "task05-old-offline-root-cause", "result": "UNVERIFIED", "reason": "seven focused scenarios passed on fresh isolated rerun; old failing run trace was not preserved" },
+    { "id": "tauri-os-error-5-root-cause", "result": "UNVERIFIED", "reason": "Task 05 has no full launch log, stack trace, or process snapshot" },
+    { "id": "installer-os-error-32-exact-lock-owner", "result": "UNVERIFIED", "reason": "failure correlated with running executable; old locked path/handle not recorded" }
+  ],
+  "sourceChanges": [
+    "scripts/e2e-local.mjs",
+    "apps/web/app/(app)/layout.tsx",
+    "apps/api/src/development/architect/development-architect.service.ts",
+    "e2e/architect-layout-concurrency.spec.ts"
+  ],
+  "git": {
+    "commitsCreated": 0,
+    "push": false,
+    "merge": false,
+    "reset": false
+  }
+}

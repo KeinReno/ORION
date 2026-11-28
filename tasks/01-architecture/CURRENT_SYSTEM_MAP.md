@@ -1,5 +1,11 @@
 # Текущая карта ORION Rust
 
+## Runtime verification addendum — 2026-11-28
+
+Runtime baseline remains `2804ca3b2e348026b21944e95c2a661af6e70c7f`. The Tauri debug shell genuinely opened with the web frontend at `localhost:3011`; its profile screen then surfaced API unavailability. `localhost:14000` refused requests for `/workspaces/me`, `/system/mode`, and `/auth/accounts`. The PostgreSQL prerequisite failed during initdb ACL/permission setup in an isolated scratch path, so the normal startup sequence never reached Prisma migrations, Nest API, or the Rust runtime process. Authenticated state, persistence, RLS, and application module navigation are **BLOCKED**, not inferred from the static map.
+
+The previous source-derived topology remains useful as a map, but it is not a verified live service graph. The one observed navigation/surface is `/login` profile selection. For live screen evidence and missing routes, see `LIVE_MODULE_INVENTORY.md` and `SCREEN_INVENTORY.md`.
+
 **Baseline:** `2804ca3b2e348026b21944e95c2a661af6e70c7f` · 2026-11-27
 
 ## Система в целом

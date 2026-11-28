@@ -1,0 +1,76 @@
+{
+  "task": "ORION REFINEMENT TASK 01.2",
+  "status": "RUNTIME_BASELINE_READY",
+  "baseline": {
+    "commit": "2804ca3b2e348026b21944e95c2a661af6e70c7f",
+    "worktree": "detached HEAD",
+    "primaryBranch": "experiment/orion-rust-foundation",
+    "packageVersion": "0.1.0",
+    "tauriVersion": "0.2.8",
+    "date": "2026-11-28"
+  },
+  "native": {
+    "status": "verified",
+    "executable": "apps/desktop/src-tauri/target/release/orion-desktop.exe",
+    "profile": "%LOCALAPPDATA%/ORION-Rust-Task01-2",
+    "launcherLog": "%LOCALAPPDATA%/ORION-Rust-Task01-2/launcher.log",
+    "api": "GET http://127.0.0.1:14000/system/health -> HTTP 200; status=ok; database=ok",
+    "readyElapsedMs": 34094,
+    "screenshots": [
+      "screenshots/01-2-tauri-dashboard.png",
+      "screenshots/01-2-tauri-architect.png",
+      "screenshots/01-2-tauri-settings-appearance.png",
+      "screenshots/01-2-tauri-dashboard-after-restart.png"
+    ]
+  },
+  "postgres": {
+    "e2ePort": 55450,
+    "nativePort": 55442,
+    "e2eDatabase": "orion_e2e",
+    "migrationsApplied": 181,
+    "productionDataUsed": false
+  },
+  "architectConcurrency": {
+    "results": "evidence/architect-concurrency-results.json",
+    "source": "apps/api/src/development/architecture/development-architecture.service.ts:41-57",
+    "twoClients": "expected revision 2; one HTTP 200, one HTTP 409; final revision 3",
+    "thirtyTwoClients": "one HTTP 200, 31 HTTP 409; final revision 3",
+    "silentOverwriteObserved": false,
+    "repositoryLayoutPath": "UNVERIFIED; different service/path"
+  },
+  "browserE2e": {
+    "agent04": {
+      "result": "49/49 passed (13+19+17)",
+      "logs": [
+        "../04-ux/evidence/e2e-run.log",
+        "../04-ux/evidence/module-e2e-run.log",
+        "../04-ux/evidence/more-modules-e2e-run.log"
+      ],
+      "evidenceLocation": "primary checkout; these are browser tests, not native tests"
+    },
+    "auditWorktree": {
+      "selectedRun": "48/49; one precision-shell locator failure",
+      "focusedRerun": "2 precision-shell cases failed with an explicit UI offline state",
+      "log": "evidence/precision-shell-rerun.log",
+      "playwrightContext": "root test-results/e2e/precision-shell-*",
+      "cause": "UNVERIFIED"
+    }
+  },
+  "packaging": {
+    "directTauriReleaseLaunch": "passed",
+    "installerBundle": "failed: Windows os error 32, file in use while app was running",
+    "restart": "Tauri relaunched with the same isolated profile; workspace/account choice screen was restored; API returned health ok/database ok"
+  },
+  "git": {
+    "trackedChangesBefore": 0,
+    "trackedChangesAfter": 0,
+    "commitsCreated": 0,
+    "worktreeUntrackedBeforeAfter": [".tmp-runtime-audit-esbuild.exe", "tasks/01-architecture/"],
+    "primaryUserUntrackedPreserved": [
+      ".agents/", ".kimi-design/", ".tmp-orion-rust-launch.png", "03-design/",
+      "tasks/01-architecture/", "tasks/02-skills/", "tasks/04-ux/", "tasks/05-engineering/"
+    ],
+    "conflictPolicy": "The eight architecture files already present in primary differed from worktree versions; originals were not overwritten. Task01.2 reports are additive."
+  },
+  "checksums": "SHA-256 for transferred report and screenshot files is appended in the destination manifest during final copy."
+}

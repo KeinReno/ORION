@@ -1,5 +1,9 @@
 # Module and workspace inventory
 
+## Live verification correction — 2026-11-28
+
+The route/module list below is a **source inventory**, not a list of live-tested screens. The isolated run reached only profile selection and an unavailable-backend error. No test user/workspace was created because initdb failed; therefore Workbench, Architect, settings, RLS, workspace switching, persistence/recovery, agent integrations, and all other authenticated modules were not reachable. Mark all those runtime claims **BLOCKED** until a scratch database can be initialized and a synthetic account can authenticate. `LIVE_MODULE_INVENTORY.md` separates source visibility from live access.
+
 **Baseline:** `2804ca3b2e348026b21944e95c2a661af6e70c7f`
 
 ## Application routes / workspaces

@@ -1,0 +1,1 @@
+`node scripts/e2e-local.mjs --skip-build e2e/precision-shell.spec.ts`, with `E2E_API_PORT=41454` while `.next` metadata recorded `http://localhost:41453`, exited 1 before `scripts/e2e-db.mjs` and reported the mismatch. No database or Playwright process was started.

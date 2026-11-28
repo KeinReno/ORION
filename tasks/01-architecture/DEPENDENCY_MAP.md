@@ -1,5 +1,11 @@
 # Dependency map
 
+## Runtime / generator verification addendum — 2026-11-28
+
+The static package relationship map remains source-derived. Platform-map is now verified operational with a local Windows workaround: using the native `@esbuild/win32-x64` executable copied unchanged into a scratch path and setting `ESBUILD_BINARY_PATH` makes `pnpm platform-map:check` report `Platform map: OK`; `pnpm platform-map --component orion-dev` resolves the Architect descriptor. The default child executable location beneath pnpm `node_modules` fails with `Access is denied` in this process context. Exact OS security subsystem is **UNVERIFIED**. This is an environment/tool-launch restriction, not evidence that the generated catalog is stale. See `ENVIRONMENT_DIAGNOSTICS.md`.
+
+The frontend dependency graph is installed from the lockfile, but live feature dependencies cannot be verified without the API/database. Tauri v2 dev startup compiled and launched only after a temporary CLI config overlay removed the absent resource folder entry; this does not validate package resources or release bundling.
+
 **Baseline:** `2804ca3b2e348026b21944e95c2a661af6e70c7f`
 
 ## Workspace graph

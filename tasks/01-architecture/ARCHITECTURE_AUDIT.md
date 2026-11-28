@@ -1,6 +1,8 @@
 # ORION Rust — Architecture & System Audit
 
-**Статус:** READY_FOR_DESIGN  
+**Исторический статус предыдущей редакции:** READY_FOR_DESIGN (не подтверждён runtime-слоем)
+
+> **Актуальный статус follow-up 2026-11-28: BLOCKED.** Проверенный baseline `2804ca3b2e348026b21944e95c2a661af6e70c7f`. Desktop Tauri shell запущен и показал экран выбора профиля с ошибкой backend; PostgreSQL init, API, Rust Runtime как отдельный процесс, тестовая авторизация и рабочие модули не подтверждены. См. `RUNTIME_BASELINE.md`, `ENVIRONMENT_DIAGNOSTICS.md`, `SCREEN_INVENTORY.md`.
 **Baseline:** `2804ca3b2e348026b21944e95c2a661af6e70c7f` (`v0.2.1-8-g2804ca3b`)  
 **Ветка:** `experiment/orion-rust-foundation`  
 **Дата:** 2026-11-27  
@@ -8,15 +10,27 @@
 
 ## Вывод
 
-Аудит даёт достаточную основу для проектирования постепенной модернизации. Фактически это desktop продукт на Tauri 2 с React/Next frontend, NestJS/Prisma API и PostgreSQL. Rust crate — Windows runtime/supervisor и локальная diagnostics API; бизнес-модули живут в NestJS/Prisma и React. Текущая реализация — модульный монолит, а не независимые backend-сервисы и не out-of-process plugin runtime.
+### Follow-up: runtime-baseline recovery
 
-Подтверждён один предметный риск целостности данных: сохранение графовой раскладки Architect имеет read-check-write race при одновременном сохранении из нескольких окон (`T-01`, P2). Переписывать граф, API или схему БД для исправления не требуется: атомарный compare-and-swap уже используется рядом для authored diagrams.
+Native debug Tauri window 1280×800 was observed in the current baseline using the unmodified app sources and a per-invocation CLI config overlay that set `bundle.resources` to `null`. The unmodified default Tauri dev configuration fails its build script because `apps/desktop/src-tauri/resources/` is absent. The web screen displayed `Не удалось загрузить профили. Попробуйте ещё раз.`; actual browser network requests to `http://localhost:14000/{workspaces/me,system/mode,auth/accounts}` failed with `ERR_CONNECTION_REFUSED`.
+
+The project PostgreSQL launcher was run with a fresh scratch `ORION_PG_DATA` and isolated port 55446. It failed inside bundled `initdb` while changing permissions on the newly-created scratch directory. A direct initdb attempt failed to create a child directory, and an empty pre-created target failed at the permission-adjustment phase. PowerShell could write in the same parent. No event identifying Defender Controlled Folder Access was found. The exact OS enforcement component remains **UNVERIFIED**; do not describe this as a confirmed Defender or ACL configuration defect.
+
+The two existing analyzer/ref test files passed (13 tests). They do not exercise `DevelopmentArchitectService.saveLayout`, database concurrency, RLS, API auth, or user-facing module workflows. Concurrent save behavior therefore remains a source-confirmed race with runtime reproduction **BLOCKED**; revised assessment is P2 because the affected persisted values are node positions/viewport layout metadata, while likelihood and operational exposure were not measurable.
+
+`platform-map:check` and `platform-map --component orion-dev` pass when the same verified esbuild executable is copied to an external scratch path and supplied through `ESBUILD_BINARY_PATH`; without the override, the default pnpm-tree path reproduces Access Denied. The component ID is `orion-dev`, not `development`.
+
+The only accessible product screen was profile selection/backend-unavailable. No claim about authenticated module screens, settings, persistence, or RLS is established by this follow-up. See each referenced report for repro commands, evidence boundaries, and handoff.
+
+Предыдущая редакция считала архитектурную основу достаточной для проектирования, но не имела подтверждённого authenticated runtime. После follow-up этот общий вывод **не сохраняется**: актуальный вердикт `BLOCKED`, потому что доступен только экран профиля при недоступном API; функциональное поведение модулей, RLS, сохранения и восстановления не наблюдалось.
+
+Подтверждён исходником один риск целостности раскладки Architect: read-check-write race при одновременном сохранении из нескольких окон (`T-01`, P2). Реального воспроизведения в БД не было; silent overwrite остаётся source-confirmed сценарным риском, но HTTP-результат, фактическая вероятность и итоговая revision не измерены. В соседнем authored-diagram сервисе есть пример атомарного CAS, однако совместимость и UI recovery всё равно требуют теста.
 
 **Результат не является release acceptance.** Native Tauri оболочка реально запущена и проверена на пустом local profile; API/PostgreSQL не удалось безопасно поднять из-за отказа `initdb` менять права scratch-каталога. Поэтому проверен видимый login/error state, но не авторизация, рабочие модули, DB/RLS и persistence (`BLOCKED` для этих срезов). Полный продуктовый сценарий не заявляется.
 
 ## Baseline и рабочее дерево
 
-Исходный набор подготовленных локальных изменений был проверен и закоммичен перед аудитом: `2804ca3b` — `Harden Windows runtime supervision and CI` (8 tracked files; CI/runtime/docs). Доступный checkout содержит этот commit. Отдельная изолированная worktree создана на этом SHA для проверки. Основной checkout всё ещё имеет пять исходных untracked артефактов вне аудита/коммита: `.kimi-design/.sync.lock`, `.kimi-design/manifest.json`, `.kimi-design/manifest.json.lock`, `.tmp-orion-rust-launch.png`, `System.Management.Automation.Internal.Host.InternalHost` (PE/MZ). Они не читались как продуктовый код, не менялись и не включались в отчётный baseline. Перед началом модернизации эти артефакты нужно оставить владельцу и повторно зафиксировать `git status`.
+**Историческая заметка предыдущего аудита, не текущее состояние этой follow-up worktree:** основной checkout тогда имел пять исходных untracked артефактов. В текущей изолированной worktree точный HEAD зафиксирован как `2804ca3b2e348026b21944e95c2a661af6e70c7f`, detached; на старте не было tracked changes и был только untracked `.tmp-runtime-audit-esbuild.exe` из предыдущей диагностической сессии. После follow-up tracked diff отсутствует; временный бинарник сохранён после отказа команды удаления, а вся новая документация находится в `tasks/01-architecture/`. См. `EVIDENCE_MANIFEST.json`.
 
 ## Десять последовательных исследовательских проходов
 

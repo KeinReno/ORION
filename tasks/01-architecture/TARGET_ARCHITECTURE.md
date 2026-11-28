@@ -1,5 +1,11 @@
 # Target architecture for gradual modernization
 
+## Runtime evidence correction — 2026-11-28
+
+Keep the target incremental and preserve current module ownership. The target is not yet an implementation-ready acceptance baseline: runtime verification reached the native shell/profile screen only. Before visual/design work treats module behavior as confirmed, establish an isolated PostgreSQL + API + synthetic-user path; otherwise design artifacts risk describing source intent rather than rendered authenticated behavior. The only captured screen is the backend-unavailable profile chooser (`screenshots/01-login-web.png`); no authenticated visual state is available.
+
+The one code-path issue rechecked here is Architect layout concurrency. CAS is a plausible focused fix, but runtime reproduction is **BLOCKED**. Treat it as a proven source-level race and a not-yet-measured live risk; do not claim empirically observed user data loss.
+
 **Baseline:** `2804ca3b2e348026b21944e95c2a661af6e70c7f`  
 **Authority:** approved `docs/PLATFORM.md`, `ORION_CONSTITUTION.md`, `docs/MODULES_AND_PLUGINS.md`, `docs/AI_FIRST_EXTENSION_ARCHITECTURE.md`, `docs/AI_REFACTOR_MIGRATION_MAP.md`. This target records the next safe design boundary; it does not supersede those normative documents.
 
