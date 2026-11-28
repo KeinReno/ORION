@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
-import type { Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import {
   architectEdgeSchema,
   architectMetricsSchema,
@@ -243,21 +243,40 @@ export class DevelopmentArchitectService {
     return this.prisma.withUser(userId, async (tx) => {
       await this.workspaces.assertMemberTx(tx, userId, workspaceId);
       await this.git.requireRepositoryTx(tx, workspaceId, repositoryId);
-      const row = await tx.developmentArchitectLayout.findUnique({ where: { workspaceId_repositoryId: { workspaceId, repositoryId } } });
+      const where = { workspaceId_repositoryId: { workspaceId, repositoryId } };
+      const row = await tx.developmentArchitectLayout.findUnique({ where });
       if (row && input.expectedRevision !== undefined && input.expectedRevision !== row.revision) {
         throw new ConflictException({ code: "layout_revision_mismatch", revision: row.revision });
       }
       const nodes = dedupePositions(input.nodes);
       const viewport = input.viewport ?? readViewport(row?.viewport);
-      const saved = row
-        ? await tx.developmentArchitectLayout.update({
-            where: { id: row.id },
-            data: { nodes, viewport: viewport ?? {}, revision: row.revision + 1 }
-          })
-        : await tx.developmentArchitectLayout.create({
-            data: { workspaceId, repositoryId, nodes, viewport: viewport ?? {}, revision: 1 }
-          });
-      return toLayoutDto(repositoryId, saved);
+      if (row) {
+        // The read/check above gives a useful early conflict. The revision predicate is the
+        // actual compare-and-swap: two transactions that read the same row cannot both win.
+        const changed = await tx.developmentArchitectLayout.updateMany({
+          where: { id: row.id, revision: row.revision },
+          data: { nodes, viewport: viewport ?? {}, revision: { increment: 1 } }
+        });
+        if (changed.count !== 1) {
+          const latest = await tx.developmentArchitectLayout.findUnique({ where });
+          throw new ConflictException({ code: "layout_revision_mismatch", revision: latest?.revision ?? row.revision });
+        }
+        const saved = await tx.developmentArchitectLayout.findUniqueOrThrow({ where });
+        return toLayoutDto(repositoryId, saved);
+      }
+      try {
+        const saved = await tx.developmentArchitectLayout.create({
+          data: { workspaceId, repositoryId, nodes, viewport: viewport ?? {}, revision: 1 }
+        });
+        return toLayoutDto(repositoryId, saved);
+      } catch (error) {
+        // Concurrent first saves race on the unique workspace/repository key. Report a
+        // revision conflict instead of leaking the database unique-constraint error as 500.
+        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+          throw new ConflictException({ code: "layout_revision_mismatch", revision: 1 });
+        }
+        throw error;
+      }
     });
   }
 
