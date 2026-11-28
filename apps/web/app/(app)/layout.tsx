@@ -367,7 +367,7 @@ export default function AppLayout({ children }: { children: ReactNode }): React.
   // Disabled for everyone, plus restricted-to-owner/lead modules when the
   // viewer is a plain member — see `effectiveDisabledModules`.
   const disabledModules = workspace ? effectiveDisabledModules(workspace) : NO_DISABLED_MODULES;
-  const { data: preferences } = usePreferences();
+  const { data: preferences, isFetched: preferencesFetched } = usePreferences();
   const precision = preferences?.theme === "kaiden-precision";
   const shortcutOverrides = useMemo(() => (preferences?.shortcutOverrides ?? {}) as Record<string, string>, [preferences?.shortcutOverrides]);
   const [contextHidden, setContextHidden] = useState(false);
@@ -430,8 +430,13 @@ export default function AppLayout({ children }: { children: ReactNode }): React.
   );
   const primaryDefaultFoldersSeeded = navState.sidebars.find((bar) => bar.id === PRIMARY_SIDEBAR_ID)?.defaultFoldersSeeded;
   useEffect(() => {
-    updateNav((current) => seedDefaultNavFolders(current, PRIMARY_SIDEBAR_ID, defaultNavPanels));
-  }, [defaultNavPanels, primaryDefaultFoldersSeeded, updateNav]);
+    if (!preferencesFetched) return;
+    updateNav((current) => seedDefaultNavFolders(
+      seedPrimaryFolders(current, legacyFolders, sidebarOrder),
+      PRIMARY_SIDEBAR_ID,
+      defaultNavPanels,
+    ));
+  }, [defaultNavPanels, legacyFolders, preferencesFetched, primaryDefaultFoldersSeeded, sidebarOrder, updateNav]);
   const [folderDialog, setFolderDialog] = useState<{ mode: "create"; sidebarId: string; panelId?: string } | { mode: "rename"; sidebarId: string; id: string; name: string } | null>(null);
   const [barName, setBarName] = useState<{ id: string; name: string } | null>(null);
   const folderViewsFor = useCallback((sidebarId: string): SidebarFolderView[] => {
