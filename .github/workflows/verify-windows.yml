@@ -1,0 +1,164 @@
+# Верификация на чистом GitHub-hosted Windows-раннере.
+#
+# Зачем: self-hosted раннер владельца (ci-selfhosted.yml) — это рабочая машина,
+# где Kaspersky/COMODO песочат неподписанные cargo-test-бинарники (25–26 падений
+# orion-rust с PermissionDenied os error 5) и мешают сборке установщика. Этот
+# workflow повторяет те же шаги на windows-latest, где антивируса владельца нет:
+# - если тесты проходят здесь, блокировка зависит от локальной среды (A3);
+# - если падают и здесь — первопричина в коде/конфигурации, чинить продукт.
+#
+# Не дублирует ci.yml (Ubuntu quality gate) и ci-selfhosted.yml (self-hosted):
+# здесь только Windows-специфичная верификация, которую те не делают на чистом раннере.
+# Не дублирует release.yml: тот собирает установщик строго из тега и публикует
+# в релиз; здесь установщик собирается для ветки/PR и уходит в workflow artifacts
+# для ручной проверки установки и запуска (INSTALLER_BUILT, не INSTALLER_VERIFIED).
+
+name: Verify (clean Windows runner)
+
+on:
+  pull_request:
+    branches:
+      - master
+      - "experiment/**"
+  push:
+    branches:
+      - "experiment/**"
+      - "refinement/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "24"
+  PNPM_VERSION: "9.12.0"
+  RUST_VERSION: "1.100.0"
+
+jobs:
+  # Полный Rust-прогон: fmt, clippy, cargo test для Runtime и src-tauri.
+  # Именно то, что на машине владельца блокируется антивирусом.
+  rust-runtime:
+    name: Rust Runtime + src-tauri (clean runner)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          components: clippy, rustfmt
+
+      # Системный temp у раннеров непредсказуем (NuGet lock failures) —
+      # временные каталоги внутри workspace (см. docs/REMEDIATION_REPORT.md).
+      - name: Workspace-local TEMP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\.ci-temp" | Out-Null
+          "TEMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
+          "TMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
+
+      - name: Check Rust formatting
+        working-directory: orion-rust
+        run: cargo fmt --check
+
+      # shell: bash — GitHub bash-шаги идут с -eo pipefail, иначе `| tee`
+      # проглотил бы exit code упавшего cargo/clippy.
+      - name: Clippy (production targets, deny warnings)
+        working-directory: orion-rust
+        shell: bash
+        run: cargo clippy --locked --lib --bins -- -D warnings 2>&1 | tee ../rust-clippy.log
+
+      - name: Clippy (test targets)
+        working-directory: orion-rust
+        shell: bash
+        run: cargo clippy --locked --tests 2>&1 | tee -a ../rust-clippy.log
+
+      - name: Test Rust Runtime (cargo test)
+        working-directory: orion-rust
+        shell: bash
+        run: cargo test --locked 2>&1 | tee ../rust-test.log
+
+      - name: Test src-tauri shell
+        working-directory: apps/desktop/src-tauri
+        shell: bash
+        run: cargo test --locked 2>&1 | tee ../../src-tauri-test.log
+
+      - name: Upload Rust diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-diagnostics
+          path: |
+            rust-test.log
+            rust-clippy.log
+            src-tauri-test.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Сборка установщика на чистом раннере + публикация как artifact.
+  # Воспроизводит build-desktop-installer.mjs из release.yml, но для ветки/PR
+  # и без публикации в релиз — артефакт для ручной проверки INSTALLER_BUILT.
+  installer:
+    name: NSIS installer (clean runner)
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+
+      - name: Workspace-local TEMP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\.ci-temp" | Out-Null
+          "TEMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
+          "TMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build installer
+        shell: bash
+        env:
+          ORION_BUILD_TAG: ${{ github.ref_name }}@${{ github.sha }}
+        run: node scripts/build-desktop-installer.mjs 2>&1 | tee installer-build.log
+
+      - name: Locate and hash installer
+        id: installer
+        shell: bash
+        run: |
+          file=$(ls "apps/desktop/src-tauri/target/release/bundle/nsis/"*-setup.exe | head -1)
+          hash=$(sha256sum "$file" | cut -d' ' -f1)
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$file")" >> "$GITHUB_OUTPUT"
+          echo "sha256=$hash" >> "$GITHUB_OUTPUT"
+          echo "## Установщик (clean-runner verification)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Файл: \`$(basename "$file")\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- SHA-256: \`$hash\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Коммит: \`${{ github.ref_name }}@${{ github.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload installer artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orion-installer-${{ github.sha }}
+          path: |
+            ${{ steps.installer.outputs.file }}
+            installer-build.log
+          if-no-files-found: ignore
+          retention-days: 14
