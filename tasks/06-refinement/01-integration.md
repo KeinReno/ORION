@@ -24,7 +24,7 @@ Integration branch подготовлена; PR #111/#112 и локальные 
 
 ## Проверка CI и lint finding
 
-GitHub [run #46246300829](https://github.com/KeinReno/ORION/actions/runs/46246300829) и [run #46247278795](https://github.com/KeinReno/ORION/actions/runs/46247278795) были Failure в `quality`; оба прекратились на lint с 10 errors. Аннотации показывают CommonJS `require`, `no-useless-escape`, `no-empty`. Ещё одно предупреждение `no-explicit-any` в `tasks/05-engineering/technical-poc/harness/app/page.tsx:16` осталось. Локальная полная `pnpm lint` ранее завершилась exit 0 до commit; повтор на post-commit tree показал 0 errors и то же предупреждение, но shell session была прервана после полного вывода, поэтому не считаю повтор clean exit.
+GitHub [run #46246300829](https://github.com/KeinReno/ORION/actions/runs/46246300829) и [run #46247278795](https://github.com/KeinReno/ORION/actions/runs/46247278795) были Failure в `quality`; оба прекратились на lint с 10 errors. Аннотации показывают CommonJS `require`, `no-useless-escape`, `no-empty`. Ещё одно предупреждение `no-explicit-any` в `tasks/05-engineering/technical-poc/harness/app/page.tsx:16` осталось. На текущем code candidate `1ad4740` полный `corepack pnpm lint` завершился exit 0: 0 errors, 1 существующее предупреждение.
 
 **CI-01 — ESLint gate**: scope — перечисленные семь исследовательских файлов; evidence — оба GitHub run, источник и строки отражены выше; влияние — quality job и все следующие CI gates блокировались; исправление — узкий `.cjs` override плюс две синтаксические правки; риск — исключение ограничено CommonJS scripts, поведение runtime не меняется; приоритет P1; зависимости — повторный lint на финальном SHA и GitHub Linux Actions.
 
@@ -34,7 +34,7 @@ GitHub PR [#111](https://github.com/KeinReno/ORION/pull/111) и [#112](https://g
 
 | Gate | Результат | Свидетельство / граница |
 |---|---|---|
-| `pnpm lint` | PASS на точном code tree до commit; post-commit повтор показал 0 errors, но shell session была прервана | одна существующая warning `technical-poc/harness/app/page.tsx:16`; scoped `pnpm exec eslint` на всех 7 исправленных `.cjs/.mjs/.ts` файлах после commit завершился exit 0 |
+| `pnpm lint` | PASS, полный post-commit rerun exit 0 | 0 errors; одно существующее warning `technical-poc/harness/app/page.tsx:16`; scoped ESLint для 7 затронутых файлов также exit 0 |
 | `pnpm typecheck` | PASS | после `pnpm db:generate` |
 | `pnpm architecture-check` | PASS | локальный run на candidate |
 | `pnpm paths:check` | PASS | повторно: no-absolute-paths OK, 1533 files |
@@ -69,6 +69,12 @@ GitHub PR [#111](https://github.com/KeinReno/ORION/pull/111) и [#112](https://g
 | E2E-06 Pet care | `e2e/pet-care.spec.ts`; API trace | `/auth/register` ответил 500 во время прогона; лог имеет transaction timeout | повторить spec отдельно на новой disposable DB без конкурирующей нагрузки | вероятная contention только гипотеза; P1; новая DB и API log |
 
 Full log показывает прогресс около test 167, но итогового summary нет; это не полный тестовый pass. Другие соседние запросы возвращали 200/201, но это не опровергает сценарные ошибки.
+
+## Дополнительные статусы других workstreams (30.11.2026)
+
+- Agent 03 сообщил кодовый baseline `a2824536` и локальную ветку `refinement/windows-installer-task03-20261129`. GitHub [run #46288452306](https://github.com/KeinReno/ORION/actions/runs/46288452306) независимо просмотрен: status Failure, Windows Rust Runtime/Tauri job failed (4 error annotations), NSIS installer job completed and published artifact 95.9 MB with digest `d8b8b822a3781733692b2b4dec78fdf8d8f32e224d744ca848622415952fb1b4`. GitHub [run #46288452305](https://github.com/KeinReno/ORION/actions/runs/46288452305) также Failure на Linux `quality` lint с теми же 10 ошибками. Эти runs не относятся к integration SHA `1ad4740`/`5bf8c05`; сборка установщика не означает установленную desktop acceptance. Agent03 передан запрос на точный manifest и explicit path-transfer approval, ответ ещё не получен.
+- Agent 05 сообщил о запуске отдельной Tauri-среды, тестовой регистрации, Dashboard, Settings с переключением Precision/Arctic, Tasks и закрытии формы без сохранения. Дополнительно уточнил, что проверенный checkout на момент отчёта имел HEAD `b83d1c0dc7257d249298d4c04056bbf4561b3fc3`, но binary был собран из D: mirror с Git HEAD `fe71a9f8624cd6918cf7eecc660a0c7239ac9748` плюс незакоммиченные Task 05 изменения. Binary: `D:\ORION-Rust-PrecisionOrbit-05\webview2\precision-orbit-01\orion-desktop.exe`; build log `D:\ORION-Rust-PrecisionOrbit-05\evidence\tauri-build.log`, retry stdout/stderr в `D:\ORION-Rust-PrecisionOrbit-05\evidence\tauri-retry\`, runtime profile `D:\ORION-Rust-PrecisionOrbit-05\profiles\tauri-precision-orbit-01`. Его сообщение указывает test PostgreSQL `127.0.0.1:55442`, API `127.0.0.1:14000`, health/API 200. Tauri screenshot не сохранён в evidence-файл (только live CUA transcript). Эта provenance не совпадает с integration candidate; результат не считается собственной Tauri acceptance и не закрывает E2E/parity.
+- Agent 02 начал отдельный hosted-run workflow на своей ветке; commit и доступность пуша не приняты в этот integration branch. Agent 04 остаётся активен, review изменения `accessibility-modes.spec.ts:34` ещё ожидается.
 
 ## Секреты и агентские patches
 
