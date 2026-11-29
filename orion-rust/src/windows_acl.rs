@@ -240,10 +240,10 @@ fn verify_acl_policy(sddl: &str, sid: &str) -> Result<(), String> {
             && fields[5] != user
             && !matches!(fields[5], "SY" | "BA" | "S-1-5-18" | "S-1-5-32-544")
         {
-            return Err(
-                "Существующий каталог имеет разрешение для общей группы; отказ без изменения ACL."
-                    .into(),
-            );
+            return Err(format!(
+                "Существующий каталог имеет разрешение для общей группы или недоверенного принципала {}; отказ без изменения ACL.",
+                fields[5]
+            ));
         }
     }
     let user_denied = entries.iter().any(|ace| {

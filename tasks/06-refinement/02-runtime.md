@@ -1,6 +1,6 @@
 # Task 02 — Rust Runtime & Windows Security Contracts
 
-**Текущий статус:** `LOCAL_VERIFIED / HOSTED_GATE_PENDING`
+**Текущий статус:** `HOSTED_ACL_FAILURE / FIX_IN_PROGRESS`
 **Проверенный base:** `38b8d70f2fce1bb43e0d8416cafb6c62e8039b35` (`experiment/orion-rust-foundation`)
 **Рабочая ветка:** `codex/rust-runtime-security-contracts`
 **Рабочая область:** `D:\orion-work\worktrees\orion-runtime-contracts-task02`
@@ -49,10 +49,11 @@ Workflow, Tauri source и продуктовые UI-файлы не меняли
 | Три RT-01/RT-02 регрессии | PASS | Изолированные точечные прогоны |
 | Четыре supervisor теста из RT-03 | PASS | Изолированные точечные прогоны после исправления первопричины |
 | `apps/desktop/src-tauri`: `cargo test --locked` | PASS | Сначала build script остановился из-за отсутствующего `resources/`; повтор выполнен с временным пустым каталогом конфигурационного bundle resource. Он удалён после проверки, что каталог остался пустым. Это не packaged-runtime acceptance. |
-| Чистый GitHub-hosted Windows runner для исправленного кандидата | NOT RUN | Нужен новый run на точном SHA; исходный failing run не является доказательством исправления. |
+| GitHub-hosted Windows run `46313580186` (`3bf2e4f8351139d5365c6cb91c208409c9e64ae0`) | FAIL | На validation-ветке поверх PR #112: fmt и оба Clippy шага прошли; `cargo test --locked` дал 52 passed, 3 failed, 8 ignored. Упали ACL-тесты нового профиля (`native_acl_check...`, `secrets_config...`, `concurrent_secret_creation...`); `SystemRoot`, supervisor/job и environment тесты прошли. src-tauri пропущен из-за падения Runtime. Стек ACL пока локализован до allow ACE с принципалом вне allowlist; точный SID будет вынесен в сообщение ошибки и проверен повторно. |
+| GitHub-hosted installer job того же run | FAIL, вне RT-01/02 | Два Windows job запускаются одним существующим workflow. Installer job упал отдельно; это не заменяет и не объясняет Runtime ACL result. CI workflow не менялся. |
 
 Build outputs, Cargo target и временные файлы находились на D:. Логи текущего checkout: `D:\orion-work\runtime-task02\cargo-test-final.log`, `D:\orion-work\runtime-task02\cargo-clippy-tests-final.log` и `D:\orion-work\runtime-task02\tauri-cargo-test-fixture.log`.
 
 ## Следующий обязательный гейт
 
-После передачи изменений в Windows workflow запустить его на точном SHA кандидата и проверить все Rust/tauri steps на чистом GitHub-hosted runner. Workflow-файл не изменялся: задача запрещает менять его без координации с Agent 03. До этого результата вердикт остаётся `LOCAL_VERIFIED / HOSTED_GATE_PENDING`, не `RUST_RUNTIME_VERIFIED`.
+Hosted run опроверг достаточность прежнего ACL-фикса: новый каталог на Windows runner всё ещё отвергнут как имеющий разрешение общей группе. Обновлённое сообщение ошибки выведет точный SID ACE; после исправления первопричины необходимо повторить Rust job и получить PASS также для src-tauri. Валидирующая ветка `refinement/runtime-task02-validation` основана на PR #112 (`a19972b`) и содержит поверх него только файлы этого задания; оригинальная ветка PR и workflow не менялись. Текущий результат не является `RUST_RUNTIME_VERIFIED`.
