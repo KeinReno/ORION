@@ -689,13 +689,24 @@ function ContextMenuSurface({ state, onClose }: { state: ContextMenuState | null
   useOnClickOutside([panelRef], onClose, shown);
 
   // A stale menu floating over content that just scrolled/resized under it reads as broken, not alive.
+  // But the very gesture that opened the menu can still be settling: the clicked row may scroll into
+  // view a frame late and dispatch `scroll` after the menu mounted, which would dismiss the menu with
+  // the same click that summoned it. Ignore scroll/resize for a short grace window right after opening.
+  const shownAtRef = useRef(0);
+  useEffect(() => {
+    if (shown) shownAtRef.current = Date.now();
+  }, [shown]);
   useEffect(() => {
     if (!shown) return;
-    window.addEventListener("scroll", onClose, true);
-    window.addEventListener("resize", onClose);
+    const onScrollOrResize = (): void => {
+      if (Date.now() - shownAtRef.current < 150) return;
+      onClose();
+    };
+    window.addEventListener("scroll", onScrollOrResize, true);
+    window.addEventListener("resize", onScrollOrResize);
     return () => {
-      window.removeEventListener("scroll", onClose, true);
-      window.removeEventListener("resize", onClose);
+      window.removeEventListener("scroll", onScrollOrResize, true);
+      window.removeEventListener("resize", onScrollOrResize);
     };
   }, [shown, onClose]);
 
