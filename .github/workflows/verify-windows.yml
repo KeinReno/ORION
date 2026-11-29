@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: "24"
+  NODE_VERSION: "24.22.3"
   PNPM_VERSION: "9.12.0"
   RUST_VERSION: "1.100.0"
 
@@ -59,10 +59,15 @@ jobs:
       - name: Workspace-local TEMP
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\.ci-temp" | Out-Null
+          $tempPath = "$env:GITHUB_WORKSPACE\.ci-temp"
+          New-Item -ItemType Directory -Force $tempPath | Out-Null
+          $userSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+          & "$env:SystemRoot\System32\icacls.exe" $tempPath /inheritance:r /grant:r "*${userSid}:(OI)(CI)F" /grant '*S-1-5-18:(OI)(CI)F' /grant '*S-1-5-32-544:(OI)(CI)F'
+          if ($LASTEXITCODE -ne 0) { throw "Failed to restrict CI temp ACL (icacls exit $LASTEXITCODE)" }
           New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\orion-rust-cargo-target" | Out-Null
-          "TEMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
-          "TMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
+          "TEMP=$tempPath" >> $env:GITHUB_ENV
+          "TMP=$tempPath" >> $env:GITHUB_ENV
+          "SystemRoot=$env:SystemRoot" >> $env:GITHUB_ENV
           "CARGO_TARGET_DIR=$env:RUNNER_TEMP\orion-rust-cargo-target" >> $env:GITHUB_ENV
 
       - name: Check Rust formatting

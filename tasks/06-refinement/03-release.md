@@ -6,11 +6,11 @@
 
 | Результат | Статус | Основание |
 |---|---|---|
-| `WINDOWS_CI_GREEN` | **NOT VERIFIED** | Workflow обновлён, но GitHub Actions для этих изменений не запускался. Локальные проверки не считаются clean CI. |
-| `INSTALLER_BUILT` | **LOCAL PASS** | Полный `scripts/build-desktop-installer.mjs` завершился с кодом 0 и собрал NSIS `.exe`; PE-заголовок и SHA-256 проверены. |
+| `WINDOWS_CI_GREEN` | **NOT VERIFIED — CI FAILED** | Clean Windows run `46286950410`: installer job прошёл; обязательный Runtime gate корректно упал из-за 7 тестов (47 passed, 7 failed, 8 ignored). |
+| `INSTALLER_BUILT` | **PASS (LOCAL + CLEAN CI)** | Локальный полный build прошёл; clean-runner job создал NSIS `.exe`, PE MZ и SHA-256 артефакта перепроверены после скачивания. |
 | `INSTALLER_VERIFIED` | **NOT VERIFIED** | Установка, запуск и persistence-check в изолированной Windows-среде не выполнены. Windows Sandbox отсутствует; Hyper-V `Get-VM` отклонён политикой авторизации. |
 
-Общий вердикт: **PARTIAL_ACCEPT**. SmartScreen не проверялся и не считается устранённым: установщик без Authenticode-подписи.
+Общий вердикт: **PARTIAL_ACCEPT**. Общий workflow CI `46286950421` тоже красный на `pnpm lint` из-за существующих lint-ошибок в задачах 01/04/05; эти файлы вне ownership Task 03. SmartScreen не проверялся и не считается устранённым: установщик без Authenticode-подписи.
 
 ## Исходная точка и область изменений
 
@@ -73,6 +73,15 @@ D:\ORION-Release-Engineering\pr112-a19972b-2026-11-29\evidence\installer-manifes
 D:\ORION-Release-Engineering\pr112-a19972b-2026-11-29\evidence\installer.sha256
 ```
 
+### GitHub Actions на commit `c87e373ee88e1d7508a6aaa03bb988832aad99bf`
+
+- [Clean Windows verifier run 46286950410](https://github.com/KeinReno/ORION/actions/runs/46286950410): NSIS installer job — PASS; Rust Runtime job — FAIL на обязательном агрегирующем gate.
+- [General CI run 46286950421](https://github.com/KeinReno/ORION/actions/runs/46286950421): install, Prisma generation/migration и typecheck — PASS; `pnpm lint` — FAIL на ранее существовавших ошибках в `tasks/01-refinement/architect-perf-stage04.mjs`, `tasks/01-refinement/run-tauri-dev.cjs`, `tasks/04-ux/regression/accessibility-modes.spec.ts` и harness CJS-файлах `tasks/05-engineering/technical-poc/harness/`. Последующие jobs были пропущены.
+- Rust diagnostics artifact скачан в `D:\ORION-Release-Engineering\pr112-a19972b-2026-11-29\evidence\ci-rust-c87e373`. `cargo fmt`, оба Clippy шага, Tauri Clippy и Tauri tests прошли. Runtime: 47 passed, 7 failed, 8 ignored. Два lifecycle test отказали, потому что temp fixture наследовал ACL общей группы; env-preservation test не нашёл точное `SystemRoot=` в отчёте hosted runner, после чего четыре теста с общим poisoned mutex также упали. Продуктовый Runtime не изменялся.
+- Clean-runner установщик: 100,535,794 bytes, SHA-256 `72ffd4d36c82d0d21b3878de90170ea4605f85b670507a05e79a8df5f2abae59`, PE MZ — PASS, Authenticode — `NotSigned`. Артефакт скачан, его SHA-256 сверена с sidecar. Evidence: `D:\ORION-Release-Engineering\pr112-a19972b-2026-11-29\evidence\ci-installer-c87e373`.
+
+После этого run workflow доработан: Node закреплён точной версией `24.22.3` во всех трёх workflows; CI temp получает ACL только для пользователя runner, SYSTEM и Administrators, а `SystemRoot` пробрасывается в точном написании. Изменён только workflow environment, не Runtime. Эти уточнения требуют нового run и пока не приняты по результатам CI.
+
 Runtime tests initially failed when a C:-checkout used TEMP on D: (`EPERM` from Node `chmod`). Повторный тест в D:-checkout с TEMP на D: прошёл 76/0/18. Первый полный Next export из C:-checkout при pnpm virtual store на D: также показал Windows cross-drive resolution `./D:/...`; повтор на D: прошёл. Эти пробы не меняли продуктовый код.
 
 В одном раннем прерванном `pnpm deploy` часть пакетов попала в существующий общий `D:\.pnpm-store`; данные оставлены без очистки. Итоговая сборка использовала отдельный `pnpm-store` внутри каталога задачи.
@@ -89,6 +98,6 @@ Runtime tests initially failed when a C:-checkout used TEMP on D: (`EPERM` from 
 
 ## Следующие обязательные шаги
 
-1. Запустить `verify-windows.yml` на точном review commit и получить итоговый green run; только тогда отметить `WINDOWS_CI_GREEN`.
+1. Повторно запустить `verify-windows.yml` после workflow-only ACL/environment уточнения; проверить исчезновение CI temp ACL и `SystemRoot` failures. Оставшиеся Runtime test failures требуют согласования с владельцем Runtime до изменения его исходников. Только green run закрывает `WINDOWS_CI_GREEN`.
 2. Получить отдельную изолированную Windows VM/Sandbox, выполнить install/start/profile/auth/restart/data/upgrade/shutdown сценарии и сохранить evidence; только тогда отметить `INSTALLER_VERIFIED`.
 3. До проверки подписи не заявлять устранение SmartScreen.
