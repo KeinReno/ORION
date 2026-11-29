@@ -141,3 +141,11 @@ Run прошёл Prisma generate/migrate, typecheck, lint, architecture-check, p
 Причина ранних UI таймаутов подтверждена конфигурацией: [apps/web/lib/orion-edition.ts](../../apps/web/lib/orion-edition.ts) задаёт `LOCAL_API_PORT = 14000`, а Playwright запускает API на `E2E_API_PORT = 4000` и production web на 3010. `playwright.config.ts` не меняет origin, а общий `pnpm build` до исправления не получал `NEXT_PUBLIC_API_URL`, поэтому Next встраивал edition fallback `http://localhost:14000`; прямые API fixtures при этом обращались на рабочий 4000. Это объясняет расхождение backend/API green и frontend offline/таймаутов.
 
 Исправление на текущем candidate: CI web build получает `NEXT_PUBLIC_API_URL=http://localhost:4000` именно на шаге сборки; комментарий в Playwright config теперь фиксирует это требование и фактический edition fallback. `git diff --check` и scoped ESLint `playwright.config.ts` прошли. Следующий hosted run должен подтвердить полный E2E/parity и desktop export; до его завершения verdict остаётся `BLOCKED`.
+
+## Hosted Linux CI — run `46321291685`, SHA `d5c0a536baaf406d80125f26fae753021ccd13b4`
+
+После фикса build-time API origin все обязательные статические проверки, unit/integration и production build прошли. Полный E2E завершился за 13:14, а не по лимиту job: 182 expected, 2 skipped и 1 unexpected из 185. Единственный отказ — `e2e/extensions-folder.spec.ts`, повторный запуск Playwright также завершился отказом.
+
+Проверка trace и error-context показала, что до reload локальный UI счётчик доходил до `2`; два `PUT /workspaces/.../ext/e2e-hello/collections/stats/clicks` завершились HTTP 200. После reload снимок показывает экран настроек, а extension panel не активна. Тест сразу искал кнопку внутри ранее открытой панели и тем самым не проверял восстановление серверного значения: запрос чтения коллекции после reload не выполнялся. Изменён только E2E сценарий: после reload он повторно открывает пункт «Привет», затем проверяет `Нажато: 2`. Это уточняет тест границу: shell reload и восстановление панели — разные состояния. Рабочая логика, API и storage не менялись.
+
+На обновлённом сценарии прошли `git diff --check` и scoped ESLint. Исполнение полного E2E после уточнения ожидает hosted CI; до успешного повторного прогона E2E и parity результаты не закрыты, вердикт остаётся **BLOCKED**.

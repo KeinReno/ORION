@@ -51,6 +51,8 @@ test("drop a folder, approve once, it runs; dev mode reloads edits; switching of
   await page.getByRole("button", { name: "Нажато: 1", exact: true }).click();
   await expect(page.getByRole("button", { name: "Нажато: 2", exact: true })).toBeVisible();
   await page.reload();
+  // Reload restores the shell, not this transient extension panel selection.
+  await page.getByRole("navigation", { name: "Разделы", exact: true }).getByRole("button", { name: "Привет", exact: true }).click();
   await expect(page.getByRole("button", { name: "Нажато: 2", exact: true })).toBeVisible();
   await nav.getByRole("button", { name: "Дашборд", exact: true }).click();
   await expect(page.getByRole("region", { name: "Привет", exact: true })).toContainText("Задач: 0");
