@@ -1901,6 +1901,10 @@ mod tests {
             "ORION_SUPERVISOR_ALLOWED_VALUE",
             std::ffi::OsStr::new("explicitly-allowed"),
         );
+        let expected_system_root = std::env::var_os("SystemRoot")
+            .expect("the Windows parent process must have SystemRoot")
+            .to_string_lossy()
+            .into_owned();
 
         let mut supervisor = Supervisor::new().expect("Job Object setup must succeed");
         let exe = std::env::current_exe().expect("test executable path");
@@ -1911,6 +1915,9 @@ mod tests {
                     .arg("windows_test_report_environment")
                     .arg("--nocapture")
                     .current_dir(std::env::temp_dir())
+                    // Rust's Windows test harness needs SystemRoot even though
+                    // production isolated children receive only requested keys.
+                    .allow_env("SystemRoot")
                     .allow_env("ORION_SUPERVISOR_ALLOWED_VALUE")
                     .env("ORION_SUPERVISOR_ENV_REPORT", report.as_os_str())
                     .env("zulu", "last-ascii")
@@ -1931,6 +1938,11 @@ mod tests {
         assert!(output.contains("ОРИОН_ПЕРЕМЕННАЯ=значение 🔐"));
         assert!(!output.contains("ORION_SUPERVISOR_INHERITED_SECRET"));
         assert!(!output.contains("must-not-cross-boundary"));
+        let child_system_root = output.lines().find_map(|line| {
+            let (name, value) = line.split_once('=')?;
+            name.eq_ignore_ascii_case("SystemRoot").then_some(value)
+        });
+        assert_eq!(child_system_root, Some(expected_system_root.as_str()));
         assert!(
             output.find("ALPHA=").unwrap() < output.find("zulu=").unwrap(),
             "isolated variables must be passed in deterministic case-insensitive order"
@@ -1946,6 +1958,10 @@ mod tests {
     #[test]
     fn inherited_environment_preserves_parent_vars_and_overrides_only_requested_names() {
         let _guard = TEST_ENV_LOCK.get_or_init(|| Mutex::new(())).lock().unwrap();
+        let expected_system_root = std::env::var_os("SystemRoot")
+            .expect("the Windows parent process must have SystemRoot")
+            .to_string_lossy()
+            .into_owned();
         let report = std::env::temp_dir().join(format!(
             "orion-supervisor-inherited-env-{}.txt",
             std::process::id()
@@ -1983,9 +1999,14 @@ mod tests {
         assert!(output.contains("ORION_SUPERVISOR_PRESERVED=keep-me"));
         assert!(output.contains("ORION_SUPERVISOR_OVERRIDE=new-value"));
         assert!(!output.contains("ORION_SUPERVISOR_OVERRIDE=old-value"));
-        assert!(
-            output.contains("SystemRoot="),
-            "Windows system environment must be preserved"
+        let child_system_root = output.lines().find_map(|line| {
+            let (name, value) = line.split_once('=')?;
+            name.eq_ignore_ascii_case("SystemRoot").then_some(value)
+        });
+        assert_eq!(
+            child_system_root,
+            Some(expected_system_root.as_str()),
+            "Windows SystemRoot must be preserved regardless of the key's original casing"
         );
         drop(supervisor);
         let _ = fs::remove_file(report);

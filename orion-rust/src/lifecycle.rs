@@ -1007,16 +1007,54 @@ fn primary_lan_ipv4() -> Option<String> {
 
 /// Create a private runtime directory or verify access to an existing directory.
 pub fn ensure_private_dir(path: &Path) -> Result<(), String> {
-    let created = match fs::create_dir(path) {
-        Ok(()) => true,
-        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => false,
+    #[cfg(windows)]
+    let sid = {
+        let system_root = std::env::var_os("SystemRoot")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from("C:\\Windows"));
+        let whoami = system_root.join("System32").join("whoami.exe");
+        let sid_output = std::process::Command::new(whoami)
+            .args(["/user", "/fo", "csv", "/nh"])
+            .output()
+            .map_err(|error| format!("Не удалось определить владельца каталога данных: {error}"))?;
+        if !sid_output.status.success() {
+            return Err(
+                "Не удалось определить SID текущего пользователя для защиты каталога данных."
+                    .into(),
+            );
+        }
+        let sid_line = String::from_utf8_lossy(&sid_output.stdout);
+        let sid = sid_line
+            .rsplit_once(',')
+            .map(|(_, sid)| sid)
+            .map(|part| part.trim().trim_matches('"'))
+            .filter(|value| {
+                value.starts_with("S-")
+                    && value[2..]
+                        .bytes()
+                        .all(|byte| byte.is_ascii_digit() || byte == b'-')
+            })
+            .ok_or("Не удалось прочитать SID текущего пользователя.")?;
+        sid.to_owned()
+    };
+    #[cfg(windows)]
+    let created = crate::windows_acl::create_private_dir(path, &sid).map_err(|error| {
+        format!(
+            "Не удалось создать каталог данных с приватным ACL {}: {error}",
+            path.display()
+        )
+    })?;
+    #[cfg(not(windows))]
+    match fs::create_dir(path) {
+        Ok(()) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
         Err(error) => {
             return Err(format!(
                 "Не удалось создать каталог {}: {error}",
                 path.display()
             ))
         }
-    };
+    }
     if !fs::metadata(path)
         .map_err(|error| format!("Не удалось проверить каталог {}: {error}", path.display()))?
         .is_dir()
@@ -1025,75 +1063,11 @@ pub fn ensure_private_dir(path: &Path) -> Result<(), String> {
     }
     #[cfg(windows)]
     {
-        let system_root = std::env::var_os("SystemRoot")
-            .map(PathBuf::from)
-            .unwrap_or_else(|| PathBuf::from("C:\\Windows"));
-        let whoami = system_root.join("System32").join("whoami.exe");
-        let icacls = system_root.join("System32").join("icacls.exe");
-        let sid_output = std::process::Command::new(whoami)
-            .args(["/user", "/fo", "csv", "/nh"])
-            .output()
-            .map_err(|error| {
-                if created {
-                    let _ = fs::remove_dir(path);
-                }
-                format!("Не удалось определить владельца каталога данных: {error}")
-            })?;
-        if !sid_output.status.success() {
+        if let Err(error) = crate::windows_acl::verify_existing_acl(path, &sid) {
             if created {
                 let _ = fs::remove_dir(path);
             }
-            return Err(
-                "Не удалось определить SID текущего пользователя для защиты каталога данных."
-                    .into(),
-            );
-        }
-        let sid_line = String::from_utf8_lossy(&sid_output.stdout);
-        let sid = match sid_line
-            // whoami /user emits two columns; the SID is the last one.
-            .rsplit_once(',')
-            .map(|(_, sid)| sid)
-            .map(|part| part.trim().trim_matches('"'))
-            .filter(|value| value.starts_with("S-1-"))
-        {
-            Some(sid) => sid,
-            None => {
-                if created {
-                    let _ = fs::remove_dir(path);
-                }
-                return Err("Не удалось прочитать SID текущего пользователя.".into());
-            }
-        };
-        if created {
-            let acl = std::process::Command::new(icacls)
-                .arg(path)
-                .args(["/inheritance:r", "/grant:r"])
-                .arg(format!("*{sid}:(OI)(CI)F"))
-                .args([
-                    "/grant",
-                    "*S-1-5-18:(OI)(CI)F",
-                    "/grant",
-                    "*S-1-5-32-544:(OI)(CI)F",
-                ])
-                .output();
-            let acl = match acl {
-                Ok(acl) => acl,
-                Err(error) => {
-                    let _ = fs::remove_dir(path);
-                    return Err(format!(
-                        "Не удалось защитить новый каталог данных ACL: {error}"
-                    ));
-                }
-            };
-            if !acl.status.success() {
-                let _ = fs::remove_dir(path);
-                return Err(format!(
-                    "Не удалось применить приватный ACL к новому каталогу (код {:?}).",
-                    acl.status.code()
-                ));
-            }
-        } else {
-            crate::windows_acl::verify_existing_acl(path, sid)?;
+            return Err(error);
         }
     }
     #[cfg(unix)]
@@ -1463,16 +1437,26 @@ mod tests {
     fn native_acl_check_accepts_private_directory_and_rejects_broad_grant() {
         let profile = DisposableTestProfile::create();
         let data = profile.path("acl fixture [test]");
+
+        // Simulate a CI temp parent that grants inherited access to a broad
+        // group. The new data directory must be private from its first moment.
+        let system_root = std::env::var_os("SystemRoot").expect("SystemRoot");
+        let icacls = PathBuf::from(system_root).join("System32/icacls.exe");
+        let parent_grant = Command::new(&icacls)
+            .arg(&profile.root)
+            .args(["/grant", "*S-1-1-0:(RX)"])
+            .output()
+            .expect("grant read access to disposable parent fixture");
+        assert!(parent_grant.status.success());
+
         ensure_private_dir(&data).expect("create private directory");
         ensure_private_dir(&data).expect("read private DACL");
 
-        let system_root = std::env::var_os("SystemRoot").expect("SystemRoot");
-        let status =
-            std::process::Command::new(PathBuf::from(system_root).join("System32/icacls.exe"))
-                .arg(&data)
-                .args(["/grant", "*S-1-1-0:(RX)"])
-                .output()
-                .expect("grant Everyone read access to disposable fixture");
+        let status = Command::new(icacls)
+            .arg(&data)
+            .args(["/grant", "*S-1-1-0:(RX)"])
+            .output()
+            .expect("grant Everyone read access to disposable fixture");
         assert!(status.status.success());
         let error = ensure_private_dir(&data).expect_err("broad ACL must be refused");
         assert!(error.contains("общей группы"), "{error}");
