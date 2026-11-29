@@ -74,7 +74,7 @@ Full log показывает прогресс около test 167, но ито�
 
 Ограниченный regex scan изменённых research scripts обнаружил только тестовые placeholders и имена runtime token variables; production credentials не выявлены. `gitleaks` отсутствовал. Тестовые env остались вне Git на D:. Это не является полным сканом всех публикаций/отчётов.
 
-Агентам 02–05 передан integration SHA. Переносить патчи можно после сверки base SHA, exact path list, status/diff, команды и результаты проверок, evidence provenance и явного подтверждения владельца patch. Агент 02 сообщал о commit `8b8b488ed893a9b5a4b0a6aba5d63bfa57b26784` по Rust lifecycle/supervisor/windows ACL; он не включён, т.к. agent указал на необходимость hosted Windows check. Агент 03 продолжает installer run в отдельном D: worktree; 04/05 ведут работу в собственных worktrees. Их файлы не изменялись и ничего не cherry-pick-нуто.
+Агентам 02–05 передан integration SHA. Переносить патчи можно после сверки base SHA, exact path list, status/diff, команды и результаты проверок, evidence provenance и явного подтверждения владельца patch. Агент 02 сообщал о commit `8b8b488ed893a9b5a4b0a6aba5d63bfa57b26784` по Rust lifecycle/supervisor/windows ACL; он не включён, т.к. hosted Windows check ещё не завершён. Агент 03 сообщил, что собрал installer для `a19972b` (98,507,111 bytes, Authenticode unsigned) и продолжает Rust checks в отдельном worktree; это сообщение не является моей независимой installer acceptance. Агенты 04/05 ведут проверки в своих worktrees. Их файлы не изменялись и ничего не cherry-pick-нуто.
 
 ## Следующие условия закрытия
 
