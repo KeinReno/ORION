@@ -1,9 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { appendFileSync, existsSync, lstatSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
-import path from "node:path";
+import path, { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { PrismaClient } from "@prisma/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createNodeBackup, restoreNodeBackup } from "../src/ops/node-backup";
@@ -15,7 +17,8 @@ const root = mkdtempSync(path.join(tmpdir(), "orion-r-restore-"));
 const rootMarkerPath = path.join(root, ".orion-r-restore-test-root");
 writeFileSync(rootMarkerPath, `${rootMarker}\n`, { flag: "wx" });
 const cluster = path.join(root, "postgres");
-const pgBin = path.resolve(__dirname, "../../../apps/desktop/src-tauri/resources/runtime/postgres/bin");
+type PostgresBinaries = Record<string, string | undefined> & { default?: Record<string, string | undefined> };
+let embeddedPostgresBinaries: PostgresBinaries | undefined;
 const sourceBackup = path.join(root, "source-backup");
 const stagedBackup = path.join(root, "staged-backup");
 const storage = path.join(root, "storage");
@@ -37,14 +40,20 @@ let source: PrismaClient;
 let target: PrismaClient;
 let sourceToken = "";
 
+function pgBinary(tool: string): string {
+  const binary = embeddedPostgresBinaries?.[tool] ?? embeddedPostgresBinaries?.default?.[tool];
+  if (!binary) throw new Error(`В embedded-postgres отсутствует бинарник ${tool}`);
+  return binary;
+}
+
 function pg(tool: string, args: string[]): void {
   step(`${tool} ${args[0] ?? ""}`);
   // pg_ctl start leaves postgres holding inherited pipes, so a piped stdio would wait forever.
-  execFileSync(path.join(pgBin, `${tool}.exe`), args, { stdio: "ignore", windowsHide: true });
+  execFileSync(pgBinary(tool), args, { stdio: "ignore", windowsHide: true });
 }
 
 function pgStatus(): "running" | "stopped" {
-  const binary = path.join(pgBin, "pg_ctl.exe");
+  const binary = pgBinary("pg_ctl");
   if (!existsSync(binary)) throw new Error(`pg_ctl отсутствует: ${binary}`);
   try {
     execFileSync(binary, ["status", "-D", cluster], { encoding: "utf8", windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
@@ -106,6 +115,12 @@ function assertOwnedTestRoot(): void {
 }
 
 beforeAll(async () => {
+  const projectRequire = createRequire(path.join(__dirname, "..", "package.json"));
+  const embeddedPostgresRoot = dirname(dirname(projectRequire.resolve("embedded-postgres")));
+  const binaryModule = await import(pathToFileURL(join(embeddedPostgresRoot, "dist", "binary.js")).href) as {
+    default: () => Promise<PostgresBinaries>;
+  };
+  embeddedPostgresBinaries = await binaryModule.default();
   port = await findFreePort();
   adminUrl = `postgresql://orion:${password}@127.0.0.1:${port}/postgres?connect_timeout=15&pool_timeout=15`;
   sourceUrl = `postgresql://orion:${password}@127.0.0.1:${port}/orion_source?connect_timeout=15&pool_timeout=15`;
@@ -119,7 +134,7 @@ beforeAll(async () => {
     rmSync(passwordFile, { force: true });
   }
   step("create databases");
-  execFileSync(path.join(pgBin, "postgres.exe"), ["--single", "-D", cluster, "postgres"], {
+  execFileSync(pgBinary("postgres"), ["--single", "-D", cluster, "postgres"], {
     input: "CREATE DATABASE orion_source;\nCREATE DATABASE orion_target;\n",
     stdio: ["pipe", "pipe", "pipe"],
     windowsHide: true
