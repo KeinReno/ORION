@@ -57,9 +57,11 @@ node scripts/postgres.mjs up   # старт;  down — остановка
 E2E (порты 4100/3110, БД `orion_e2e` пересоздаётся):
 
 ```bash
+# Пароли берутся из apps/api/.env (DATABASE_URL / APP_DATABASE_URL) —
+# сами значения сюда не копировать, в репо они не коммитятся.
 export E2E_API_PORT=4100 E2E_WEB_PORT=3110
-export E2E_DATABASE_URL="postgresql://orion:orion_local_dev@127.0.0.1:54337/orion_e2e"
-export E2E_APP_DATABASE_URL="postgresql://orion_app:OcjNaKnQFUp0gdwdju-cSP9T_0gaiOZI@127.0.0.1:54337/orion_e2e"
+export E2E_DATABASE_URL="$(node -e "process.stdout.write(require('fs').readFileSync('apps/api/.env','utf8').match(/^DATABASE_URL=(.*)$/m)[1].replace(/^\"|\"$/g,'').replace(/\/orion[^/]*$/,'/orion_e2e'))")"
+export E2E_APP_DATABASE_URL="$(node -e "process.stdout.write(require('fs').readFileSync('apps/api/.env','utf8').match(/^APP_DATABASE_URL=(.*)$/m)[1].replace(/^\"|\"$/g,'').replace(/\/orion[^/]*$/,'/orion_e2e'))")"
 export DATABASE_URL="$E2E_DATABASE_URL" APP_DATABASE_URL="$E2E_APP_DATABASE_URL"
 node scripts/e2e-db.mjs   # если упал на corepack — см. проблему 1:
                           # выполнить DROP/CREATE вручную и
