@@ -43,6 +43,13 @@ unsafe extern "system" {
         security_descriptor: *mut *mut c_void,
         size: *mut u32,
     ) -> i32;
+    fn GetSecurityDescriptorDacl(
+        security_descriptor: *const c_void,
+        dacl_present: *mut i32,
+        dacl: *mut *mut c_void,
+        dacl_defaulted: *mut i32,
+    ) -> i32;
+    fn GetAce(acl: *mut c_void, ace_index: u32, ace: *mut *mut c_void) -> i32;
 }
 
 #[link(name = "Kernel32")]
@@ -223,6 +230,75 @@ fn owner_allowed(owner: &str, sid: &str) -> bool {
         )
 }
 
+/// Resolve the SDDL alias used for the machine's local Administrator SID.
+/// SDDL conversion may abbreviate that trustee as `LA`, while `whoami` returns
+/// its numeric SID. Resolve the alias through Windows instead of trusting the
+/// abbreviation as an additional principal.
+fn local_administrator_sid() -> Result<String, String> {
+    let descriptor_text: Vec<u16> = "D:(A;;FA;;;LA)\0".encode_utf16().collect();
+    let mut descriptor = null_mut();
+    let mut descriptor_size = 0;
+    // SAFETY: descriptor_text is NUL-terminated and outputs are writable.
+    if unsafe {
+        ConvertStringSecurityDescriptorToSecurityDescriptorW(
+            descriptor_text.as_ptr(),
+            SDDL_REVISION_1,
+            &mut descriptor,
+            &mut descriptor_size,
+        )
+    } == 0
+    {
+        return Err(io::Error::last_os_error().to_string());
+    }
+    let descriptor = LocalBuffer(
+        NonNull::new(descriptor).ok_or_else(|| "Missing security descriptor".to_owned())?,
+    );
+
+    let mut present = 0;
+    let mut dacl = null_mut();
+    let mut defaulted = 0;
+    // SAFETY: descriptor is valid and both output parameters are writable.
+    if unsafe {
+        GetSecurityDescriptorDacl(
+            descriptor.0.as_ptr(),
+            &mut present,
+            &mut dacl,
+            &mut defaulted,
+        )
+    } == 0
+    {
+        return Err(io::Error::last_os_error().to_string());
+    }
+    if present == 0 || dacl.is_null() {
+        return Err("SDDL local Administrator descriptor has no DACL".into());
+    }
+
+    let mut ace = null_mut();
+    // SAFETY: the descriptor above contains exactly one generated allow ACE.
+    if unsafe { GetAce(dacl, 0, &mut ace) } == 0 || ace.is_null() {
+        return Err(io::Error::last_os_error().to_string());
+    }
+    // The generated ACCESS_ALLOWED_ACE stores its SID after ACE_HEADER + mask.
+    // SAFETY: GetAce returned the sole standard ACCESS_ALLOWED_ACE above.
+    let sid = unsafe { ace.cast::<u8>().add(8).cast::<c_void>() };
+    let mut sid_text = null_mut();
+    // SAFETY: sid points into the live descriptor; output is writable.
+    if unsafe { ConvertSidToStringSidW(sid, &mut sid_text) } == 0 {
+        return Err(io::Error::last_os_error().to_string());
+    }
+    let sid_text = LocalBuffer(
+        NonNull::new(sid_text).ok_or_else(|| "Missing local Administrator SID".to_owned())?,
+    );
+    let mut length = 0;
+    // SAFETY: LocalAlloc returns a NUL-terminated UTF-16 string.
+    while unsafe { *sid_text.0.as_ptr().add(length) } != 0 {
+        length += 1;
+    }
+    // SAFETY: the slice is bounded by the terminator found above.
+    String::from_utf16(unsafe { std::slice::from_raw_parts(sid_text.0.as_ptr(), length) })
+        .map_err(|error| error.to_string())
+}
+
 fn verify_acl_policy(sddl: &str, sid: &str) -> Result<(), String> {
     let sddl = sddl.to_ascii_uppercase();
     let entries: Vec<&str> = sddl
@@ -231,26 +307,39 @@ fn verify_acl_policy(sddl: &str, sid: &str) -> Result<(), String> {
         .filter_map(|ace| ace.split(')').next())
         .collect();
     let user = sid.to_ascii_uppercase();
+    let local_admin = if entries
+        .iter()
+        .any(|ace| ace.split(';').nth(5).is_some_and(|trustee| trustee == "LA"))
+    {
+        local_administrator_sid()
+            .ok()
+            .map(|sid| sid.to_ascii_uppercase())
+    } else {
+        None
+    };
+    let is_user = |trustee: &str| {
+        trustee == user || (trustee == "LA" && local_admin.as_deref() == Some(user.as_str()))
+    };
     for ace in &entries {
         let fields: Vec<&str> = ace.split(';').collect();
         if fields.len() < 6 || !fields[1].len().is_multiple_of(2) {
             return Err("Некорректная запись ACL каталога".into());
         }
         if matches!(fields[0], "A" | "OA" | "XA" | "ZA")
-            && fields[5] != user
+            && !is_user(fields[5])
             && !matches!(fields[5], "SY" | "BA" | "S-1-5-18" | "S-1-5-32-544")
         {
-            return Err(format!(
-                "Существующий каталог имеет разрешение для общей группы или недоверенного принципала {}; отказ без изменения ACL.",
-                fields[5]
-            ));
+            return Err(
+                "Существующий каталог имеет разрешение для общей группы; отказ без изменения ACL."
+                    .into(),
+            );
         }
     }
     let user_denied = entries.iter().any(|ace| {
         let fields: Vec<&str> = ace.split(';').collect();
         fields.len() >= 6
             && matches!(fields[0], "D" | "OD" | "XD")
-            && (fields[5] == user
+            && (is_user(fields[5])
                 || matches!(
                     fields[5],
                     "WD" | "AU" | "BU" | "S-1-1-0" | "S-1-5-11" | "S-1-5-32-545"
@@ -270,7 +359,7 @@ fn verify_acl_policy(sddl: &str, sid: &str) -> Result<(), String> {
         let fields: Vec<&str> = ace.split(';').collect();
         fields.len() >= 6
             && fields[0] == "A"
-            && fields[5] == user
+            && is_user(fields[5])
             && !fields[1]
                 .as_bytes()
                 .as_chunks::<2>()
@@ -292,7 +381,7 @@ mod tests {
     #[test]
     fn rejects_grants_to_unexpected_principals() {
         let sid = "S-1-5-21-1-2-3-1001";
-        for principal in ["WD", "AN", "CG", "S-1-5-21-1-2-3-1002"] {
+        for principal in ["WD", "AN", "CG", "LA", "S-1-5-21-1-2-3-1002"] {
             assert!(
                 verify_acl_policy(&format!("D:P(A;;FA;;;{sid})(A;;FR;;;{principal})"), sid)
                     .is_err()
@@ -310,6 +399,14 @@ mod tests {
         assert!(owner_allowed("S-1-5-18", sid));
         assert!(owner_allowed("S-1-5-32-544", sid));
         assert!(!owner_allowed("S-1-5-21-1-2-3-1002", sid));
+    }
+
+    #[test]
+    fn sddl_local_administrator_alias_matches_only_its_resolved_sid() {
+        let local_admin = local_administrator_sid().expect("resolve SDDL LA alias");
+        assert!(verify_acl_policy("D:P(A;;FA;;;LA)", &local_admin).is_ok());
+        assert!(verify_acl_policy("D:P(A;;FA;;;LA)", "S-1-5-21-1-2-3-1001").is_err());
+        assert!(verify_acl_policy("D:P(A;;FA;;;LA)(D;;WD;;;LA)", &local_admin).is_err());
     }
 
     #[test]
