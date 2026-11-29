@@ -1,15 +1,7 @@
 // Этап 02: браузерная проверка моста токенов KAIDEN → --orion-color-*.
 // Открывает живое приложение, читает computed-стили :root и проверяет,
 // что каждая --orion-color-* переменная резолвится и совпадает с --kaiden-*.
-import { createRequire } from "node:module";
-import path from "node:path";
-const require = createRequire(
-  path.join(
-    "C:/Users/Reno/Desktop/ORION-Rust/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright",
-    "index.js",
-  ),
-);
-const { chromium } = require("playwright");
+import { chromium } from "@playwright/test";
 
 const BASE = process.env.VISUAL_BASE_URL ?? "http://localhost:3011";
 const PAIRS = [

@@ -1,42 +1,42 @@
-# Эталон 01 — окружение сборки и тестов на этой машине (2026-11-29)
+# Эталон 01 — диагностика окружения сборки и тестов Windows (2026-11-29)
 
 Зафиксировано при стабилизации ORION Rust (см. `tasks/ORION_REFINEMENT_EXECUTION.md`).
 
 ## Проблема 1: corepack отсутствует в PATH
 
-В среде исполнения есть только `node`/`npm` (Kimi runtime, `D:\KimiData\...\bin`).
-Системной установки Node.js с corepack нет. Штатные скрипты проекта
+В одном из проверенных контекстов были доступны только `node`/`npm`; системной
+установки Node.js с corepack не было. Штатные скрипты проекта
 (`scripts/e2e-local.mjs`, `scripts/e2e-db.mjs`) вызывают `corepack` напрямую.
 
-**Решение:** corepack 0.36.0 установлен в `B:\orion-tools\node_modules\corepack`,
-shim-обёртки — в `B:\orion-tools\bin` (`corepack` + `corepack.cmd`). Перед любыми
-командами проекта:
+**Решение:** Corepack 0.36.0 установлен в отдельном доступном каталоге вне
+workspace, shim-обёртки добавлены в `PATH`. Укажите фактический каталог через
+переменную `ORION_TOOLS`:
 
 ```bash
-export PATH="/b/orion-tools/bin:$PATH"
+export PATH="$ORION_TOOLS/bin:$PATH"
 ```
 
-Для cmd/PowerShell: `set PATH=B:\orion-tools\bin;%PATH%`.
+Для cmd/PowerShell: `$env:PATH = "$env:ORION_TOOLS\bin;$env:PATH"`.
 
-## Проблема 2: сторонний AV блокирует esbuild.exe из пользовательского профиля
+## Проблема 2: отказ доступа при запуске esbuild.exe из node_modules
 
-На машине активны Kaspersky и COMODO. `esbuild.exe`, запущенный из
-`C:\Users\Reno\...` (node_modules), не может читать каталоги пользовательского
-профиля: `Cannot read directory "../..": Access is denied`. Тот же бинарник,
-скопированный в `B:\orion-tools\esbuild.exe`, работает штатно. Блокировка
-проявляется динамически (между двумя прогонами тестов) и ломает unit-тесты
-(orion-ext, platform-map), сборки Next.js/Vite.
+В одном Windows-контексте `esbuild.exe`, запущенный прямо из `node_modules`,
+возвращал `Cannot read directory "../..": Access is denied`. Тот же бинарник,
+скопированный в отдельный разрешённый каталог на другом томе, работал штатно.
+Точный источник ограничения не установлен; это не доказывает, какая именно
+системная политика/фильтр отказал. Сбой затрагивал unit-тесты (`orion-ext`,
+`platform-map`) и сборки Next.js/Vite.
 
 **Решение без отключения защиты:** стабильная копия того же бинарника и переменная:
 
 ```bash
-export ESBUILD_BINARY_PATH='B:\orion-tools\esbuild.exe'
+export ESBUILD_BINARY_PATH="$ORION_TOOLS/esbuild.exe"
 ```
 
 (поддерживается JS API esbuild; действует на всех потребителей в дереве процессов).
 
-Постоянная альтернатива — исключение `esbuild.exe` в настройках AV (требует
-прав администратора и решения владельца машины).
+Не отключайте защитные механизмы и не добавляйте исключения безопасности без
+отдельного решения владельца среды.
 
 ## Проблема 3: fs.rmSync(recursive) падает EPERM на read-only файлах
 
@@ -49,16 +49,19 @@ git-каталогов искать ту же причину.
 ## Изолированный PostgreSQL для прогонов
 
 ```bash
+export ORION_TEST_ROOT="/path/to/isolated-test-root"
 export ORION_PG_PORT=54337
-export ORION_PG_DATA="C:\Users\Reno\Desktop\ORION-Rust\tasks\01-refinement\.runtime-pg"
+export ORION_PG_DATA="$ORION_TEST_ROOT/postgres"
 node scripts/postgres.mjs up   # старт;  down — остановка
 ```
 
 E2E (порты 4100/3110, БД `orion_e2e` пересоздаётся):
 
 ```bash
-# Пароли берутся из apps/api/.env (DATABASE_URL / APP_DATABASE_URL) —
-# сами значения сюда не копировать, в репо они не коммитятся.
+# E2E helper удалит и пересоздаст только БД, указанную этими URL.
+# Берите значения из локального dev .env только после проверки, что оба URL
+# указывают на loopback и имя БД будет orion_e2e; иначе задайте локальные URL
+# вручную и не запускайте сценарий против пользовательской/производственной БД.
 export E2E_API_PORT=4100 E2E_WEB_PORT=3110
 export E2E_DATABASE_URL="$(node -e "process.stdout.write(require('fs').readFileSync('apps/api/.env','utf8').match(/^DATABASE_URL=(.*)$/m)[1].replace(/^\"|\"$/g,'').replace(/\/orion[^/]*$/,'/orion_e2e'))")"
 export E2E_APP_DATABASE_URL="$(node -e "process.stdout.write(require('fs').readFileSync('apps/api/.env','utf8').match(/^APP_DATABASE_URL=(.*)$/m)[1].replace(/^\"|\"$/g,'').replace(/\/orion[^/]*$/,'/orion_e2e'))")"
@@ -69,8 +72,12 @@ node scripts/e2e-db.mjs   # если упал на corepack — см. пробл
 npx playwright test <specs…>
 ```
 
+Перед `e2e-db.mjs` проверьте только hostname и имя базы в обоих URL; не выводите
+и не сохраняйте URL целиком, поскольку он содержит credentials.
+
 Web-сборка для e2e должна указывать API того же origin:
 `NEXT_PUBLIC_API_URL=http://localhost:4100 corepack pnpm --filter @orion/web build`.
 
-Пароли выше — dev-only из репозитория (`infra/postgres/init/01-app-roles.sql`,
-docker-compose), не секреты.
+В этом журнале нет значений паролей; подключение использует локальные
+development credentials из проекта и только disposable database. Не задавайте
+путь к пользовательской или производственной БД.

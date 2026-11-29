@@ -1,14 +1,6 @@
 // Этап 02: проверка состояний компонента Button в реальном браузере.
 // Открывает форму входа, проверяет: default / hover / focus-visible / disabled / pending.
-import { createRequire } from "node:module";
-import path from "node:path";
-const require = createRequire(
-  path.join(
-    "C:/Users/Reno/Desktop/ORION-Rust/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright",
-    "index.js",
-  ),
-);
-const { chromium } = require("playwright");
+import { chromium } from "@playwright/test";
 
 const BASE = process.env.VISUAL_BASE_URL ?? "http://localhost:3110";
 const browser = await chromium.launch();

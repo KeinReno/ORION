@@ -1,12 +1,12 @@
-# ORION Refinement — журнал исполнения (Kimi)
+# ORION Refinement — журнал исполнения
 
 ## Этап 00 — ПРИНЯТИЕ ПРОЕКТА: ACCEPTED
 
 - HEAD локальной ветки `codex/orion-ux-fixes-04-2` = `38b8d70f` = `origin/experiment/orion-rust-foundation` (после fetch, расхождений нет). `a795d8b9` входит в историю, поверх — релизные заметки.
 - `git status` чист (кроме временного файла задания). Stash пуст.
 - Worktree:
-  - `C:/Users/Reno/.codex/worktrees/orion-01-architecture-base` (2804ca3b) — все модификации (architect CAS service, layout.tsx, e2e-local.mjs) и untracked-спеки **уже байтово-идентичны HEAD** → интегрированы, уникальной работы нет. Единственное отличие — устаревшие версии двух отчётов в `tasks/01-architecture/` (HEAD новее).
-  - `C:/Users/Reno/.codex/worktrees/task-06-2-integration` (2804ca3b) — правки токенов (`design-tokens.ts`, `theme-engine.ts`, `theme.css` + тесты) **уже байтово-идентичны HEAD**. Различия только в runtime-мусоре (postgres-data, node-compile-cache).
+  - Изолированная architecture worktree (2804ca3b) — модификации (architect CAS service, layout.tsx, e2e-local.mjs) и untracked-спеки **уже байтово-идентичны HEAD** → интегрированы, уникальной работы нет. Единственное отличие — устаревшие версии двух отчётов в `tasks/01-architecture/` (HEAD новее).
+  - Изолированная integration worktree (2804ca3b) — правки токенов (`design-tokens.ts`, `theme-engine.ts`, `theme.css` + тесты) **уже байтово-идентичны HEAD**. Различия только в runtime-мусоре (postgres-data, node-compile-cache).
   - Вывод: пригодных неинтегрированных наработок Luna не осталось; worktree не трогаю (владение другими агентами).
 - Обязательные материалы на месте: AGENTS.md, ORION_CONSTITUTION.md, docs/PLATFORM.md, STATUS.md, MODULES_AND_PLUGINS.md, AI_FIRST_EXTENSION_ARCHITECTURE.md, AI_REFACTOR_MIGRATION_MAP.md, FRONTEND_WORKSPACE_SPEC.md, RELEASE_NOTES_2026-11-29.md, 03-design/*, tasks/01..05, 10 навыков в .agents/skills.
 - Окружение: работают посторонние node.exe (чужие dev-серверы) — не останавливаю; использую изолированные порты/профили.
@@ -23,11 +23,12 @@ architect-ref (cleanup), orion-ext ×2, platform-map, compass-backup.
 
 Доказанные первопричины (не код продукта):
 
-1. **esbuild.exe блокируется сторонним AV** (Kaspersky + COMODO на машине): exe из
-   пользовательского профиля не может читать каталоги (`Cannot read directory "../..":
-   Access is denied`). Та же копия exe из `B:\Temp` работает. Лечится без отключения
-   защиты: `ESBUILD_BINARY_PATH=B:\orion-tools\esbuild.exe` (стабильная копия того же
-   бинарника). Подтверждено: сборка бандла через JS API после установки переменной — OK,
+1. **esbuild.exe получает отказ доступа в локальном Windows-контексте**: exe из
+   `node_modules` не может читать родительские каталоги (`Cannot read directory "../..":
+   Access is denied`). Та же копия exe из отдельного разрешённого каталога на другом
+   томе работает. Конкретная системная политика/фильтр, вызвавший отказ, не установлен.
+   Лечится без отключения защиты: `ESBUILD_BINARY_PATH=<isolated-tools-root>/esbuild.exe`
+   (копия того же штатного бинарника). Подтверждено: сборка бандла через JS API после установки переменной — OK,
    orion-ext ×2 + platform-map зелёные.
 2. **`fs.rmSync(recursive)` на Windows/Node 24 падает EPERM на read-only файлах**
    (объекты git read-only). Воспроизведено минимальным скриптом на C: и B:.
@@ -36,9 +37,9 @@ architect-ref (cleanup), orion-ext ×2, platform-map, compass-backup.
 3. **Таймауты send-link/murhp-sqlite** — ресурсная конкуренция под полным параллельным
    прогоном: в изоляции 23/23 и во втором полном прогоне оба зелёные. Дефектов кода нет.
 
-Окружение для всех команд этой сессии: `PATH` с shim-corepack (`B:\orion-tools\bin`),
-`ESBUILD_BINARY_PATH=B:\orion-tools\esbuild.exe`. Без этого corepack отсутствует в PATH,
-а esbuild заблокирован AV.
+Окружение для команд той сессии: `PATH` с shim-corepack и
+`ESBUILD_BINARY_PATH=<isolated-tools-root>/esbuild.exe`. Без этого corepack отсутствовал
+в `PATH`, а esbuild возвращал отказ доступа.
 
 ### UX-01 / UX-02: код исправлен, верификация Playwright в очереди
 
@@ -83,29 +84,30 @@ send-link) подтверждены contention-артефактами под н�
 
 `npx playwright test --config=tasks/04-ux/playwright.regression.config.ts`.
 
-### Windows/Tauri — ПРИЛОЖЕНИЕ ЗАПУСКАЕТСЯ И АВТОРИЗУЕТСЯ (через обход AV)
+### Windows/Tauri — ПРИЛОЖЕНИЕ ЗАПУСКАЕТСЯ И АВТОРИЗУЕТСЯ (изолированная среда)
 
-Инфраструктура: Docker недоступен (daemon не запущен) → обход `scripts/launch-desktop.mjs`:
+Инфраструктура: Docker недоступен (daemon не запущен) → запуск через штатный `scripts/launch-desktop.mjs`:
 изолированная БД `orion_desktop` на 54337 (миграции + гранты orion_app/orion_system по
 образцу `scripts/e2e-db.mjs`), API :14000, web dev :3011, Tauri dev.
 
 Три препятствия — все окружение, не код:
-1. `B:\orion-tools\bin\corepack.cmd` был битый (перевод строки вместо `\n` в пути) —
+1. Shim `corepack.cmd` в isolated tools root был некорректен (перевод строки вместо `\n` в пути) —
    починен, зафиксировано в ENVIRONMENT.md.
-2. `node` в этом окружении — шим (argv[0]=Kimi.exe), `tauri.js` не распознаёт его и
+2. `node` в этом окружении запускался через shim, `tauri.js` не распознавал его и
    передаёт путь шима cargo-tauri как субкоманду → лаунчер `tasks/01-refinement/run-tauri-dev.cjs`
    (чистый argv, node_modules не патчатся).
-3. **Kaspersky/COMODO блокируют exe из пользовательского профиля**: запуск
+3. **Неподтверждённое ограничение локального Windows-контекста**: запуск
    `orion-desktop.exe` из target\debug → WebView2 не инициализируется (профиль
    WEBVIEW2_USER_DATA_FOLDER даже не создаётся), main-поток виснет (все геттеры окна
    FailedToReceiveMessage), при повторе — stack overflow + STATUS_ACCESS_VIOLATION;
-   в логе — ошибки инъекции стороннего оверлея GAMEPP-IPC-OVERLAY (CreateFileMapping
-   access denied). Та же копия exe (`B:\orion-tools\orion-desktop-dev.exe`) запускается
-   чисто: окно «ORION Rust» 1296×839, hwnd=Ok, visible=true.
+   в логе — ошибки CreateFileMapping для стороннего overlay с `Access denied`. Та же копия
+   exe из отдельного разрешённого tools-каталога запускалась чисто: окно «ORION Rust»
+   1296×839, hwnd=Ok, visible=true. Причина отказа не установлена; системные механизмы
+   безопасности не отключались.
 
 Верификация в окне (скриншоты `tasks/01-refinement/evidence/tauri-window-*.png`):
 экран «Выберите профиль» → после добавления :3011 в WEB_ORIGINS API и грантов БД —
-создание профиля «Kimi Test» (POST /auth/register → 201, GET /auth/me → 200) → экран
+создание synthetic test-профиля (POST /auth/register → 201, GET /auth/me → 200) → экран
 «Первое пространство». Критерий «приложение запускается и авторизуется» выполнен.
 
 ## Этап 02: Visual Core — браузерная верификация моста токенов
@@ -163,9 +165,8 @@ menu/panel 120–200 — в диапазоне), базовые токены 120
 - architecture-check — OK; module-registry — актуален; plugin-contract-check — OK;
   platform-map regenerated + check — OK;
 - Rust: orion-rust fmt clean, clippy 0 errors (warnings только), tests 28–29 passed /
-  25–26 failed — все падения `PermissionDenied os error 5` на создании temp-профилей:
-  AV песочит неподписанные test-бинарники из профиля (та же политика, что и WebView2;
-  cmd из того же каталога создаёт те же каталоги свободно). src-tauri: fmt clean,
+  25–26 failed — все падения `PermissionDenied os error 5` на создании temp-профилей;
+  конкретная причина отказа доступа не установлена. src-tauri: fmt clean,
   clippy clean, 8/8 tests;
 - production builds: API dist, web .next — собраны;
 - инсталлятор: см. ниже.
@@ -198,7 +199,7 @@ menu/panel 120–200 — в диапазоне), базовые токены 120
 
 Итоговый статус: **PARTIAL_ACCEPT** (не RELEASE_CANDIDATE_READY — оценка скорректирована
 по ревью: релиз-кандидат недопустим, пока Rust Runtime падает, установщик не собран,
-нативный запуск требует обхода AV, а производительность больших графов и редизайн
+нативный запуск зависит от неразобранного Windows access-denied сбоя, а производительность больших графов и редизайн
 не доведены до конца).
 
 Что подтверждено зелёным:
@@ -211,11 +212,12 @@ menu/panel 120–200 — в диапазоне), базовые токены 120
   тестом (собственный скролл открытия, поздний скролл, resize, быстрое повторное открытие).
 
 Не закрыто (честный список):
-- Rust Runtime tests 25–26 упавших (`PermissionDenied os error 5`) — механизм блокировки
-  антивирусом правдоподобен, но не подтверждён детально; требует отдельного разбора;
+- Rust Runtime tests 25–26 упавших (`PermissionDenied os error 5`) — первопричина не
+  установлена, требуется отдельный разбор;
 - Windows-установщик не собран (`EPERM` на `resources/runtime`); полноценная проверка
   установленного приложения не проведена;
-- нативный запуск требовал копии exe вне пользовательского профиля (обход AV);
+- нативный запуск работал из отдельного tools-каталога; причина отказа из target\debug
+  не установлена;
 - редизайн (Precision Orbit / модернизация интерфейса с использованием Deft Skills) —
   выполнен аудит, масштабная визуальная модернизация не проводилась;
 - производительность больших графов Architect исследована частично (drag на 1000 узлах

@@ -1,19 +1,14 @@
 // Этап 03: скриншотная матрица Application Shell.
-// Логинится через PIN (профиль Kimi Test / 1234) на dev-сервере :3011,
+// Логинится через профиль/PIN из ORION_TEST_PROFILE_NAME и ORION_TEST_PIN
+// на dev-сервере :3011,
 // создаёт рабочее пространство при необходимости и снимает экраны
 // home / tasks / architect / workbench / settings в трёх разрешениях.
-import { createRequire } from "node:module";
-import path from "node:path";
 import fs from "node:fs";
-const require = createRequire(
-  path.join(
-    "C:/Users/Reno/Desktop/ORION-Rust/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright",
-    "index.js",
-  ),
-);
-const { chromium } = require("playwright");
+import { chromium } from "@playwright/test";
 
 const BASE = process.env.SHELL_BASE_URL ?? "http://localhost:3011";
+const TEST_PROFILE = process.env.ORION_TEST_PROFILE_NAME;
+const TEST_PIN = process.env.ORION_TEST_PIN;
 const OUT = "tasks/01-refinement/evidence/shell-matrix";
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -32,20 +27,23 @@ await page.goto(`${BASE}/login`, { waitUntil: "networkidle" });
 await page.waitForTimeout(1500);
 
 // Выбор профиля и ввод PIN
-const hasProfile = await page.locator("text=Kimi Test").count();
+const hasProfile = TEST_PROFILE && (await page.getByText(TEST_PROFILE, { exact: true }).count());
 if (hasProfile) {
-  await page.click("text=Kimi Test");
+  await page.getByText(TEST_PROFILE, { exact: true }).click();
   await page.waitForTimeout(800);
-  for (const digit of ["1", "2", "3", "4"]) {
+  for (const digit of (TEST_PIN ?? "").split("")) {
     await page.click(`button:has-text("${digit}")`);
     await page.waitForTimeout(150);
   }
   await page.waitForTimeout(2000);
 } else {
-  console.log("NO PROFILE — регистрируем");
+  if (!TEST_PROFILE || !TEST_PIN) {
+    throw new Error("Set ORION_TEST_PROFILE_NAME and ORION_TEST_PIN for the isolated test account");
+  }
+  console.log("NO PROFILE — регистрируем isolated test account");
   await page.click("text=Создать профиль");
-  await page.fill("input >> nth=0", "Kimi Test");
-  await page.fill("input >> nth=1", "1234");
+  await page.fill("input >> nth=0", TEST_PROFILE);
+  await page.fill("input >> nth=1", TEST_PIN);
   await page.click("button:has-text('Продолжить')");
   await page.waitForTimeout(2000);
 }

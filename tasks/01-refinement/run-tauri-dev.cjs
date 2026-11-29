@@ -1,6 +1,6 @@
 // Launcher for @tauri-apps/cli that bypasses tauri.js argv detection.
-// In this environment node is a shim (D:\KIMI\Kimi.exe), so tauri.js
-// misdetects argv[0] and passes the shim path to cargo-tauri as a subcommand.
+// When Node is provided through a shim, tauri.js may misdetect argv[0] and
+// pass the shim path to cargo-tauri as a subcommand.
 // We require the CLI main module directly with a clean argv.
 const path = require("path");
 const cliMain = path.join(

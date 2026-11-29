@@ -1,16 +1,10 @@
 // Этап 03 (retry): логин по PIN + создание пространства + матрица скриншотов.
-import { createRequire } from "node:module";
-import path from "node:path";
 import fs from "node:fs";
-const require = createRequire(
-  path.join(
-    "C:/Users/Reno/Desktop/ORION-Rust/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright",
-    "index.js",
-  ),
-);
-const { chromium } = require("playwright");
+import { chromium } from "@playwright/test";
 
 const BASE = process.env.SHELL_BASE_URL ?? "http://localhost:3011";
+const TEST_PROFILE = process.env.ORION_TEST_PROFILE_NAME;
+const TEST_PIN = process.env.ORION_TEST_PIN;
 const OUT = "tasks/01-refinement/evidence/shell-matrix";
 fs.mkdirSync(OUT, { recursive: true });
 const VIEWPORTS = [[1920, 1080], [1600, 900], [1280, 800]];
@@ -23,10 +17,11 @@ page.setDefaultTimeout(20000);
 await page.goto(`${BASE}/login`, { waitUntil: "networkidle" });
 await page.waitForTimeout(1500);
 
-if (await page.locator("text=Kimi Test").count()) {
-  await page.click("text=Kimi Test");
+if (TEST_PROFILE && (await page.getByText(TEST_PROFILE, { exact: true }).count())) {
+  if (!TEST_PIN) throw new Error("Set ORION_TEST_PIN for the isolated test account");
+  await page.getByText(TEST_PROFILE, { exact: true }).click();
   await page.waitForTimeout(1000);
-  for (const d of ["1", "2", "3", "4"]) {
+  for (const d of TEST_PIN.split("")) {
     await page.click(`button:has-text("${d}")`);
     await page.waitForTimeout(200);
   }
