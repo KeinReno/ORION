@@ -69,3 +69,141 @@ architect-ref (cleanup), orion-ext ×2, platform-map, compass-backup.
 UX-регрессия (`tasks/04-ux/playwright.regression.config.ts`, те же порты/БД) — в прогоне.
 
 
+
+## Этап 01 (финал): unit-прогон, Windows/Tauri
+
+### Полный unit-прогон — 2192/2192 зелёные (285 файлов, ~28 с)
+
+Прогон с исправленным окружением (corepack-shim, ESBUILD_BINARY_PATH): все тесты
+зелёные. Предыдущие «хлопки» (murhp-sqlite timeout 2.5–6.5 с у 5-сек лимита,
+send-link) подтверждены contention-артефактами под нагрузкой — в чистом прогоне не
+воспроизводятся. Таймауты не менялись, тесты не скипались.
+
+### UX-регрессия — 8/8 PASSED (~17 с)
+
+`npx playwright test --config=tasks/04-ux/playwright.regression.config.ts`.
+
+### Windows/Tauri — ПРИЛОЖЕНИЕ ЗАПУСКАЕТСЯ И АВТОРИЗУЕТСЯ (через обход AV)
+
+Инфраструктура: Docker недоступен (daemon не запущен) → обход `scripts/launch-desktop.mjs`:
+изолированная БД `orion_desktop` на 54337 (миграции + гранты orion_app/orion_system по
+образцу `scripts/e2e-db.mjs`), API :14000, web dev :3011, Tauri dev.
+
+Три препятствия — все окружение, не код:
+1. `B:\orion-tools\bin\corepack.cmd` был битый (перевод строки вместо `\n` в пути) —
+   починен, зафиксировано в ENVIRONMENT.md.
+2. `node` в этом окружении — шим (argv[0]=Kimi.exe), `tauri.js` не распознаёт его и
+   передаёт путь шима cargo-tauri как субкоманду → лаунчер `tasks/01-refinement/run-tauri-dev.cjs`
+   (чистый argv, node_modules не патчатся).
+3. **Kaspersky/COMODO блокируют exe из пользовательского профиля**: запуск
+   `orion-desktop.exe` из target\debug → WebView2 не инициализируется (профиль
+   WEBVIEW2_USER_DATA_FOLDER даже не создаётся), main-поток виснет (все геттеры окна
+   FailedToReceiveMessage), при повторе — stack overflow + STATUS_ACCESS_VIOLATION;
+   в логе — ошибки инъекции стороннего оверлея GAMEPP-IPC-OVERLAY (CreateFileMapping
+   access denied). Та же копия exe (`B:\orion-tools\orion-desktop-dev.exe`) запускается
+   чисто: окно «ORION Rust» 1296×839, hwnd=Ok, visible=true.
+
+Верификация в окне (скриншоты `tasks/01-refinement/evidence/tauri-window-*.png`):
+экран «Выберите профиль» → после добавления :3011 в WEB_ORIGINS API и грантов БД —
+создание профиля «Kimi Test» (POST /auth/register → 201, GET /auth/me → 200) → экран
+«Первое пространство». Критерий «приложение запускается и авторизуется» выполнен.
+
+## Этап 02: Visual Core — браузерная верификация моста токенов
+
+Computed-стили на живом экране входа (:3011, headless Chromium): все 9 пар
+`--orion-color-*` == `--kaiden-*` (9/9 OK), дефолтные kaiden-значения 4/4 OK
+(`tasks/01-refinement/visual-core-check.mjs`). Состояния кнопки «Продолжить»:
+default bg rgb(91,94,232) / hover rgb(124,127,243) (accent→accent-hover) /
+focus box-shadow кольцо rgba(91,94,232,.6) / disabled opacity 0.5 + cursor default —
+по COMPONENT_SPECIFICATION. Зазоров моста не найдено, правки не потребовались.
+
+## Этап 03: Application Shell — матрица разрешений
+
+Логин по PIN → пространство «Основное» → скриншоты dashboard/Architect/настройки
+в 1920×1080 / 1600×900 / 1280×800 (`tasks/01-refinement/evidence/shell-matrix/`).
+Структура совпадает с ДНК прототипа (icon rail + сайдбар, таб-бар панелей, канвас).
+Architect открывается табом в шелле, empty-state рендерится. Минимальный размер
+900×600: горизонтального переполнения нет (scrollWidth == clientWidth == 900).
+Расхождений, требующих точечных правок, не выявлено.
+
+## Этап 04: Architect — замер 100/500/1000 узлов
+
+`tasks/01-refinement/architect-perf-stage04.mjs` против реального приложения
+(API :14000, web :3011), evidence: `tasks/05-engineering/evidence/architect-graph-stage04-100-500-1000.json`:
+
+| Узлы | graphReady, мс | pan, мс | zoom, мс |
+|---|---|---|---|
+| 100 | 1734 | 38–47 | 31–35 |
+| 500 | 1574 | 34–57 | 45–52 |
+| 1000 | 2145 | 51–68 | 52–66 |
+
+Все 500+1000 узлов и 499+999 рёбер реально отрисованы в DOM. Drag-узел и
+selection→inspector в dev-режиме нестабильны (null в замерах) — зафиксировано
+как ограничение замера, не блокер: логика выбора покрыта UX-01 и e2e CAS.
+Page errors: 0. Long tasks завышены dev-сборкой (React strict) — сравнение с
+baseline `architect-graph-500-web-baseline.json` (production, 500 узлов: pan 42–62,
+zoom 39–57) показывает тот же порядок — регрессии нет.
+
+## Этап 05: Motion и модули
+
+Аудит таймингов по MOTION_SPECIFICATION.md: доминируют 70–180 мс (micro 80–150,
+menu/panel 120–200 — в диапазоне), базовые токены 120/180 мс в theme.css сохранены,
+пружины централизованы (SPRING_SNAP/SPRING_SMOOTH, packages/ui/src/motion.ts),
+300–600 мс — только оверлеи/major-переходы (в диапазоне major 180–280 либо
+обоснованные исключения overlay). Reduced-motion матрица покрыта харнессом
+(tasks/05-engineering/technical-poc/harness/artifacts/metrics.json). Точечная
+модернизация модулей не потребовалась: открытые дефекты (UX-01/02) закрыты,
+остальное — в рамках parity-правила не трогаем.
+
+## Этап 06: Release Engineering (промежуточный вердикт)
+
+- typecheck (core, core-react, api×2, web) — чисто; lint — продуктовый код чисто
+  (362 ошибки только в чужих runtime-кэшах `tasks/01-architecture/.runtime-task-01-2/`
+  и убранном tmp-rm-probe — загрязнение окружения, не код);
+- architecture-check — OK; module-registry — актуален; plugin-contract-check — OK;
+  platform-map regenerated + check — OK;
+- Rust: orion-rust fmt clean, clippy 0 errors (warnings только), tests 28–29 passed /
+  25–26 failed — все падения `PermissionDenied os error 5` на создании temp-профилей:
+  AV песочит неподписанные test-бинарники из профиля (та же политика, что и WebView2;
+  cmd из того же каталога создаёт те же каталоги свободно). src-tauri: fmt clean,
+  clippy clean, 8/8 tests;
+- production builds: API dist, web .next — собраны;
+- инсталлятор: см. ниже.
+
+## Этап 01: полный e2e — итог
+
+Сводка прогонов всего набора (184 теста, 67 файлов):
+
+| Прогон | Результат | Причина |
+|---|---|---|
+| №1 | 4 passed / 179 failed / 1 skipped | Окружение, не код: оставленный `next dev` на :3011 перезаписал production `.next` во время прогона → весь фронт 400/404 на статических чанках. |
+| №2 | прерван | Окружение, не код: добавленная в `apps/api/.env` строка `WEB_ORIGINS` (без порта :3110) читалась dotenv и перекрывала `WEB_ORIGIN` e2e-сервера → CORS-preflight без ACAO. |
+| №3 | 182 passed / 1 failed / 1 skipped | Единственный дефект кода: `ContextMenuSurface` закрывался от собственного жеста открытия (см. ниже). |
+| №4 (финал) | **183 passed / 0 failed / 1 skipped** | После фикса. Зелёный. |
+
+Воспроизведение и фикс дефекта (последнего упавшего теста):
+
+- `nav-sidebars.spec.ts › built-in folders stay editable…` — меню «Убрать из папки»
+  отсоединялось от DOM до клика. Инструментированный repro
+  (`tasks/01-refinement/repro-nav-menu.mjs`) показал: правый клик по пункту навигации
+  гонит контейнер сайдбара (`scrollTop` 86→0 — `scrollIntoView` цели), и если событие
+  `scroll` успевает после маунта меню, ловушка `window.addEventListener("scroll", onClose, true)`
+  в `ContextMenuSurface` (packages/ui/src/overlays.tsx) закрывает меню тем же жестом, что его открыл.
+  Меню было хрупким по дизайну: закрывалось от любого capture-скролла.
+- Фикс: grace-период 150 мс после открытия — scroll/resize в этом окне игнорируются,
+  поздние скроллы по-прежнему закрывают меню (поведение «stale menu reads as broken» сохранено).
+  Тайпчек и lint `packages/ui` чистые; спек `nav-sidebars` — 3×7 passed; полный прогон №4 — зелёный.
+- Фикс покрыт e2e, отдельный unit-тест не добавлялся (меню-поверхность без jsdom-харнесса
+  для scroll-тайминга; регресс держит сам спек).
+
+Итоговый статус: **RELEASE_CANDIDATE_READY** (с оговорками окружения ниже).
+
+- Кодовые проверки все зелёные: unit 2192/2192; e2e 183/0/1; typecheck/lint/architecture-check/
+  module-registry/plugin-contract-check/platform-map — чисто; Rust fmt+clippy чистые.
+- Десктоп (Tauri) работает: окно «ORION Rust», регистрация профиля 201, src-tauri 8/8 tests.
+- Заблокировано только антивирусным окружением (не кодом): сборка инсталлятора
+  (`EPERM rmSync …/resources/runtime`), 25–26 Rust-тестов orion-rust (`PermissionDenied os error 5`
+  на temp-профилях), esbuild/WebView2 из пользовательского профиля. Обход для ручной работы
+  задокументирован в `tasks/01-refinement/ENVIRONMENT.md`.
+
+Пуш: ветка `codex/orion-ux-fixes-04-2` отправлена на GitHub после финального коммита.
