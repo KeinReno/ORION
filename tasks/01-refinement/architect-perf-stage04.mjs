@@ -33,7 +33,7 @@ await page.addInitScript(tokens => {
   localStorage.setItem("orion.auth.accessToken", tokens.accessToken);
   localStorage.setItem("orion.auth.refreshToken", tokens.refreshToken);
   window.__task05LongTasks = [];
-  try { new PerformanceObserver(l => window.__task05LongTasks.push(...l.getEntries().map(e => e.duration))).observe({ type: "longtask", buffered: true }); } catch {}
+  try { new PerformanceObserver(l => window.__task05LongTasks.push(...l.getEntries().map(e => e.duration))).observe({ type: "longtask", buffered: true }); } catch { /* Long task observation is optional. */ }
 }, { accessToken, refreshToken });
 const errors = [];
 page.on("pageerror", e => errors.push(e.message));

@@ -31,7 +31,7 @@ test("contrast samples, 2x-scale reflow, forced colors and reduced motion diagno
     const rgb = (value: string): [number, number, number] | null => {
       const match = value.match(/rgba?\(([^)]+)\)/i);
       if (!match) return null;
-      const channels = match[1]!.split(/[\s,\/]+/).map(part => Number.parseFloat(part)).filter(Number.isFinite);
+      const channels = match[1]!.split(/[\s,/]+/).map(part => Number.parseFloat(part)).filter(Number.isFinite);
       return channels.length >= 3 ? [channels[0]!, channels[1]!, channels[2]!] : null;
     };
     const luminance = (color: [number, number, number]) => {

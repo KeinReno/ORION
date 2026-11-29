@@ -40,5 +40,15 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
       "@typescript-eslint/no-explicit-any": "warn"
     }
+  },
+  {
+    files: [
+      "tasks/01-refinement/run-tauri-dev.cjs",
+      "tasks/05-engineering/technical-poc/harness/**/*.cjs"
+    ],
+    rules: {
+      // CommonJS entry points intentionally use require(); keep this exception file-type scoped.
+      "@typescript-eslint/no-require-imports": "off"
+    }
   }
 );
