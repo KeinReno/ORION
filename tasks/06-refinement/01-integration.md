@@ -91,7 +91,7 @@ Full log показывает прогресс около test 167, но ито�
 4. Для Linux quality gate получить Actions run на точном опубликованном SHA; публикации/dispatch в рамках текущего разрешения нет.
 5. Пересчитать итоговый вердикт только по evidence точного final SHA. Не объявлять `INTEGRATION_READY` до этого.
 
-## Повторная проверка текущего HEAD `dde4cfb3` (30.11.2026)
+## Повторная проверка candidate `1ad4740` на HEAD `dde4cfb3` (30.11.2026)
 
 Повторная локальная проверка выполнена на том же code candidate `1ad474036e81b4e91e6b2e0fd7220369b8d24f49`; HEAD содержит только журнал. Повторный `git status --short --branch` был чистым.
 
@@ -117,3 +117,11 @@ Full log показывает прогресс около test 167, но ито�
 В изменённых research-материалах найдены локальные абсолютные workspace paths, личная метка тестового профиля в сценариях входа и неподтверждённые ссылки на конкретные security-вендоры. В текущем дереве эти значения заменены на переменные окружения/общие сведения об ошибке доступа; Playwright импортирует пакет из workspace dependency. Login scripts теперь требуют `ORION_TEST_PROFILE_NAME` и `ORION_TEST_PIN` вместо встроенной пары. Все 33 PNG из `tasks/01-refinement/evidence/` просмотрены контактным листом: это экраны ORION с синтетическими рабочими областями/тестовым профилем; внешние окна, производственные записи и секреты не видны. Path-scoped regex scan на credential-форматы также не нашёл совпадений. `gitleaks` отсутствовал.
 
 Ограничение: исходные версии этих Task01 diagnostics уже находятся в предшествующей истории PR #111; текущая версия файлов очищена, но историю не переписывал и force-push не выполнял. Не помещать прежние диагностические commit-версии в новую публикацию без решения владельца. Результат сканирования не равен гарантии отсутствия всех видов секретов.
+
+## Candidate после privacy/portability cleanup
+
+Кодовый commit: `ea9510aa32c8b8758a5cf7f9e29076dda4b127f2` на ветке `codex/task-01-integration`. Изменены только Task01 research scripts/reports, один разрешённый Agent04 ESLint path включён раньше в candidate; product runtime, API, IPC, schema и бизнес-логика не изменялись. Старые machine-specific values удалены из текущей версии диагностики; их старые версии остаются в уже существующей Git history и не переписывались.
+
+После cleanup на этом candidate повторно подтверждены: lint exit 0 (один pre-existing warning), typecheck exit 0, `vitest run --maxWorkers=2` — 285/285 файлов и 2192/2192 теста, `paths:check`, `module-docs:check`, `architecture-check`, `module-registry --check`, `platform-map:check` (с `ESBUILD_BINARY_PATH` для локального Windows ограничения) и `plugin-contract-check` 11/11. Node syntax + scoped ESLint прошли на шести изменённых launcher/screenshot scripts. `pnpm test:integration` по-прежнему BLOCKED до тестов на штатном `initdb` `Access is denied`; текущий GitHub Linux workflow ещё не запускался. Full E2E остаётся неполным; нет подтверждённого финального summary и parity результата.
+
+**Вердикт: BLOCKED.** CI Linux, integration tests/PostgreSQL, полное E2E/parity и Windows Rust/Tauri gates остаются незакрыты. Нативный acceptance с другого candidate не переносится на этот SHA.
