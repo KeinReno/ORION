@@ -1,10 +1,10 @@
 # Task 02 — Rust Runtime & Windows Security Contracts
 
-**Текущий статус:** `LOCAL_VERIFIED / HOSTED_CONFIRMATION_PENDING`
+**Текущий статус:** `BLOCKED — Runtime PASS; src-tauri clean-runner fixture missing`
 **Проверенный base:** `38b8d70f2fce1bb43e0d8416cafb6c62e8039b35` (`experiment/orion-rust-foundation`)
 **Рабочая ветка:** `codex/rust-runtime-security-contracts`
 **Рабочая область:** `D:\orion-work\worktrees\orion-runtime-contracts-task02`
-**Ограничение:** чистый GitHub-hosted Windows run для исправленного кандидата ещё не выполнен; `RUST_RUNTIME_VERIFIED` пока не заявляется.
+**Ограничение:** runtime проверен на clean Windows runner; CI Tauri step блокирует отсутствующий `resources/` fixture. `RUST_RUNTIME_VERIFIED` как общий статус не заявляется.
 
 ## Результат исследования
 
@@ -50,15 +50,16 @@ Workflow, Tauri source и продуктовые UI-файлы не меняли
 | Три RT-01/RT-02 регрессии | PASS | Изолированные точечные прогоны |
 | Четыре supervisor теста из RT-03 | PASS | Изолированные точечные прогоны после исправления первопричины |
 | `apps/desktop/src-tauri`: `cargo test --locked` | PASS | Сначала build script остановился из-за отсутствующего `resources/`; повтор выполнен с временным пустым каталогом конфигурационного bundle resource. Он удалён после проверки, что каталог остался пустым. Это не packaged-runtime acceptance. |
-| GitHub-hosted Windows run `46313580186` (`3bf2e4f8351139d5365c6cb91c208409c9e64ae0`) | FAIL | На validation-ветке поверх PR #112: fmt и оба Clippy шага прошли; `cargo test --locked` дал 52 passed, 3 failed, 8 ignored. Упали ACL-тесты нового профиля (`native_acl_check...`, `secrets_config...`, `concurrent_secret_creation...`); `SystemRoot`, supervisor/job и environment тесты прошли. src-tauri пропущен из-за падения Runtime. Стек ACL пока локализован до allow ACE с принципалом вне allowlist; точный SID будет вынесен в сообщение ошибки и проверен повторно. |
+| GitHub-hosted Windows run `46313580186` (`3bf2e4f8351139d5365c6cb91c208409c9e64ae0`) | FAIL | На validation-ветке поверх PR #112: fmt и оба Clippy шага прошли; `cargo test --locked` дал 52 passed, 3 failed, 8 ignored. Упали ACL-тесты нового профиля; `SystemRoot`, supervisor/job и environment тесты прошли. src-tauri пропущен после падения Runtime. |
 | GitHub-hosted Windows run `46314719385` (`d419de90507994b602c8a0bf747484788b064268`) | FAIL, диагностический | fmt и оба Clippy шага прошли; тот же набор 3 ACL-тестов упал. Новая диагностика раскрыла principal `LA`, который является alias local Administrator, а не широкой группой. src-tauri пропущен после падения Runtime. |
 | Локальный полный Rust прогон после разрешения SDDL alias | PASS | `cargo fmt --check`; `cargo clippy --locked --lib --bins -- -D warnings`; `cargo clippy --locked --tests`; `cargo test --locked` — все активные targets прошли, 8 ожидаемых ignored. Лог: `D:\orion-work\runtime-task02-validation\full-rust-validation.log`. |
 | Локальный `apps/desktop/src-tauri` | PASS | `cargo test --locked`, 8/8. Временный пустой `resources/` fixture создан только для учёта bundle path, проверен пустым и удалён; target расположен на D:. |
 | Точечная проверка SDDL alias и ACL fixture | PASS | `cargo test --locked windows_acl::tests::sddl_local_administrator_alias_matches_only_its_resolved_sid`; `cargo test --locked lifecycle::tests::native_acl_check_accepts_private_directory_and_rejects_broad_grant`. |
-| GitHub-hosted installer job того же run | FAIL, вне RT-01/02 | Два Windows job запускаются одним существующим workflow. Installer job упал отдельно; это не заменяет и не объясняет Runtime ACL result. CI workflow не менялся. |
+| GitHub-hosted Windows run `46315539892` (`ae4d729c934b864b18d98e3c6f30bad1f183f85f`) | Runtime PASS; Tauri FAIL | На clean `windows-latest`: fmt, оба Clippy и полный `cargo test --locked` прошли (56 passed, 0 failed, 8 ignored; остальные Rust test targets прошли). Blob hashes `lifecycle.rs`, `supervisor.rs` и `windows_acl.rs` совпадают с финальной веткой `codex/rust-runtime-security-contracts`. Tauri step завершился до тестов: `apps/desktop/src-tauri/resources` отсутствует в checkout, хотя `tauri.conf.json` объявляет `resources/`. Локальный Tauri 8/8 с временным пустым fixture. |
+| Installer job `46315539892` | FAIL, вне Task 02 | API build сообщает о неполном Prisma client; `Prisma` не экспортирует типы/модели. Отдельно от Runtime PASS. |
 
 Build outputs, Cargo target и временные файлы находились на D:. Логи текущего checkout: `D:\orion-work\runtime-task02\cargo-test-final.log`, `D:\orion-work\runtime-task02\cargo-clippy-tests-final.log` и `D:\orion-work\runtime-task02\tauri-cargo-test-fixture.log`.
 
 ## Следующий обязательный гейт
 
-Hosted run выявил несовпадение форматирования SID: SDDL alias `LA` был ошибочно принят за посторонний grant. Исправление разрешает его через Win32 в числовой SID и сравнивает именно SID владельца; тест также подтверждает отказ для любого другого SID и для deny ACE. Полные локальные runtime/Tauri проверки после изменения проходят. Осталось получить чистый hosted Windows PASS на новом commit. Валидирующая ветка `refinement/runtime-task02-validation` основана на PR #112 (`a19972b`) и содержит поверх него только файлы этого задания; оригинальная ветка PR и workflow не менялись. Текущий результат ещё не `RUST_RUNTIME_VERIFIED`.
+Hosted Windows run подтвердил устранение Runtime ошибок: fmt, оба Clippy и полный Rust test suite PASS на SHA `ae4d729c934b864b18d98e3c6f30bad1f183f85f`; SDDL alias `LA` теперь сопоставляется только с его разрешённым Win32 SID, широкие grants по-прежнему отклоняются. Задание в целом остаётся `BLOCKED`: clean-runner Tauri step не может стартовать без `apps/desktop/src-tauri/resources`, которого нет в checkout. Исправление требует CI fixture или tracked placeholder; Task 02 не владеет этим путём, а workflow нельзя менять без координации с Agent 03 (активной сессии Agent 03 нет). Workflow и чужие файлы не менялись. Installer job также имеет отдельный Prisma build failure. Validation branch `refinement/runtime-task02-validation` основана на PR #112 (`a19972b`) и содержит поверх него только файлы этого задания; сама ветка PR #112 не менялась.
