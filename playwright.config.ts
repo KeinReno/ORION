@@ -4,8 +4,9 @@ import { defineConfig, devices } from "@playwright/test";
 // (`pnpm build` first): the API from apps/api/dist and `next start` for the web
 // client, both started here. Ports and database come from the environment so
 // the suite never collides with a dev instance:
-//   CI          — the job's fresh Postgres, ports 4000/3010 (the web build's
-//                 loopback fallback already points at :4000);
+//   CI          — the job's fresh Postgres, ports 4000/3010. The CI build step
+//                 must set NEXT_PUBLIC_API_URL=http://localhost:4000 because
+//                 this edition's default local API port is 14000;
 //   locally     — `pnpm test:e2e:local` (scripts/e2e-local.mjs) recreates a
 //                 separate `orion_e2e` database and uses ports 4100/3110.
 const apiPort = Number(process.env.E2E_API_PORT ?? 4000);
