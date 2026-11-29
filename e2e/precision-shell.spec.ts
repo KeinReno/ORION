@@ -119,6 +119,8 @@ test("Precision at 390px with plugins off: context drawer, keyboard search and n
   await expect(palette.getByRole("textbox", { name: "Поиск команд и записей", exact: true })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Поиск и команды", exact: true })).toHaveCount(0);
+  // UX-02: dismissing the palette returns focus to the element that opened it.
+  await expect(page.getByRole("button", { name: "Поиск и команды", exact: true })).toBeFocused();
   await expect(page.getByRole("heading", { name: "Мобильный проект", exact: true })).toBeVisible();
   await testInfo.attach("precision-mobile.png", { body: await page.screenshot({ path: "tmp/redesign/precision-shell-mobile.png" }), contentType: "image/png" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

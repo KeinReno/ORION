@@ -1,0 +1,206 @@
+{
+  "surface": "full ORION app (dev server), Architect canvas",
+  "runtime": {
+    "apiUrl": "http://localhost:14000",
+    "webUrl": "http://localhost:3011",
+    "viewport": "1280x800",
+    "headless": true,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+  },
+  "results": [
+    {
+      "size": 100,
+      "fixture": {
+        "nodes": 100,
+        "edges": 99,
+        "renderedNodes": 100,
+        "renderedEdges": 99,
+        "diagramId": "36fec32a-5782-4ffe-8629-de03bf91699e"
+      },
+      "timingsMs": {
+        "graphReady": 1734.3,
+        "pan": [
+          38.2,
+          44.3,
+          46.9,
+          43.4,
+          44.1
+        ],
+        "zoom": [
+          34.7,
+          32.1,
+          31.3,
+          31.6,
+          31.9
+        ],
+        "drag": [
+          747,
+          428.3,
+          405.1,
+          396.4,
+          427.3
+        ],
+        "selectionToInspector": 13.6
+      }
+    },
+    {
+      "size": 500,
+      "fixture": {
+        "nodes": 500,
+        "edges": 499,
+        "renderedNodes": 500,
+        "renderedEdges": 499,
+        "diagramId": "79b84557-e274-4cb6-bf9c-4a8a41668e22"
+      },
+      "timingsMs": {
+        "graphReady": 1573.5,
+        "pan": [
+          33.6,
+          44.9,
+          52.7,
+          56.8,
+          57.1
+        ],
+        "zoom": [
+          51.6,
+          45.9,
+          47.6,
+          44.9,
+          47.2
+        ],
+        "drag": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "selectionToInspector": null
+      }
+    },
+    {
+      "size": 1000,
+      "fixture": {
+        "nodes": 1000,
+        "edges": 999,
+        "renderedNodes": 1000,
+        "renderedEdges": 999,
+        "diagramId": "2fb09836-975c-4779-8f51-883b154e08fa"
+      },
+      "timingsMs": {
+        "graphReady": 2144.9,
+        "pan": [
+          67.3,
+          68,
+          51,
+          55.5,
+          55
+        ],
+        "zoom": [
+          65.6,
+          51.9,
+          65.5,
+          63.5,
+          55.3
+        ],
+        "drag": [
+          4954.5,
+          4092.8,
+          4099.4,
+          3816.8,
+          4009.7
+        ],
+        "selectionToInspector": 85.5
+      }
+    }
+  ],
+  "longTasksMs": [
+    118,
+    88,
+    236,
+    559,
+    101,
+    163,
+    554,
+    811,
+    54,
+    117,
+    134,
+    168,
+    488,
+    130,
+    123,
+    159,
+    494,
+    99,
+    157,
+    270,
+    408,
+    104,
+    113,
+    118,
+    96,
+    149,
+    493,
+    97,
+    164,
+    474,
+    111,
+    159,
+    502,
+    111,
+    329,
+    502,
+    114,
+    99,
+    128,
+    106,
+    168,
+    481,
+    95,
+    167,
+    505,
+    109,
+    149,
+    527,
+    100,
+    164,
+    276,
+    380,
+    99,
+    94,
+    117,
+    97,
+    147,
+    450,
+    99,
+    160,
+    436,
+    97,
+    151,
+    469,
+    96,
+    144,
+    266,
+    394,
+    107,
+    96,
+    124,
+    96,
+    153,
+    475,
+    103,
+    149,
+    468,
+    100,
+    158,
+    476,
+    96,
+    170,
+    260,
+    408,
+    98,
+    93
+  ],
+  "pageErrors": []
+}
