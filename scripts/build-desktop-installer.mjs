@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Run on Windows: builds the static web app and a self-contained NSIS package.
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { cpSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -11,8 +12,9 @@ import { removeEnvironmentFiles } from './runtime-stage-safety.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const stage = join(root, 'apps', 'desktop', 'src-tauri', 'resources', 'runtime');
 const api = join(stage, 'api');
+const cargoTargetDir = process.env.CARGO_TARGET_DIR ? resolve(process.env.CARGO_TARGET_DIR) : null;
+const runtimeCargoTarget = cargoTargetDir || join(root, 'orion-rust', 'target');
 const habitatHostOutput = join(root, 'packages', 'habitat-windows-host', 'out');
-const pgPackage = join(root, 'node_modules', '.pnpm', '@embedded-postgres+windows-x64@16.14.0-beta.17', 'node_modules', '@embedded-postgres', 'windows-x64', 'native');
 function run(file, args, env = process.env) {
   console.log(`> ${file} ${args.join(' ')}`);
   execFileSync(file, args, { cwd: root, env, stdio: 'inherit', windowsHide: true });
@@ -23,8 +25,21 @@ function runPnpm(args, env = process.env) {
   run('cmd.exe', ['/d', '/s', '/c', `corepack pnpm ${args.map(quote).join(' ')}`], env);
 }
 if (process.platform !== 'win32' || process.arch !== 'x64') throw new Error('Windows x64 build host required');
+const rootRequire = createRequire(join(root, 'package.json'));
+const embeddedPostgresRequire = createRequire(rootRequire.resolve('embedded-postgres'));
+// The package export resolves to <package>/dist/index.js; its native payload
+// is a sibling of dist, not a child of it. Resolving from the export keeps
+// this independent of pnpm's virtual-store layout.
+const pgPackage = join(dirname(dirname(embeddedPostgresRequire.resolve('@embedded-postgres/windows-x64'))), 'native');
 if (!existsSync(pgPackage)) throw new Error('Embedded PostgreSQL Windows package is missing. Run pnpm install first.');
 if (!existsSync(process.execPath)) throw new Error('Node runtime is missing');
+const prismaEnv = {
+  ...process.env,
+  // Client generation reads the schema but does not connect to a database.
+  // Give clean build hosts a harmless URL when no local DATABASE_URL is set.
+  DATABASE_URL: process.env.DATABASE_URL || 'postgresql://orion:orion@127.0.0.1:5432/orion'
+};
+runPnpm(['db:generate'], prismaEnv);
 run('cargo', ['build', '--release', '--locked', '--manifest-path', join(root, 'orion-rust', 'Cargo.toml')]);
 runPnpm(['--filter', '@orion/api', 'build']);
 runPnpm(['build:desktop-export'], { ...process.env, NEXT_PUBLIC_API_URL: 'http://localhost:14000', NEXT_PUBLIC_ORION_BUILD_TAG: process.env.ORION_BUILD_TAG || '' });
@@ -44,7 +59,7 @@ mkdirSync(join(api, 'development'), { recursive: true });
 cpSync(join(root, 'development', 'orion-dev.catalog.json'), join(api, 'development', 'orion-dev.catalog.json'));
 run(process.execPath, [join(api, 'node_modules', 'prisma', 'build', 'index.js'), 'generate', `--schema=${join(api, 'prisma', 'schema.prisma')}`], { ...process.env, DATABASE_URL: 'postgresql://placeholder:placeholder@127.0.0.1:5433/orion' });
 cpSync(process.execPath, join(stage, 'node.exe'));
-cpSync(join(root, 'orion-rust', 'target', 'release', 'orion-runtime.exe'), join(stage, 'orion-runtime.exe'));
+cpSync(join(runtimeCargoTarget, 'release', 'orion-runtime.exe'), join(stage, 'orion-runtime.exe'));
 cpSync(pgPackage, join(stage, 'postgres'), { recursive: true });
 cpSync(join(root, 'apps', 'desktop', 'runtime', 'launcher.cjs'), join(stage, 'launcher.cjs'));
 cpSync(join(root, 'apps', 'desktop', 'runtime', 'ascii-path.cjs'), join(stage, 'ascii-path.cjs'));

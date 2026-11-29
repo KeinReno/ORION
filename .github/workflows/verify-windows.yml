@@ -60,34 +60,59 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\.ci-temp" | Out-Null
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\orion-rust-cargo-target" | Out-Null
           "TEMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
           "TMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
+          "CARGO_TARGET_DIR=$env:RUNNER_TEMP\orion-rust-cargo-target" >> $env:GITHUB_ENV
 
       - name: Check Rust formatting
+        id: rust_fmt
+        continue-on-error: true
         working-directory: orion-rust
+        run: cargo fmt --check
+
+      - name: Check Tauri formatting
+        id: tauri_fmt
+        continue-on-error: true
+        working-directory: apps/desktop/src-tauri
         run: cargo fmt --check
 
       # shell: bash — GitHub bash-шаги идут с -eo pipefail, иначе `| tee`
       # проглотил бы exit code упавшего cargo/clippy.
       - name: Clippy (production targets, deny warnings)
+        id: clippy_prod
+        continue-on-error: true
         working-directory: orion-rust
         shell: bash
         run: cargo clippy --locked --lib --bins -- -D warnings 2>&1 | tee ../rust-clippy.log
 
       - name: Clippy (test targets)
+        id: clippy_tests
+        continue-on-error: true
         working-directory: orion-rust
         shell: bash
         run: cargo clippy --locked --tests 2>&1 | tee -a ../rust-clippy.log
 
+      - name: Clippy (Tauri shell, all targets)
+        id: clippy_tauri
+        continue-on-error: true
+        working-directory: apps/desktop/src-tauri
+        shell: bash
+        run: cargo clippy --locked --all-targets 2>&1 | tee -a ../../../src-tauri-clippy.log
+
       - name: Test Rust Runtime (cargo test)
+        id: runtime_test
+        continue-on-error: true
         working-directory: orion-rust
         shell: bash
         run: cargo test --locked 2>&1 | tee ../rust-test.log
 
       - name: Test src-tauri shell
+        id: tauri_test
+        continue-on-error: true
         working-directory: apps/desktop/src-tauri
         shell: bash
-        run: cargo test --locked 2>&1 | tee ../../src-tauri-test.log
+        run: cargo test --locked 2>&1 | tee ../../../src-tauri-test.log
 
       - name: Upload Rust diagnostics
         if: always()
@@ -97,9 +122,40 @@ jobs:
           path: |
             rust-test.log
             rust-clippy.log
+            src-tauri-clippy.log
             src-tauri-test.log
           if-no-files-found: ignore
           retention-days: 14
+
+      # The checks above are deliberately independent so one failure does not
+      # hide later diagnostics. Re-assert their aggregate as the job gate.
+      - name: Enforce Rust checks
+        if: always()
+        shell: bash
+        env:
+          RUST_FMT_OUTCOME: ${{ steps.rust_fmt.outcome }}
+          TAURI_FMT_OUTCOME: ${{ steps.tauri_fmt.outcome }}
+          CLIPPY_PROD_OUTCOME: ${{ steps.clippy_prod.outcome }}
+          CLIPPY_TESTS_OUTCOME: ${{ steps.clippy_tests.outcome }}
+          TAURI_CLIPPY_OUTCOME: ${{ steps.clippy_tauri.outcome }}
+          RUNTIME_TEST_OUTCOME: ${{ steps.runtime_test.outcome }}
+          TAURI_TEST_OUTCOME: ${{ steps.tauri_test.outcome }}
+        run: |
+          failed=0
+          for check in \
+            "cargo fmt:$RUST_FMT_OUTCOME" \
+            "Tauri cargo fmt:$TAURI_FMT_OUTCOME" \
+            "clippy production:$CLIPPY_PROD_OUTCOME" \
+            "clippy tests:$CLIPPY_TESTS_OUTCOME" \
+            "Tauri clippy:$TAURI_CLIPPY_OUTCOME" \
+            "orion-rust tests:$RUNTIME_TEST_OUTCOME" \
+            "Tauri shell tests:$TAURI_TEST_OUTCOME"; do
+            name=${check%%:*}
+            outcome=${check#*:}
+            echo "$name: $outcome"
+            if [[ "$outcome" != success ]]; then failed=1; fi
+          done
+          exit "$failed"
 
   # Сборка установщика на чистом раннере + публикация как artifact.
   # Воспроизводит build-desktop-installer.mjs из release.yml, но для ветки/PR
@@ -127,8 +183,10 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\.ci-temp" | Out-Null
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\orion-installer-cargo-target" | Out-Null
           "TEMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
           "TMP=$env:GITHUB_WORKSPACE\.ci-temp" >> $env:GITHUB_ENV
+          "CARGO_TARGET_DIR=$env:RUNNER_TEMP\orion-installer-cargo-target" >> $env:GITHUB_ENV
 
       - run: pnpm install --frozen-lockfile
 
@@ -140,17 +198,31 @@ jobs:
 
       - name: Locate and hash installer
         id: installer
-        shell: bash
+        shell: pwsh
         run: |
-          file=$(ls "apps/desktop/src-tauri/target/release/bundle/nsis/"*-setup.exe | head -1)
-          hash=$(sha256sum "$file" | cut -d' ' -f1)
-          echo "file=$file" >> "$GITHUB_OUTPUT"
-          echo "name=$(basename "$file")" >> "$GITHUB_OUTPUT"
-          echo "sha256=$hash" >> "$GITHUB_OUTPUT"
-          echo "## Установщик (clean-runner verification)" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Файл: \`$(basename "$file")\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- SHA-256: \`$hash\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Коммит: \`${{ github.ref_name }}@${{ github.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
+          $bundle = Join-Path $env:CARGO_TARGET_DIR 'release\bundle\nsis'
+          $files = @(Get-ChildItem -LiteralPath $bundle -Filter '*-setup.exe' -File)
+          if ($files.Count -ne 1) { throw "Expected exactly one NSIS installer in $bundle; found $($files.Count)" }
+          $file = $files[0]
+          if ($file.Length -le 0) { throw 'NSIS installer is empty' }
+          $stream = [System.IO.File]::OpenRead($file.FullName)
+          try {
+            if ($stream.ReadByte() -ne 0x4D -or $stream.ReadByte() -ne 0x5A) { throw 'NSIS installer does not have a Windows PE MZ header' }
+          } finally { $stream.Dispose() }
+          $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          $signature = (Get-AuthenticodeSignature -LiteralPath $file.FullName).Status
+          "$hash *$($file.Name)" | Set-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'installer.sha256') -Encoding utf8
+          "file=$($file.FullName)" >> $env:GITHUB_OUTPUT
+          "name=$($file.Name)" >> $env:GITHUB_OUTPUT
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+          @(
+            '## Установщик (clean-runner verification)',
+            "- Файл: ``$($file.Name)``",
+            "- Размер: $($file.Length) bytes",
+            "- SHA-256: ``$hash``",
+            "- Authenticode: $signature",
+            "- Коммит: ``${{ github.ref_name }}@${{ github.sha }}``"
+          ) | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
 
       - name: Upload installer artifact
         if: always()
@@ -160,5 +232,6 @@ jobs:
           path: |
             ${{ steps.installer.outputs.file }}
             installer-build.log
+            installer.sha256
           if-no-files-found: ignore
           retention-days: 14

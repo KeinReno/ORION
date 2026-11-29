@@ -42,7 +42,9 @@ jobs:
           fi
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.0"
 
       - uses: actions/setup-node@v4
         with:
@@ -59,8 +61,10 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\.tmp-temp" | Out-Null
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\orion-release-cargo-target" | Out-Null
           "TEMP=$env:GITHUB_WORKSPACE\.tmp-temp" >> $env:GITHUB_ENV
           "TMP=$env:GITHUB_WORKSPACE\.tmp-temp" >> $env:GITHUB_ENV
+          "CARGO_TARGET_DIR=$env:RUNNER_TEMP\orion-release-cargo-target" >> $env:GITHUB_ENV
 
       - run: pnpm install --frozen-lockfile
 
@@ -72,17 +76,31 @@ jobs:
 
       - name: Locate and hash installer
         id: installer
-        shell: bash
+        shell: pwsh
         run: |
-          file=$(ls "apps/desktop/src-tauri/target/release/bundle/nsis/"*-setup.exe | head -1)
-          hash=$(sha256sum "$file" | cut -d' ' -f1)
-          echo "file=$file" >> "$GITHUB_OUTPUT"
-          echo "name=$(basename "$file")" >> "$GITHUB_OUTPUT"
-          echo "sha256=$hash" >> "$GITHUB_OUTPUT"
-          echo "## Установщик" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Файл: \`$(basename "$file")\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- SHA-256: \`$hash\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Коммит: \`${{ inputs.tag || github.ref_name }}@${{ steps.source.outputs.commit }}\`" >> "$GITHUB_STEP_SUMMARY"
+          $bundle = Join-Path $env:CARGO_TARGET_DIR 'release\bundle\nsis'
+          $files = @(Get-ChildItem -LiteralPath $bundle -Filter '*-setup.exe' -File)
+          if ($files.Count -ne 1) { throw "Expected exactly one NSIS installer in $bundle; found $($files.Count)" }
+          $file = $files[0]
+          if ($file.Length -le 0) { throw 'NSIS installer is empty' }
+          $stream = [System.IO.File]::OpenRead($file.FullName)
+          try {
+            if ($stream.ReadByte() -ne 0x4D -or $stream.ReadByte() -ne 0x5A) { throw 'NSIS installer does not have a Windows PE MZ header' }
+          } finally { $stream.Dispose() }
+          $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          $signature = (Get-AuthenticodeSignature -LiteralPath $file.FullName).Status
+          "$hash *$($file.Name)" | Set-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'installer.sha256') -Encoding utf8
+          "file=$($file.FullName)" >> $env:GITHUB_OUTPUT
+          "name=$($file.Name)" >> $env:GITHUB_OUTPUT
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+          @(
+            '## Установщик',
+            "- Файл: ``$($file.Name)``",
+            "- Размер: $($file.Length) bytes",
+            "- SHA-256: ``$hash``",
+            "- Authenticode: $signature",
+            "- Коммит: ``${{ inputs.tag || github.ref_name }}@${{ steps.source.outputs.commit }}``"
+          ) | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
 
       - name: Upload asset to the release
         shell: bash
@@ -93,7 +111,7 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "$TAG" --generate-notes
           fi
-          gh release upload "$TAG" "${{ steps.installer.outputs.file }}" --clobber
+          gh release upload "$TAG" "${{ steps.installer.outputs.file }}" installer.sha256 --clobber
 
       # Updater (apps/api/src/updates/release-feed.ts) требует в описании
       # идентификатор редакции и SHA-256 — заполняем ТОЛЬКО если описание пустое,
