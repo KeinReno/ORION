@@ -402,6 +402,21 @@ function WorkflowEditor({ workspaceId, workflowId, onBack }: Props & { workflowI
       patchDraft({ nodes: current.nodes.filter(node => !removedSet.has(node.id)), edges: current.edges.filter(edge => !removedSet.has(edge.source) && !removedSet.has(edge.target)) });
       if (selectedNodeId && removedSet.has(selectedNodeId)) setSelectedNodeId(null);
     }
+    // Keyboard selection: React Flow fires `select` changes for Enter/Space on a
+    // focused node wrapper. Without this branch only pointer onNodeClick drove
+    // `selectedNodeId`, so the inspector never opened from the keyboard and a
+    // failed Enter left arrow-drag broken too. The last change wins, matching
+    // the single-selection model; a bare deselect clears only the current node.
+    const selectionChanges = changes.filter(change => change.type === "select");
+    if (selectionChanges.length) {
+      const last = selectionChanges[selectionChanges.length - 1];
+      if (last.selected) {
+        setSelectedNodeId(last.id);
+        setSelectedEdgeId(null);
+      } else if (last.id === selectedNodeId) {
+        setSelectedNodeId(null);
+      }
+    }
     const next = applyNodeChanges(changes, flowNodesRef.current);
     if (changes.some(change => change.type === "position")) syncPositions(next);
   }, [patchDraft, selectedNodeId, syncPositions]);
