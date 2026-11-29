@@ -175,3 +175,34 @@ for (const size of [
     expect(overlap).toBe(false);
   });
 }
+
+test("context menu survives its own opening scroll but still closes on later scroll and resize", async ({ page, request }) => {
+  const account = await register(request, "menu-grace");
+  await openWorkbench(page, account);
+  const primaryNav = page.getByRole("navigation", { name: "Разделы" }).first();
+  const notes = primaryNav.getByRole("button", { name: "Заметки", exact: true });
+  const removeItem = page.getByRole("menuitem", { name: "Убрать из папки" });
+
+  const openMenu = async (): Promise<void> => {
+    await notes.click({ button: "right" });
+    await expect(removeItem).toBeVisible();
+  };
+
+  // Opening the menu scrolls the clicked row into view — the grace window must
+  // keep that very scroll from dismissing the menu again.
+  await openMenu();
+
+  // Past the grace window, a real scroll still dismisses the menu.
+  await page.waitForTimeout(300);
+  await primaryNav.evaluate((nav) => {
+    const scroller = nav.closest(".orion-scroll");
+    if (scroller) scroller.scrollTop += 40;
+  });
+  await expect(removeItem).toHaveCount(0);
+
+  // Rapid close → reopen keeps working: each open gets a fresh grace window.
+  await openMenu();
+  await page.waitForTimeout(300);
+  await page.setViewportSize({ width: 1280, height: 760 });
+  await expect(removeItem).toHaveCount(0);
+});

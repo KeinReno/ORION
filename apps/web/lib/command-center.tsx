@@ -174,24 +174,29 @@ export function CommandCenter(): React.ReactElement {
    * dismissing) must NOT bounce focus back — restoration is ours, on dismiss.
    */
   const paletteOpenerRef = useRef<HTMLElement | null>(null);
+  // Focus only if the element can actually take it: connected, laid out, not
+  // disabled (native or aria-disabled), and the focus call sticks. Without the
+  // disabled + activeElement checks, a button that went disabled while the
+  // palette was open would silently swallow focus() and dump focus on <body> —
+  // the very regression this restoration exists to fix.
+  const focusIfAble = useCallback((el: HTMLElement | null): boolean => {
+    if (!el || !el.isConnected || el.getClientRects().length === 0) return false;
+    if (el.matches(":disabled, [aria-disabled='true']")) return false;
+    el.focus();
+    return document.activeElement === el;
+  }, []);
   const closePalette = useCallback((): void => {
     setPaletteOpen(false);
     const opener = paletteOpenerRef.current;
     requestAnimationFrame(() => {
-      if (opener && opener.isConnected && opener.getClientRects().length > 0) {
-        opener.focus();
-        return;
-      }
-      // Opener gone or hidden: predictable fallback — the shell trigger button,
-      // then the app main region, so Tab order stays sane instead of <body>.
+      if (focusIfAble(opener)) return;
+      // Opener gone, hidden, or no longer focusable: predictable fallback — the
+      // shell trigger button, then the app main region, so Tab order stays sane.
       const trigger = document.querySelector<HTMLElement>('button[aria-label="Поиск и команды"]');
-      if (trigger && trigger.getClientRects().length > 0) {
-        trigger.focus();
-        return;
-      }
+      if (focusIfAble(trigger)) return;
       document.querySelector<HTMLElement>("main, [role='main']")?.focus?.();
     });
-  }, []);
+  }, [focusIfAble]);
   const openPalette = useCallback((): void => {
     paletteOpenerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setPaletteOpen(true);
