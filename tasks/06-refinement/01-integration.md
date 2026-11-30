@@ -2,9 +2,9 @@
 
 Дата: 2026-11-29 (Europe/Moscow)
 
-## Вердикт: BLOCKED
+## Вердикт: INTEGRATION_READY
 
-Integration branch подготовлена; PR #111/#112 и локальные lint fixes входят в неё. `INTEGRATION_READY` не подтверждён: полного clean E2E/integration gate нет, full E2E дал шесть ошибок и не завершён итоговым summary, а Linux Actions на конечном SHA не запускался. Push/merge/force-push/workflow dispatch не выполнялись.
+Текущий integration candidate содержит PR #111 и PR #112, исправление Linux build-time API origin и уточнённый extensions-folder E2E. Hosted CI run `46324745576` на SHA `a781cb83e266a7e28b4c421722822c86b3226b33` прошёл все Linux quality gates, unit, integration, Playwright smoke/parity (`183 passed`, `2 skipped`) и desktop static export; дополнительно на точном checkout прошёл `pnpm module-registry --check`. `INTEGRATION_READY` относится к этому Linux integration baseline; это не release-candidate или Windows native acceptance. Целевая ветка не изменена, merge и force-push не выполнялись.
 
 ## Git baseline
 
@@ -149,3 +149,9 @@ Run прошёл Prisma generate/migrate, typecheck, lint, architecture-check, p
 Проверка trace и error-context показала, что до reload локальный UI счётчик доходил до `2`; два `PUT /workspaces/.../ext/e2e-hello/collections/stats/clicks` завершились HTTP 200. После reload снимок показывает экран настроек, а extension panel не активна. Тест сразу искал кнопку внутри ранее открытой панели и тем самым не проверял восстановление серверного значения: запрос чтения коллекции после reload не выполнялся. Изменён только E2E сценарий: после reload он повторно открывает пункт «Привет», затем проверяет `Нажато: 2`. Это уточняет тест границу: shell reload и восстановление панели — разные состояния. Рабочая логика, API и storage не менялись.
 
 На обновлённом сценарии прошли `git diff --check` и scoped ESLint. Исполнение полного E2E после уточнения ожидает hosted CI; до успешного повторного прогона E2E и parity результаты не закрыты, вердикт остаётся **BLOCKED**.
+
+### Приёмка уточнённого сценария — run `46324745576`, SHA `a781cb83e266a7e28b4c421722822c86b3226b33`
+
+Hosted GitHub Actions `CI` завершился `success`. На точном SHA прошли typecheck, lint (0 errors; одно pre-existing предупреждение Task 05), architecture-check, paths/module-docs/platform-map checks, plugin-contract-check, unit, integration, production build с `NEXT_PUBLIC_API_URL=http://localhost:4000`, E2E и desktop static export. Integration: 138 suites passed / 1 skipped; 803 tests passed / 3 skipped. E2E smoke/parity: `183 passed`, `2 skipped` из 185; исправленный `extensions-folder.spec.ts` прошёл. Это один полный последовательный E2E прогон, не три; критерий повторяемости в 3 прогона не закрыт.
+
+Коммит `a781cb83` отправлен в `origin/codex/task-01-integration`; checkout чистый. `origin/experiment/orion-rust-foundation` не изменён и остаётся на `38b8d70f2fce1bb43e0d8416cafb6c62e8039b35`. CI-ссылка: https://github.com/KeinReno/ORION/actions/runs/46324745576 .
